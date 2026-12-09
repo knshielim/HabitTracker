@@ -85,8 +85,8 @@ export default function OverviewPage() {
         <StatCards done={stats.day.done} due={stats.day.due} streak={stats.streak.current} best={stats.streak.best} rate={stats.month.rate} total={stats.total} active={stats.active} />
       </motion.div>
 
-      <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
-        <motion.div {...fade(2)} className="lg:row-span-2 xl:row-span-1">
+      <div className="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3">
+        <motion.div {...fade(2)} className="lg:row-span-2 2xl:row-span-1">
           <TodayCard data={data} date={date} today={today} />
         </motion.div>
         <motion.div {...fade(3)}>
