@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-q9dsn1` (see DECISIONS.md). Status legend: [x]
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [~] P11 Polish loop — in progress (see below)
+- [x] P11 Polish loop — 4 passes done (see log); continue with 'Next up'
 
 ## §8 features
 MUST
@@ -43,13 +43,14 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 4: mobile layout review — KPI labels wrap on small screens; docs, report, blockers finalised.
 - Pass 3: axe-core scan of all pages (light/dark, desktop/mobile) — fixed dark-mode habit-colour contrast, calendar dl markup, unnamed progressbar, aria-hidden focusable chart, scroll region focus. Now zero serious/critical violations.
 - Pass 2: Lighthouse 79→91 perf (stopped preloading Recharts, lazy command palette); A11y/BP/SEO 100. Added E2E smoke to CI. New feature: "Never miss twice".
 - Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
 
-## Next up
-1. Lighthouse audit (CLI) and fix findings
-2. Keyboard-only walkthrough of dialogs & menus
-3. Bundle analysis (rollup-plugin-visualizer) and lazy-load heavy libs further
-4. Invent one new feature (log in DECISIONS.md)
-5. Refresh screenshots + README
+## Next up (for the next run)
+1. Keisha: create `main` from this branch and enable Pages (see OVERNIGHT_REPORT.md)
+2. Move remaining inline page copy into `src/lib/i18n/en.ts`
+3. Keyboard-only walkthrough of every dialog/menu (axe passes; manual pass still worthwhile)
+4. Split the Recharts chunk further / lazy-load framer-motion on non-animated pages
+5. PWA manifest shortcuts ("Check in", "Start focus timer") and screenshots for richer install UI
