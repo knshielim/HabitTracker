@@ -107,6 +107,8 @@ describe('coach', () => {
     expect(detectIntent('when do I usually skip exercise?')).toBe('skip-pattern');
     expect(detectIntent('hello')).toBe('greeting');
     expect(detectIntent('banana')).toBe('unknown');
+    expect(detectIntent("I'm going on holiday next week")).toBe('break');
+    expect(detectIntent('what if I skip while sick?')).toBe('break');
   });
   it('finds habits by fuzzy name', () => {
     expect(findHabit('when do I skip exercising', data.habits)?.name).toBe('Exercise');
@@ -130,6 +132,7 @@ describe('coach', () => {
     'meditate',
     'help',
     'thanks',
+    'going on vacation',
     'hi',
     'qwerty',
   ])('answers “%s”', (q) => {
