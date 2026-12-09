@@ -41,7 +41,7 @@ export function isScheduled(h: Pick<Habit, 'schedule' | 'startDate' | 'endDate'>
 }
 
 /** Whether a check-in counts as a success for this habit. */
-export function isSuccess(h: Pick<Habit, 'type'>, ci: CheckIn | undefined): boolean {
+export function isSuccess(_h: Pick<Habit, 'type'>, ci: CheckIn | undefined): boolean {
   if (!ci) return false;
   return ci.completed && !ci.skipped;
 }
