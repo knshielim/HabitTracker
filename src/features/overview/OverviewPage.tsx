@@ -85,7 +85,7 @@ export default function OverviewPage() {
         <StatCards done={stats.day.done} due={stats.day.due} streak={stats.streak.current} best={stats.streak.best} rate={stats.month.rate} total={stats.total} active={stats.active} />
       </motion.div>
 
-      <div className="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-3">
         <motion.div {...fade(2)} className="lg:row-span-2 2xl:row-span-1">
           <TodayCard data={data} date={date} today={today} />
         </motion.div>
@@ -97,7 +97,7 @@ export default function OverviewPage() {
         </motion.div>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <motion.div {...fade(5)} className="xl:col-span-2">
           <MonthlyCard data={data} today={today} onSelectDay={(d) => (d >= addDays(today, -backfill) ? setDate(d) : undefined)} />
         </motion.div>
@@ -110,7 +110,7 @@ export default function OverviewPage() {
         <InsightBanner insight={topInsight} />
       </motion.div>
 
-      <div className="grid gap-5 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <motion.div {...fade(8)} className="xl:col-span-2">
           <Card className="h-full">
             <CardHeader title="Your year at a glance" subtitle="Each square is a day — darker means more habits completed." action={<Link to="/calendar" className="text-sm font-semibold text-primary hover:underline">Open calendar</Link>} />
