@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ProgressRing } from '@/components/ui/progress';
 import { MOODS } from '@/features/habits/MoodPicker';
 import { addDays, endOfMonthKey, formatDate, startOfWeekKey, weekdayNames } from '@/lib/date';
+import { dayResting } from '@/lib/habits/breaks';
 import { dayRatio, type Ratio } from '@/lib/habits/stats';
 import type { CheckInMap, DateKey, DayLog, Habit } from '@/lib/types';
 import { cn, pct } from '@/lib/utils';
@@ -24,6 +25,8 @@ interface DayInfo extends Ratio {
   date: DateKey;
   inMonth: boolean;
   future: boolean;
+  /** Every scheduled habit is a rest day (e.g. part of a planned break). */
+  resting: boolean;
 }
 
 export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, today, weekStart, onSelectDay }: Props) {
@@ -35,7 +38,7 @@ export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, tod
     for (let d = start; d <= end; d = addDays(d, 1)) {
       const future = d > today;
       const r = future ? { done: 0, due: 0, rate: 0 } : dayRatio(habits, checkIns, d, weekStart);
-      out.push({ date: d, inMonth: d >= month && d <= monthEnd, future, ...r });
+      out.push({ date: d, inMonth: d >= month && d <= monthEnd, future, resting: dayResting(habits, checkIns, d) === true, ...r });
     }
     return out;
   }, [month, monthEnd, habits, checkIns, today, weekStart]);
@@ -166,12 +169,12 @@ const DayCell = memo(function DayCell({
   onSelect: (d: DateKey) => void;
   onFocusDay: (d: DateKey) => void;
 }) {
-  const { date, inMonth, future, done, due, rate } = info;
+  const { date, inMonth, future, done, due, rate, resting } = info;
   const isToday = date === today;
   const perfect = !future && due > 0 && done === due;
   const m = mood ? MOODS.find((x) => x.value === mood) : undefined;
   const ringColor = perfect ? 'rgb(var(--success))' : undefined;
-  const parts = [shortDayLabel(date) + (isToday ? ' (today)' : ''), future ? 'upcoming' : ratioText(done, due, rate)];
+  const parts = [shortDayLabel(date) + (isToday ? ' (today)' : ''), resting ? 'rest day' : future ? 'upcoming' : ratioText(done, due, rate)];
   if (perfect) parts.push('perfect day');
   if (m) parts.push(`mood ${m.label}`);
   const showRing = !future && due > 0;
@@ -206,7 +209,9 @@ const DayCell = memo(function DayCell({
         )}
       </span>
       <span className="mt-auto flex justify-center pt-1" aria-hidden>
-        {showRing ? (
+        {resting && !showRing ? (
+          <span className="grid h-[22px] place-items-center text-sm sm:h-[46px] sm:text-xl">🌴</span>
+        ) : showRing ? (
           <>
             <ProgressRing value={rate} size={22} stroke={3} color={ringColor} className="sm:hidden" />
             <ProgressRing value={rate} size={46} stroke={5} color={ringColor} className="hidden sm:inline-grid">
