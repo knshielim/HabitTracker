@@ -1,0 +1,24 @@
+# deps
+node_modules/
+# build
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+stats.html
+# env
+.env
+.env.*
+!.env.example
+# logs
+*.log
+npm-debug.log*
+# editors / os
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+# test output
+test-results/
+playwright-report/
+.cache/

@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Sprig design tokens. Colours are stored as RGB channels so Tailwind can apply alpha.
+ * Every text/background pairing below was checked for WCAG AA (see docs/BRAND.md).
+ */
+@layer base {
+  :root {
+    --bg: 247 247 251;
+    --surface: 255 255 255;
+    --surface-2: 243 243 248;
+    --surface-3: 233 233 242;
+    --border: 230 230 239;
+    --fg: 22 22 37;
+    --fg-muted: 92 92 116;
+    --fg-subtle: 112 112 136;
+
+    --primary: 91 75 234;
+    --primary-strong: 72 56 214;
+    --primary-fg: 255 255 255;
+    --primary-soft: 239 237 254;
+
+    --success: 22 163 74;
+    --success-strong: 21 128 61;
+    --success-soft: 226 247 234;
+    --warning: 234 108 12;
+    --warning-strong: 180 70 9;
+    --warning-soft: 255 239 224;
+    --danger: 220 38 38;
+    --danger-strong: 185 28 28;
+    --danger-soft: 254 232 232;
+    --info: 37 99 235;
+    --info-strong: 29 78 216;
+    --info-soft: 230 239 254;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 28px;
+
+    --shadow-xs: 0 1px 2px rgb(22 22 37 / 0.04);
+    --shadow-card: 0 1px 2px rgb(22 22 37 / 0.04), 0 4px 16px -6px rgb(22 22 37 / 0.06);
+    --shadow-lift: 0 2px 4px rgb(22 22 37 / 0.04), 0 12px 28px -8px rgb(22 22 37 / 0.12);
+    --shadow-pop: 0 8px 16px -4px rgb(22 22 37 / 0.08), 0 24px 48px -12px rgb(22 22 37 / 0.2);
+
+    --z-nav: 30;
+    --z-overlay: 40;
+    --z-modal: 50;
+    --z-toast: 60;
+
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    --dur-slow: 360ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 11 11 19;
+    --surface: 20 20 32;
+    --surface-2: 28 28 43;
+    --surface-3: 38 38 56;
+    --border: 42 42 62;
+    --fg: 237 237 246;
+    --fg-muted: 168 168 192;
+    --fg-subtle: 140 140 166;
+
+    --primary: 142 131 255;
+    --primary-strong: 172 164 255;
+    --primary-fg: 14 12 38;
+    --primary-soft: 38 34 78;
+
+    --success: 52 199 111;
+    --success-strong: 92 214 140;
+    --success-soft: 18 52 34;
+    --warning: 251 146 60;
+    --warning-strong: 253 172 104;
+    --warning-soft: 58 34 16;
+    --danger: 248 113 113;
+    --danger-strong: 252 150 150;
+    --danger-soft: 60 22 26;
+    --info: 96 165 250;
+    --info-strong: 147 197 253;
+    --info-soft: 20 36 66;
+
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px -6px rgb(0 0 0 / 0.4);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 28px -8px rgb(0 0 0 / 0.5);
+    --shadow-pop: 0 8px 16px -4px rgb(0 0 0 / 0.4), 0 24px 48px -12px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+
+  /* User-selectable accent colours (Settings → Appearance). */
+  [data-accent='leaf'] { --primary: 21 128 61; --primary-strong: 22 101 52; --primary-soft: 226 247 234; }
+  [data-accent='ocean'] { --primary: 37 99 235; --primary-strong: 29 78 216; --primary-soft: 230 239 254; }
+  [data-accent='sunset'] { --primary: 194 65 12; --primary-strong: 154 52 18; --primary-soft: 255 237 222; }
+  [data-accent='rose'] { --primary: 190 24 93; --primary-strong: 157 23 77; --primary-soft: 253 232 242; }
+  [data-accent='teal'] { --primary: 15 118 110; --primary-strong: 17 94 89; --primary-soft: 222 246 242; }
+  .dark[data-accent='leaf'] { --primary: 74 222 128; --primary-strong: 134 239 172; --primary-soft: 18 52 34; }
+  .dark[data-accent='ocean'] { --primary: 96 165 250; --primary-strong: 147 197 253; --primary-soft: 20 36 66; }
+  .dark[data-accent='sunset'] { --primary: 251 146 60; --primary-strong: 253 186 116; --primary-soft: 58 34 16; }
+  .dark[data-accent='rose'] { --primary: 244 114 182; --primary-strong: 249 168 212; --primary-soft: 66 20 42; }
+  .dark[data-accent='teal'] { --primary: 45 212 191; --primary-strong: 94 234 212; --primary-soft: 16 50 48; }
+
+  * { @apply border-border; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, .font-display { font-family: theme('fontFamily.display'); letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgb(var(--primary) / 0.2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .card { @apply rounded-lg border border-border bg-surface shadow-card; }
+  .chip { @apply inline-flex items-center justify-center rounded-md; }
+  .scrollbar-thin { scrollbar-width: thin; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer utilities {
+  .skeleton { @apply relative overflow-hidden rounded-md bg-surface-3; }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(90deg, transparent, rgb(var(--surface) / 0.6), transparent);
+  }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* Print-friendly monthly tracker */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .print-only { display: block !important; }
+  .card { box-shadow: none !important; border-color: #ccc !important; }
+}
+.print-only { display: none; }
