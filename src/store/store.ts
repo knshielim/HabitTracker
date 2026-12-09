@@ -29,6 +29,7 @@ export interface StoreState extends PersistedRoot {
   updateSettings: (patch: Partial<Settings>) => void;
   addProfile: (name: string) => string;
   switchProfile: (id: string) => void;
+  renameProfile: (id: string, name: string) => void;
   deleteProfile: (id: string) => void;
 
   // habits
@@ -169,6 +170,11 @@ export const useStore = create<StoreState>()(
           });
           return data.profile.id;
         },
+        renameProfile: (id, name) =>
+          set((s) => {
+            const p = s.profiles[id];
+            if (p) p.profile.name = name;
+          }),
         switchProfile: (id) => set((s) => void (s.profiles[id] && (s.activeProfileId = id))),
         deleteProfile: (id) =>
           set((s) => {
