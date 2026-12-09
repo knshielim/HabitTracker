@@ -1,0 +1,80 @@
+import { Plus, Sparkles } from 'lucide-react';
+import { useMemo } from 'react';
+import { Card, CardHeader } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/EmptyState';
+import { PlantIllustration } from '@/components/Illustrations';
+import { HabitCheckRow } from '@/features/habits/HabitCheckRow';
+import { useHabitActions } from '@/hooks/useHabitActions';
+import { addDays, friendlyDay } from '@/lib/date';
+import { isScheduled, isSuccess, getCheckIn } from '@/lib/habits/schedule';
+import { t } from '@/lib/i18n/en';
+import type { ProfileData, DateKey, TimeOfDay } from '@/lib/types';
+import { useUI } from '@/store/ui';
+import { Badge } from '@/components/ui/badge';
+
+const ORDER: Record<TimeOfDay, number> = { morning: 0, afternoon: 1, evening: 2, anytime: 3 };
+
+export function TodayCard({ data, date, today }: { data: ProfileData; date: DateKey; today: DateKey }) {
+  const openEditor = useUI((s) => s.openEditor);
+  const { completeRoutine } = useHabitActions();
+  const ws = data.profile.settings.weekStart;
+  const readOnly = date > today || date < addDays(today, -data.profile.settings.backfillDays);
+  const habits = useMemo(
+    () => data.habits.filter((h) => h.status === 'active' && isScheduled(h, date)).sort((a, b) => ORDER[a.timeOfDay] - ORDER[b.timeOfDay] || a.order - b.order),
+    [data.habits, date],
+  );
+  const routines = data.routines.filter((r) => r.habitIds.some((id) => habits.some((h) => h.id === id)));
+  const doneCount = habits.filter((h) => isSuccess(h, getCheckIn(data.checkIns, h.id, date))).length;
+
+  return (
+    <Card className="flex flex-col">
+      <CardHeader
+        title={date === today ? "Today's Habits" : `Habits · ${friendlyDay(date, today)}`}
+        subtitle={habits.length ? `${doneCount} of ${habits.length} done` : undefined}
+        action={
+          habits.length > 0 && doneCount === habits.length ? <Badge tone="success">All done 🎉</Badge> : undefined
+        }
+      />
+      {routines.length > 0 && !readOnly && (
+        <div className="flex flex-wrap gap-2 px-5 pt-3">
+          {routines.map((r) => {
+            const left = r.habitIds.filter((id) => {
+              const h = habits.find((x) => x.id === id);
+              return h && !isSuccess(h, getCheckIn(data.checkIns, id, date));
+            }).length;
+            return (
+              <button key={r.id} onClick={() => completeRoutine(r.id, date)} disabled={left === 0} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-semibold text-fg transition hover:border-primary hover:text-primary disabled:opacity-50" title={left ? `Complete all ${left} remaining habits in ${r.name}` : `${r.name} complete`}>
+                <span aria-hidden>{r.emoji}</span> {left ? `Complete ${r.name}` : `${r.name} ✓`}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div className="flex-1 px-3 pb-2 pt-2">
+        {habits.length === 0 ? (
+          <EmptyState compact illustration={<PlantIllustration />} title={data.habits.length ? t.empty.todayTitle : t.empty.habitsTitle} body={data.habits.length ? t.empty.todayBody : t.empty.habitsBody} action={<Button size="sm" onClick={() => openEditor()}><Plus /> {t.actions.addHabit}</Button>} />
+        ) : (
+          <ul aria-label="Habits for the selected day">
+            {habits.map((h) => (
+              <li key={h.id}>
+                <HabitCheckRow habit={h} date={date} today={today} checkIns={data.checkIns} weekStart={ws} readOnly={readOnly} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {readOnly && <p className="px-5 pb-2 text-xs text-fg-muted">This day is outside your backfill window — adjust it in Settings if you need to.</p>}
+      {habits.length > 0 && (
+        <div className="flex items-center justify-between border-t border-border px-5 py-3">
+          <button onClick={() => openEditor()} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+            <Plus className="size-4" /> {t.actions.addHabit}
+          </button>
+          <button onClick={() => useUI.getState().set({ coach: true })} className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted hover:text-primary">
+            <Sparkles className="size-3.5" /> Ask coach
+          </button>
+        </div>
+      )}
+    </Card>
+  );
+}

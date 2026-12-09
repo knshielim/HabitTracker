@@ -1,1 +1,128 @@
-export default function OverviewPage() { return <div>OverviewPage</div>; }
+import { Flame, Share2 } from 'lucide-react';
+import { useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Card, CardHeader } from '@/components/ui/card';
+import { Tooltip } from '@/components/ui/tooltip';
+import { YearHeatmap } from '@/components/YearHeatmap';
+import { tipForDate } from '@/data/quotes';
+import { useToday } from '@/hooks/useToday';
+import { addDays, greeting, startOfMonthKey } from '@/lib/date';
+import { dayRatio, globalStreak, rangeRatio } from '@/lib/habits/stats';
+import { t } from '@/lib/i18n/en';
+import { generateInsights } from '@/lib/insights/engine';
+import type { DateKey } from '@/lib/types';
+import { useData } from '@/store/store';
+import { useUI } from '@/store/ui';
+import { AchievementsCard } from './AchievementsCard';
+import { CompanionCard } from './CompanionCard';
+import { DateNavigator } from './DateNavigator';
+import { InsightBanner } from './InsightBanner';
+import { MonthlyCard } from './MonthlyCard';
+import { StatCards } from './StatCards';
+import { StreaksCard } from './StreaksCard';
+import { TodayCard } from './TodayCard';
+import { WeeklyCard } from './WeeklyCard';
+
+const fade = (i: number) => ({ initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] } });
+
+export default function OverviewPage() {
+  const data = useData();
+  const today = useToday();
+  const [params, setParams] = useSearchParams();
+  const backfill = data.profile.settings.backfillDays;
+  const raw = params.get('date');
+  const date: DateKey = raw && /^\d{4}-\d{2}-\d{2}$/.test(raw) && raw <= today && raw >= addDays(today, -backfill) ? raw : today;
+  const setDate = (d: DateKey) => setParams(d === today ? {} : { date: d }, { replace: true });
+  const ws = data.profile.settings.weekStart;
+
+  const stats = useMemo(() => {
+    const day = dayRatio(data.habits, data.checkIns, date, ws);
+    const streak = globalStreak(data.checkIns, today);
+    const month = rangeRatio(data.habits, data.checkIns, startOfMonthKey(today), today, ws);
+    return {
+      day,
+      streak,
+      month,
+      total: data.habits.filter((h) => h.status !== 'archived').length,
+      active: data.habits.filter((h) => h.status === 'active').length,
+    };
+  }, [data.habits, data.checkIns, date, today, ws]);
+  const topInsight = useMemo(() => generateInsights({ data, today })[0], [data, today]);
+  const tip = tipForDate(today);
+  const name = data.profile.name || 'friend';
+
+  return (
+    <div className="space-y-5 lg:space-y-6">
+      <motion.header {...fade(0)} className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-[1.9rem]">
+            {greeting()}, {name}! <span aria-hidden className="inline-block origin-[70%_70%] animate-[sway_2.5s_ease-in-out_2]">👋</span>
+          </h1>
+          <p className="mt-1 text-sm text-fg-muted">{t.header.subtitle}</p>
+          <p className="mt-2 flex max-w-2xl items-start gap-1.5 text-xs text-fg-muted">
+            <span aria-hidden>💡</span>
+            <span>
+              <span className="font-semibold text-fg">Today’s focus:</span> {tip.text}
+              {tip.author && <span className="text-fg-subtle"> — {tip.author}</span>}
+            </span>
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Tooltip content={`Best: ${stats.streak.best} days. A day counts when you complete at least one habit.`}>
+            <span className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-sm font-semibold shadow-xs" tabIndex={0}>
+              <Flame className="size-4 text-warning" aria-hidden /> {t.header.streakPill(stats.streak.current)}
+            </span>
+          </Tooltip>
+          <DateNavigator date={date} today={today} backfillDays={backfill} onChange={setDate} />
+          <button onClick={() => useUI.getState().set({ share: true })} className="grid size-10 place-items-center rounded-lg border border-border bg-surface text-fg-muted shadow-xs hover:text-primary" aria-label="Share your progress">
+            <Share2 className="size-4" />
+          </button>
+        </div>
+      </motion.header>
+
+      <motion.div {...fade(1)}>
+        <StatCards done={stats.day.done} due={stats.day.due} streak={stats.streak.current} best={stats.streak.best} rate={stats.month.rate} total={stats.total} active={stats.active} />
+      </motion.div>
+
+      <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
+        <motion.div {...fade(2)} className="lg:row-span-2 xl:row-span-1">
+          <TodayCard data={data} date={date} today={today} />
+        </motion.div>
+        <motion.div {...fade(3)}>
+          <WeeklyCard data={data} today={today} date={date} onSelectDay={setDate} />
+        </motion.div>
+        <motion.div {...fade(4)}>
+          <StreaksCard data={data} today={today} />
+        </motion.div>
+      </div>
+
+      <div className="grid gap-5 xl:grid-cols-3">
+        <motion.div {...fade(5)} className="xl:col-span-2">
+          <MonthlyCard data={data} today={today} onSelectDay={(d) => (d >= addDays(today, -backfill) ? setDate(d) : undefined)} />
+        </motion.div>
+        <motion.div {...fade(6)}>
+          <AchievementsCard data={data} today={today} />
+        </motion.div>
+      </div>
+
+      <motion.div {...fade(7)}>
+        <InsightBanner insight={topInsight} />
+      </motion.div>
+
+      <div className="grid gap-5 xl:grid-cols-3">
+        <motion.div {...fade(8)} className="xl:col-span-2">
+          <Card className="h-full">
+            <CardHeader title="Your year at a glance" subtitle="Each square is a day — darker means more habits completed." action={<Link to="/calendar" className="text-sm font-semibold text-primary hover:underline">Open calendar</Link>} />
+            <div className="p-5">
+              <YearHeatmap habits={data.habits} checkIns={data.checkIns} today={today} weekStart={ws} onSelectDay={(d) => (d >= addDays(today, -backfill) ? setDate(d) : useUI.getState().set({ dayPanel: d }))} />
+            </div>
+          </Card>
+        </motion.div>
+        <motion.div {...fade(9)}>
+          <CompanionCard data={data} today={today} />
+        </motion.div>
+      </div>
+    </div>
+  );
+}
