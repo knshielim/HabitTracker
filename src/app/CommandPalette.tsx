@@ -1,5 +1,5 @@
 import { Command } from 'cmdk';
-import { Download, Moon, Plus, Sparkles, Keyboard, Timer, BookOpenCheck, Share2, CheckCircle2, Circle } from 'lucide-react';
+import { Download, Moon, Plus, Sparkles, Keyboard, Timer, BookOpenCheck, Share2, Palmtree, CheckCircle2, Circle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import * as D from '@radix-ui/react-dialog';
 import { TEMPLATES } from '@/data/templates';
@@ -44,6 +44,7 @@ export function CommandPalette() {
                 <Command.Item className={item} onSelect={() => run(() => set({ coach: true }))}><Sparkles /> Ask your coach</Command.Item>
                 <Command.Item className={item} onSelect={() => run(() => set({ review: true }))}><BookOpenCheck /> Start weekly review</Command.Item>
                 <Command.Item className={item} onSelect={() => run(() => set({ share: true }))}><Share2 /> Share progress card</Command.Item>
+                <Command.Item className={item} value="take a break holiday vacation sick rest" onSelect={() => run(() => set({ breakDialog: true }))}><Palmtree /> Take a break (pause streaks)</Command.Item>
                 <Command.Item className={item} onSelect={() => run(() => nav('/habits?focus=1'))}><Timer /> Start a focus timer</Command.Item>
                 <Command.Item className={item} onSelect={() => run(toggleTheme)}><Moon /> Toggle dark mode</Command.Item>
                 <Command.Item className={item} onSelect={() => run(() => { exportJSON(useStore.getState()); toast({ title: 'Export downloaded', emoji: '📦' }); })}><Download /> Export all data (JSON)</Command.Item>

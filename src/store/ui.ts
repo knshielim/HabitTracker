@@ -8,6 +8,7 @@ interface UIState {
   coach: boolean;
   review: boolean;
   share: boolean;
+  breakDialog: boolean;
   drawer: boolean;
   dayPanel: string | null;
   openEditor: (o?: { habitId?: string; templateId?: string }) => void;
@@ -22,6 +23,7 @@ export const useUI = create<UIState>((set) => ({
   coach: false,
   review: false,
   share: false,
+  breakDialog: false,
   drawer: false,
   dayPanel: null,
   openEditor: (o = {}) => set({ editor: { open: true, ...o } }),

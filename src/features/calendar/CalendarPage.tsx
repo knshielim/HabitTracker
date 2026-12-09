@@ -1,4 +1,4 @@
-import { CalendarDays, Grid3x3, LayoutGrid, Plus, Printer } from 'lucide-react';
+import { CalendarDays, Grid3x3, LayoutGrid, Palmtree, Plus, Printer } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { EmptyState } from '@/components/EmptyState';
@@ -13,6 +13,7 @@ import { DayPanel } from './DayPanel';
 import { MonthView } from './MonthView';
 import { YearInPixels } from './YearInPixels';
 import { YearView } from './YearView';
+import { useUI } from '@/store/ui';
 
 type View = 'month' | 'year' | 'pixels';
 const VIEWS: View[] = ['month', 'year', 'pixels'];
@@ -48,9 +49,14 @@ export default function CalendarPage() {
         title="Calendar"
         subtitle="See your progress day by day, fill in past days and spot your patterns."
         actions={
-          <Button variant="secondary" onClick={() => navigate(`/print?month=${month.slice(0, 7)}`)}>
-            <Printer aria-hidden /> Print monthly tracker
-          </Button>
+          <>
+            <Button variant="secondary" onClick={() => useUI.getState().set({ breakDialog: true })}>
+              <Palmtree aria-hidden /> Take a break
+            </Button>
+            <Button variant="secondary" onClick={() => navigate(`/print?month=${month.slice(0, 7)}`)}>
+              <Printer aria-hidden /> Print monthly tracker
+            </Button>
+          </>
         }
       />
 

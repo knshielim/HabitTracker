@@ -14,6 +14,7 @@ import { generateInsights } from '@/lib/insights/engine';
 import type { DateKey } from '@/lib/types';
 import { useData } from '@/store/store';
 import { useUI } from '@/store/ui';
+import { BreakBanner } from '@/features/breaks/BreakBanner';
 import { AchievementsCard } from './AchievementsCard';
 import { CompanionCard } from './CompanionCard';
 import { DateNavigator } from './DateNavigator';
@@ -80,6 +81,8 @@ export default function OverviewPage() {
           </button>
         </div>
       </motion.header>
+
+      <BreakBanner data={data} today={today} />
 
       <motion.div {...fade(1)}>
         <StatCards done={stats.day.done} due={stats.day.due} streak={stats.streak.current} best={stats.streak.best} rate={stats.month.rate} total={stats.total} active={stats.active} />

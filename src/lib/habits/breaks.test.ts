@@ -48,6 +48,15 @@ describe('take a break', () => {
     expect(currentBreak([mwf], m, '2024-06-17')).toBeNull();
   });
 
+  it('counts a break planned mid-day, after some habits were already done', () => {
+    const done = mapOf(ci('d', '2024-06-10'));
+    const m = { ...done, ...apply(done, breakSlots([daily, mwf], done, '2024-06-10', '2024-06-12')) };
+    expect(currentBreak([daily, mwf], m, '2024-06-10')).toMatchObject({ to: '2024-06-12' });
+    // …but a single mixed rest day on its own is just a rest day, not a break.
+    const one = { ...done, ...apply(done, breakSlots([mwf], done, '2024-06-10', '2024-06-10')) };
+    expect(currentBreak([daily, mwf], one, '2024-06-10')).toBeNull();
+  });
+
   it('is not a break when only some habits rest', () => {
     const m = apply({}, breakSlots([daily], {}, '2024-06-10', '2024-06-12'));
     expect(currentBreak([daily, mwf], m, '2024-06-10')).toBeNull();
