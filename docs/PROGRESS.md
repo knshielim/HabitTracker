@@ -43,6 +43,7 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 3: axe-core scan of all pages (light/dark, desktop/mobile) — fixed dark-mode habit-colour contrast, calendar dl markup, unnamed progressbar, aria-hidden focusable chart, scroll region focus. Now zero serious/critical violations.
 - Pass 2: Lighthouse 79→91 perf (stopped preloading Recharts, lazy command palette); A11y/BP/SEO 100. Added E2E smoke to CI. New feature: "Never miss twice".
 - Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
 
