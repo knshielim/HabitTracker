@@ -154,3 +154,14 @@ describe('coach', () => {
     expect(addDays(TODAY, -1)).toBe('2024-06-09');
   });
 });
+
+describe('never miss twice rule', () => {
+  it('nudges after a single miss but not when everything was missed', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', startDate: '2024-06-01' });
+    const b = makeHabit({ id: 'b', name: 'Walk', startDate: '2024-06-01' });
+    const data = withHabits([a, b], mapOf(ci('b', '2024-06-09'), ci('a', '2024-06-08')));
+    expect(generateInsights({ data, today: TODAY }).find((i) => i.rule === 'never-miss-twice')?.habitId).toBe('a');
+    const none = withHabits([a, b], {});
+    expect(generateInsights({ data: none, today: TODAY }).some((i) => i.rule === 'never-miss-twice')).toBe(false);
+  });
+});

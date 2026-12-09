@@ -5,7 +5,7 @@ import { buildContext, type GameContext } from '../gamification/context';
 import { evaluateAchievements, nextAchievements } from '../gamification/achievements';
 import { getCheckIn, isPeriodic, isScheduled, isSuccess } from '../habits/schedule';
 import { dayRatio, habitRatio, habitWeekdayRates, rangeRatio, timeOfDayRates, weekdayRates } from '../habits/stats';
-import { computeStreak } from '../habits/streaks';
+import { computeStreak, missedYesterday } from '../habits/streaks';
 import { tuningSuggestion } from '../habits/tuning';
 import type { DateKey, Habit, ProfileData } from '../types';
 import { pearson, pctChange, phi } from './math';
@@ -371,7 +371,22 @@ const todayProgress: Rule = ({ data, today, active, ws }) => {
   return [];
 };
 
+/* 21. Never miss twice */
+const neverMissTwice: Rule = ({ data, today, active }) => {
+  const missed = active.filter((h) => missedYesterday(h, data.checkIns, today));
+  if (!missed.length || missed.length === active.length) return [];
+  const h = missed[0];
+  return [{
+    id: `nmt-${h.id}`, rule: 'never-miss-twice', severity: 'tip', emoji: '🔁', habitId: h.id,
+    title: `Never miss twice: ${h.name}`,
+    message: `Yesterday slipped by — that's human. Doing even a tiny version today keeps one miss from becoming a habit of missing.${missed.length > 1 ? ` (${missed.length - 1} other habit${missed.length > 2 ? 's' : ''} too.)` : ''}`,
+    score: 72,
+    action: { label: 'Check in', command: 'check-in', payload: { habitId: h.id } },
+  }];
+};
+
 export const RULES: Record<string, Rule> = {
+  neverMissTwice,
   monthOverMonth, weekOverWeek, weekdays, streakAtRisk, habitPairs, moodCorrelation, timeOfDay, overloaded,
   milestone, suggestions, trend, bestHabit, streakMilestone, tuning, weekendGap, freshStart, freezeInfo, todayProgress,
 };
