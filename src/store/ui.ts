@@ -1,0 +1,30 @@
+import { create } from 'zustand';
+
+/** Ephemeral UI state (not persisted): which global dialogs/panels are open. */
+interface UIState {
+  editor: { open: boolean; habitId?: string; templateId?: string };
+  palette: boolean;
+  shortcuts: boolean;
+  coach: boolean;
+  review: boolean;
+  share: boolean;
+  drawer: boolean;
+  dayPanel: string | null;
+  openEditor: (o?: { habitId?: string; templateId?: string }) => void;
+  closeEditor: () => void;
+  set: (p: Partial<Omit<UIState, 'set' | 'openEditor' | 'closeEditor'>>) => void;
+}
+
+export const useUI = create<UIState>((set) => ({
+  editor: { open: false },
+  palette: false,
+  shortcuts: false,
+  coach: false,
+  review: false,
+  share: false,
+  drawer: false,
+  dayPanel: null,
+  openEditor: (o = {}) => set({ editor: { open: true, ...o } }),
+  closeEditor: () => set((s) => ({ editor: { ...s.editor, open: false } })),
+  set: (p) => set(p),
+}));
