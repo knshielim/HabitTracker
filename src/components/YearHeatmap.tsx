@@ -86,9 +86,24 @@ export const YearHeatmap = memo(function YearHeatmap({
 }: YearHeatmapProps): JSX.Element {
   const scrollRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const cellSize = compact ? 10 : 13;
   const gap = compact ? 2 : 3;
   const nWeeks = Math.max(1, Math.floor(weeks));
+  // Cells grow to fill the available width (so a full year fits on desktop) but never shrink below a tappable minimum.
+  const [fit, setFit] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+      const labelW = compact ? 0 : 32;
+      const size = Math.floor((el.clientWidth - labelW) / nWeeks) - gap;
+      setFit(Math.max(compact ? 8 : 11, Math.min(compact ? 14 : 18, size)));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [compact, nWeeks, gap]);
+  const cellSize = fit ?? (compact ? 10 : 13);
 
   const start = useMemo(() => startOfWeekKey(addDays(today, -(nWeeks - 1) * 7), weekStart), [today, nWeeks, weekStart]);
 
@@ -211,7 +226,7 @@ export const YearHeatmap = memo(function YearHeatmap({
             <div className="grid shrink-0 text-2xs text-fg-subtle" style={{ gridTemplateRows: `14px repeat(7, ${cellSize}px)`, rowGap: gap }} aria-hidden>
               <span />
               {weekdayLabels.map((l, i) => (
-                <span key={i} className="leading-[13px]">{l}</span>
+                <span key={i} className="leading-none" style={{ lineHeight: `${cellSize}px` }}>{l}</span>
               ))}
             </div>
           )}
