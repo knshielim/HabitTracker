@@ -4,12 +4,12 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Skeleton } from '@/components/ui/misc';
 import { Toaster } from '@/components/Toaster';
 import { AppEffects } from './AppEffects';
-import { CommandPalette } from './CommandPalette';
 import { BottomTabs, MobileDrawer, MobileTopBar } from './MobileNav';
 import { ShortcutsDialog, useGlobalHotkeys } from './Shortcuts';
 import { Sidebar } from './Sidebar';
 import { useUI } from '@/store/ui';
 
+const CommandPalette = lazy(() => import('./CommandPalette').then((m) => ({ default: m.CommandPalette })));
 const HabitEditor = lazy(() => import('@/features/habits/HabitEditor'));
 const CoachPanel = lazy(() => import('@/features/coach/CoachPanel'));
 const WeeklyReview = lazy(() => import('@/features/journal/WeeklyReview'));
@@ -36,6 +36,7 @@ function LazyGlobals() {
   return (
     <Suspense fallback={null}>
       {(ui.editor.open || ui.editor.habitId !== undefined) && <HabitEditor />}
+      {ui.palette && <CommandPalette />}
       {ui.coach && <CoachPanel />}
       {ui.review && <WeeklyReview />}
       {ui.share && <ShareCard />}
@@ -65,7 +66,6 @@ export function Layout() {
         </div>
       </main>
       <BottomTabs />
-      <CommandPalette />
       <ShortcutsDialog />
       <LazyGlobals />
       <AppEffects />
