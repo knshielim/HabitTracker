@@ -5,7 +5,7 @@ import { CheckToggle } from '@/components/CheckToggle';
 import { HabitIcon } from '@/components/HabitIcon';
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu';
 import { useHabitActions } from '@/hooks/useHabitActions';
-import { HABIT_COLORS } from '@/lib/colors';
+import { habitColorVars } from '@/lib/colors';
 import { getCheckIn, isSuccess, periodCount, progressLabel, isPeriodic } from '@/lib/habits/schedule';
 import { computeStreak, missedYesterday } from '@/lib/habits/streaks';
 import type { CheckInMap, DateKey, Habit } from '@/lib/types';
@@ -75,7 +75,7 @@ export const HabitCheckRow = memo(function HabitCheckRow({ habit, date, today, c
         </div>
       </div>
       <div className="hidden w-[68px] shrink-0 text-right sm:block" title={`Best: ${streak.best} ${streak.unit}s`}>
-        <span className="inline-flex items-center gap-1 text-sm font-bold tabular-nums" style={{ color: streak.current ? HABIT_COLORS[habit.color]?.text : undefined }}>
+        <span className={cn('inline-flex items-center gap-1 text-sm font-bold tabular-nums', streak.current > 0 && 'habit-text')} style={habitColorVars(habit.color)}>
           {streak.current > 0 && <Flame className="size-3.5" aria-hidden />}
           {streak.current}
         </span>

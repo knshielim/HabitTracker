@@ -16,7 +16,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { PlantIllustration, SearchIllustration } from '@/components/Illustrations';
 import { useToday } from '@/hooks/useToday';
 import { CATEGORIES, CATEGORY_KEYS, TIMES_OF_DAY, TIME_KEYS } from '@/lib/categories';
-import { HABIT_COLORS } from '@/lib/colors';
+import { HABIT_COLORS, habitColorVars } from '@/lib/colors';
 import { addDays, rangeKeys } from '@/lib/date';
 import { getCheckIn, isScheduled, isSuccess, scheduleLabel } from '@/lib/habits/schedule';
 import { habitRatio } from '@/lib/habits/stats';
@@ -75,7 +75,7 @@ function HabitRow({ habit, map, today, ws, sortable }: { habit: Habit; map: Chec
         <p className="text-[11px] text-fg-muted">30 days</p>
       </div>
       <div className="w-14 text-right">
-        <p className="inline-flex items-center gap-0.5 text-sm font-bold tabular-nums" style={{ color: streak.current ? HABIT_COLORS[habit.color].text : undefined }}><Flame className="size-3.5" aria-hidden />{streak.current}</p>
+        <p className={cn('inline-flex items-center gap-0.5 text-sm font-bold tabular-nums', streak.current > 0 && 'habit-text')} style={habitColorVars(habit.color)}><Flame className="size-3.5" aria-hidden />{streak.current}</p>
         <p className="text-[11px] text-fg-muted">{streak.unit}s</p>
       </div>
       <HabitMenu habit={habit} />
@@ -97,7 +97,7 @@ function HabitGridCard({ habit, map, today, ws }: { habit: Habit; map: CheckInMa
       <p className="text-xs text-fg-muted">{scheduleLabel(habit)} · {TIMES_OF_DAY[habit.timeOfDay].label}</p>
       <div className="my-4"><Dots habit={habit} map={map} today={today} /></div>
       <div className="mt-auto grid grid-cols-2 gap-2 rounded-lg bg-surface-2 p-3 text-center">
-        <div><p className="font-display text-lg font-bold" style={{ color: c.text }}>{streak.current}</p><p className="text-[11px] text-fg-muted">{streak.unit} streak</p></div>
+        <div><p className="habit-text font-display text-lg font-bold" style={habitColorVars(habit.color)}>{streak.current}</p><p className="text-[11px] text-fg-muted">{streak.unit} streak</p></div>
         <div><p className="font-display text-lg font-bold">{rate}%</p><p className="text-[11px] text-fg-muted">last 30 days</p></div>
       </div>
       {habit.status !== 'active' && <Badge className="absolute right-12 top-5" tone={habit.status === 'paused' ? 'warning' : 'neutral'}>{habit.status}</Badge>}

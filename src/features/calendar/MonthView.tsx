@@ -104,12 +104,12 @@ export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, tod
         </Button>
       </div>
 
-      <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="list" aria-label="Month summary">
         <Stat icon={<Target aria-hidden />} label="Completion" value={summary.started ? `${summary.rate}%` : '–'} />
         <Stat icon={<Sparkles aria-hidden />} label="Perfect days" value={summary.perfect} />
         <Stat icon={<Flame aria-hidden />} label="Best streak" value={`${summary.best} day${summary.best === 1 ? '' : 's'}`} />
         <Stat icon={<span aria-hidden>🙂</span>} label="Moods logged" value={summary.moods} />
-      </dl>
+      </div>
 
       <div className="card p-2 sm:p-3">
         <div className="mb-1 grid grid-cols-7 gap-1 sm:gap-2" aria-hidden>
@@ -141,11 +141,11 @@ export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, tod
 
 function Stat({ icon, label, value }: { icon: ReactNode; label: string; value: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 shadow-xs">
+    <div role="listitem" className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 shadow-xs">
       <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary-soft text-primary [&_svg]:size-4">{icon}</span>
       <div className="min-w-0">
-        <dt className="truncate text-2xs font-medium uppercase tracking-wide text-fg-subtle">{label}</dt>
-        <dd className="font-display text-lg font-semibold tabular-nums text-fg">{value}</dd>
+        <p className="truncate text-2xs font-medium uppercase tracking-wide text-fg-subtle">{label}</p>
+        <p className="font-display text-lg font-semibold tabular-nums text-fg">{value}</p>
       </div>
     </div>
   );
@@ -192,7 +192,7 @@ const DayCell = memo(function DayCell({
       className={cn(
         'group relative flex min-h-[54px] flex-col items-stretch rounded-md border border-transparent p-1 text-left transition-colors duration-fast sm:min-h-[92px] sm:p-2',
         'hover:border-border hover:bg-surface-2',
-        inMonth ? 'bg-surface-2/50' : 'opacity-40',
+        inMonth ? 'bg-surface-2/50' : 'opacity-60',
         future && inMonth && 'opacity-60',
         isToday && 'border-primary bg-primary-soft/60 ring-2 ring-primary/40',
       )}
