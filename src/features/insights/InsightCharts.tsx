@@ -66,7 +66,7 @@ export function CompletionChart({ data, bucket }: { data: SeriesPoint[]; bucket:
   return (
     <div className="h-64 sm:h-72">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+        <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
           <defs>
             <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={PRIMARY} stopOpacity={0.35} />
@@ -75,7 +75,7 @@ export function CompletionChart({ data, bucket }: { data: SeriesPoint[]; bucket:
           </defs>
           <CartesianGrid {...gridProps} />
           <XAxis dataKey="label" {...axisProps} interval="preserveStartEnd" minTickGap={mobile ? 28 : 16} tickMargin={8} />
-          <YAxis {...axisProps} domain={[0, 100]} ticks={mobile ? [0, 50, 100] : [0, 25, 50, 75, 100]} tickFormatter={(v: number) => `${v}%`} width={48} />
+          <YAxis {...axisProps} domain={[0, 100]} ticks={mobile ? [0, 50, 100] : [0, 25, 50, 75, 100]} tickFormatter={(v: number) => `${v}%`} width={42} />
           <Tooltip
             cursor={{ stroke: 'rgb(var(--border))', strokeWidth: 1 }}
             content={({ active, payload }) => {
@@ -145,8 +145,8 @@ export function CategoryDonut({ data, total }: { data: CategorySlice[]; total: n
   if (!data.length) return <div className="h-56"><ChartFallback>Check in on a habit to see your category mix.</ChartFallback></div>;
   const slices = data.map((d) => ({ ...d, color: hex(CATEGORIES[d.category].color) }));
   return (
-    <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
-      <div className="relative size-48 shrink-0">
+    <div className="flex flex-col items-center gap-4 sm:flex-row lg:flex-col 2xl:flex-row">
+      <div className="relative size-44 shrink-0">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Tooltip
@@ -187,10 +187,10 @@ export function WeekdayChart({ data, bestDay }: { data: WeekdayBar[]; bestDay: n
   return (
     <div className="h-56">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 20, right: 4, bottom: 0, left: -12 }}>
+        <BarChart data={data} margin={{ top: 20, right: 4, bottom: 0, left: 0 }}>
           <CartesianGrid {...gridProps} />
           <XAxis dataKey="short" {...axisProps} tickMargin={8} />
-          <YAxis {...axisProps} domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v: number) => `${v}%`} width={48} />
+          <YAxis {...axisProps} domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v: number) => `${v}%`} width={42} />
           <Tooltip
             cursor={CURSOR}
             content={({ active, payload }) => {
@@ -219,7 +219,7 @@ export function TimeOfDayChart({ data }: { data: SlotBar[] }) {
   return (
     <div className="h-56">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={rows} margin={{ top: 20, right: 4, bottom: 0, left: -12 }}>
+        <BarChart data={rows} margin={{ top: 20, right: 4, bottom: 0, left: 0 }}>
           <defs>
             <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="rgb(var(--info))" stopOpacity={1} />
@@ -228,7 +228,7 @@ export function TimeOfDayChart({ data }: { data: SlotBar[] }) {
           </defs>
           <CartesianGrid {...gridProps} />
           <XAxis dataKey="name" {...axisProps} tickMargin={8} interval={0} />
-          <YAxis {...axisProps} domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v: number) => `${v}%`} width={48} />
+          <YAxis {...axisProps} domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v: number) => `${v}%`} width={42} />
           <Tooltip
             cursor={CURSOR}
             content={({ active, payload }) => {
