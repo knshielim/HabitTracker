@@ -42,7 +42,7 @@ export function breakSlots(habits: Habit[], map: CheckInMap, from: DateKey, to: 
 }
 
 /** Is every habit scheduled on this day resting? `null` when nothing is scheduled at all. */
-function dayResting(habits: Habit[], map: CheckInMap, date: DateKey): boolean | null {
+export function dayResting(habits: Habit[], map: CheckInMap, date: DateKey): boolean | null {
   const due = activeHabits(habits).filter((h) => isScheduled(h, date));
   if (due.length === 0) return null;
   return due.every((h) => map[ciKey(h.id, date)]?.skipped);
