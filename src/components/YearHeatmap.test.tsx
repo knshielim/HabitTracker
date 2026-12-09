@@ -9,7 +9,7 @@ const checkIns = mapOf(...doneOn('a', ['2024-06-10', '2024-06-11']), ci('b', '20
 describe('YearHeatmap', () => {
   it('renders a summary image when not interactive', () => {
     render(<YearHeatmap habits={habits} checkIns={checkIns} today={today} weekStart={1} weeks={4} />);
-    const img = screen.getByRole('img');
+    const img = screen.getByRole('img', { name: /completion heatmap/i });
     expect(img).toHaveAccessibleName(/last 4 weeks/);
     expect(screen.getByText('Less')).toBeInTheDocument();
     expect(screen.getByTitle('Mon 10 Jun: 2 of 2 habits (100%)')).toBeInTheDocument();
