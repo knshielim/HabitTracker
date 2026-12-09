@@ -1,0 +1,53 @@
+# Progress — overnight build
+
+Branch: `claude/determined-wright-q9dsn1` (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
+
+## Phases
+- [x] P0 Recon & setup — empty repo; Vite + React 18 + TS strict, Tailwind, ESLint/Prettier, Vitest, .gitignore
+- [x] P1 Brand & design system — name "Sprig", logo, icons, tokens, themes, fonts, UI kit, `/#/design`
+- [x] P2 App shell — sidebar, mobile drawer + bottom tabs, routing (HashRouter), command palette, hotkeys, toasts, onboarding, storage with schema versioning
+- [x] P3 Core data model & logic — types, zod schemas, store, streaks/stats/freeze/tuning, demo data (~90 days)
+- [x] P4 Dashboard — faithful to reference + live data, clickable charts, count-ups, tip, heatmap, companion
+- [x] P5 Feature pages — habits, detail, calendar, insights, achievements, challenges, journal, settings
+- [x] P6 Analytics & insights — 18-rule engine, coach, weekly report
+- [x] P7 Extended features — see below
+- [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
+- [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
+- [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
+- [~] P11 Polish loop — in progress (see below)
+
+## §8 features
+MUST
+- [x] Streak freeze tokens (earn per 7-day streak, auto-apply, max 3) + rest days
+- [x] Notes & mood per check-in
+- [x] Focus timer (ring, pause, auto-log, persists across navigation, tab-title countdown)
+- [x] Templates library (48)
+- [x] Undo for check-offs and deletes
+- [x] Shareable progress card (PNG / copy)
+
+SHOULD
+- [x] Challenges 7/21/30/66 with progress path & celebration
+- [x] Weekly review ritual → journal
+- [x] Journal page with search
+- [x] Routines with one-tap complete
+- [x] Daily quote / tip
+- [x] Web Audio check-off sound (toggleable)
+- [x] Print-friendly monthly tracker
+
+WILD
+- [x] Growing companion (Pip) that wilts but never dies, renameable
+- [x] Year in pixels (mood/completion), exportable
+- [x] Difficulty auto-tuning suggestions
+- [x] Focus soundscapes (brown/pink/white noise)
+- [x] Local multi-profile support
+- [x] Calendar export (.ics)
+
+## Polish loop log
+- Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
+
+## Next up
+1. Lighthouse audit (CLI) and fix findings
+2. Keyboard-only walkthrough of dialogs & menus
+3. Bundle analysis (rollup-plugin-visualizer) and lazy-load heavy libs further
+4. Invent one new feature (log in DECISIONS.md)
+5. Refresh screenshots + README
