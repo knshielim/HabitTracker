@@ -209,12 +209,13 @@ function InsightGrid({ items }: { items: Insight[] }) {
 /* ---------------- KPIs ---------------- */
 function Kpi({ icon, color, label, value, sub }: { icon: ReactNode; color: string; label: string; value: ReactNode; sub?: ReactNode }) {
   return (
-    <Card className="flex items-center gap-3 p-4">
-      <IconChip color={color}>{icon}</IconChip>
+    <Card className="flex flex-col items-start gap-2 p-4 sm:flex-row sm:items-center sm:gap-3">
+      <IconChip color={color} className="hidden sm:inline-grid">{icon}</IconChip>
+      <IconChip color={color} size="sm" className="sm:hidden">{icon}</IconChip>
       <div className="min-w-0">
-        <div className="truncate text-xs font-medium text-fg-muted">{label}</div>
+        <div className="text-xs font-medium leading-tight text-fg-muted sm:truncate">{label}</div>
         <div className="font-display text-xl font-bold leading-tight text-fg sm:text-2xl">{value}</div>
-        {sub && <div className="truncate text-xs text-fg-subtle">{sub}</div>}
+        {sub && <div className="text-xs leading-snug text-fg-subtle sm:truncate">{sub}</div>}
       </div>
     </Card>
   );
