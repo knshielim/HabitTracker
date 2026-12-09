@@ -1,0 +1,77 @@
+import { lazy, Suspense } from 'react';
+import { createHashRouter, RouterProvider } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { Logomark } from '@/components/Logo';
+import { useApplyTheme } from '@/hooks/useTheme';
+import { selectActive, useStore } from '@/store/store';
+import { Layout, PageSkeleton } from './Layout';
+import { Toaster } from '@/components/Toaster';
+
+const Overview = lazy(() => import('@/features/overview/OverviewPage'));
+const Habits = lazy(() => import('@/features/habits/HabitsPage'));
+const HabitDetail = lazy(() => import('@/features/habits/HabitDetailPage'));
+const Calendar = lazy(() => import('@/features/calendar/CalendarPage'));
+const Insights = lazy(() => import('@/features/insights/InsightsPage'));
+const Achievements = lazy(() => import('@/features/achievements/AchievementsPage'));
+const Challenges = lazy(() => import('@/features/challenges/ChallengesPage'));
+const Journal = lazy(() => import('@/features/journal/JournalPage'));
+const Settings = lazy(() => import('@/features/settings/SettingsPage'));
+const Design = lazy(() => import('@/features/design/DesignPage'));
+const NotFound = lazy(() => import('@/features/misc/NotFoundPage'));
+const Onboarding = lazy(() => import('@/features/onboarding/Onboarding'));
+const PrintPage = lazy(() => import('@/features/calendar/PrintPage'));
+
+const router = createHashRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <Overview /> },
+      { path: 'habits', element: <Habits /> },
+      { path: 'habits/:id', element: <HabitDetail /> },
+      { path: 'calendar', element: <Calendar /> },
+      { path: 'insights', element: <Insights /> },
+      { path: 'achievements', element: <Achievements /> },
+      { path: 'challenges', element: <Challenges /> },
+      { path: 'journal', element: <Journal /> },
+      { path: 'settings', element: <Settings /> },
+      { path: 'design', element: <Design /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+  { path: '/print', element: <Suspense fallback={null}><PrintPage /></Suspense> },
+]);
+
+function Splash() {
+  return (
+    <div className="grid min-h-dvh place-items-center" aria-busy="true" aria-label="Loading Sprig">
+      <div className="flex flex-col items-center gap-4">
+        <Logomark size={56} className="animate-pulse" />
+        <p className="text-sm text-fg-muted">Watering your habits…</p>
+      </div>
+    </div>
+  );
+}
+
+export function App() {
+  useApplyTheme();
+  const hydrated = useStore((s) => s.hydrated);
+  const onboarded = useStore((s) => selectActive(s).profile.onboarded);
+  return (
+    <MotionConfig reducedMotion="user">
+      <TooltipProvider>
+        {!hydrated ? (
+          <Splash />
+        ) : !onboarded ? (
+          <Suspense fallback={<Splash />}>
+            <Onboarding />
+            <Toaster />
+          </Suspense>
+        ) : (
+          <RouterProvider router={router} fallbackElement={<PageSkeleton />} />
+        )}
+      </TooltipProvider>
+    </MotionConfig>
+  );
+}

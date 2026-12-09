@@ -1,0 +1,71 @@
+/**
+ * User-facing strings live here so the app is ready for translation.
+ * Components import `t` and read by key. Keep keys grouped by screen.
+ */
+export const en = {
+  app: { name: 'Sprig', tagline: 'Tiny habits. Real growth.' },
+  nav: {
+    overview: 'Overview',
+    habits: 'Habits',
+    calendar: 'Calendar',
+    insights: 'Insights',
+    achievements: 'Achievements',
+    journal: 'Journal',
+    challenges: 'Challenges',
+    settings: 'Settings',
+    design: 'Design system',
+    more: 'More',
+  },
+  sidebar: { motto: 'Small habits, big changes.', mottoSub: 'Every check-in is a vote for who you’re becoming.' },
+  header: { subtitle: 'Let’s build some great habits today.', streakPill: (n: number) => `${n} day streak`, today: 'Today' },
+  stats: {
+    completed: 'Habits completed',
+    keepItUp: 'Keep it up!',
+    allDone: 'All done — amazing!',
+    nothingDue: 'Nothing due today',
+    streak: 'Current streak',
+    best: (n: number) => `Best: ${n} days`,
+    successRate: 'Success rate',
+    thisMonth: 'This month',
+    total: 'Total habits',
+    active: (n: number) => `${n} active`,
+  },
+  empty: {
+    habitsTitle: 'Plant your first habit',
+    habitsBody: 'Start tiny — two minutes counts. Pick a template or create your own.',
+    todayTitle: 'Nothing scheduled today',
+    todayBody: 'Enjoy the breather, or add a habit for today.',
+    journalTitle: 'Your journal is waiting',
+    journalBody: 'Notes from check-ins, daily reflections and weekly reviews will gather here.',
+    insightsTitle: 'Insights grow with your data',
+    insightsBody: 'Check in for a few days and your personal patterns will start to appear.',
+    searchTitle: 'No matches',
+    searchBody: 'Try a different search or clear the filters.',
+  },
+  actions: {
+    addHabit: 'Add habit',
+    newHabit: 'New habit',
+    save: 'Save',
+    cancel: 'Cancel',
+    delete: 'Delete',
+    edit: 'Edit',
+    pause: 'Pause',
+    resume: 'Resume',
+    archive: 'Archive',
+    unarchive: 'Restore',
+    undo: 'Undo',
+    viewAll: 'View all',
+    export: 'Export data',
+    import: 'Import data',
+  },
+  toasts: {
+    checked: (name: string) => `${name} done!`,
+    unchecked: (name: string) => `${name} unchecked`,
+    skipped: (name: string) => `Rest day for ${name}`,
+    deleted: (name: string) => `Deleted “${name}”`,
+    freezeSaved: (name: string, n: number) => `A streak freeze saved your ${n}-day ${name} streak 🧊`,
+    perfectDay: 'Perfect day! Every habit done 🎉',
+  },
+} as const;
+
+export const t = en;
