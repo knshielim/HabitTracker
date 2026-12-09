@@ -1,6 +1,6 @@
 # Progress — overnight build
 
-Branch: `claude/determined-wright-q9dsn1` (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
+Branch: `claude/determined-wright-y406kk` — newest; contains all earlier run branches (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
 
 ## Phases
 - [x] P0 Recon & setup — empty repo; Vite + React 18 + TS strict, Tailwind, ESLint/Prettier, Vitest, .gitignore
@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-q9dsn1` (see DECISIONS.md). Status legend: [x]
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 4 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 6 passes done (see log); continue with 'Next up'
 
 ## §8 features
 MUST
@@ -43,14 +43,16 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 6 (run 3): fresh-start walkthrough — fixed 830px-wide dashboard on phones (year heatmap grid track) and added an E2E no-overflow guard; honest weekly note ("never 'Up 0 pts'") and monthly empty state; React Router v7 flags (console clean); Challenges empty state gets "Create a habit". Scripted keyboard walkthrough: all 251 focusable elements across 9 pages show a visible focus change. New feature: **Take a break** (bulk rest days, banner, back-early, coach intent).
+- Pass 5 (run 2): if-then cues, PWA install shortcuts, dashboard 1280px layout tweak.
 - Pass 4: mobile layout review — KPI labels wrap on small screens; docs, report, blockers finalised.
 - Pass 3: axe-core scan of all pages (light/dark, desktop/mobile) — fixed dark-mode habit-colour contrast, calendar dl markup, unnamed progressbar, aria-hidden focusable chart, scroll region focus. Now zero serious/critical violations.
 - Pass 2: Lighthouse 79→91 perf (stopped preloading Recharts, lazy command palette); A11y/BP/SEO 100. Added E2E smoke to CI. New feature: "Never miss twice".
 - Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
 
 ## Next up (for the next run)
-1. Keisha: create `main` from this branch and enable Pages (see OVERNIGHT_REPORT.md)
-2. Move remaining inline page copy into `src/lib/i18n/en.ts`
-3. Keyboard-only walkthrough of every dialog/menu (axe passes; manual pass still worthwhile)
+1. Keisha: create `main` from `claude/determined-wright-y406kk` and enable Pages (see OVERNIGHT_REPORT.md)
+2. Refresh `docs/screenshots/` (`npm run build && npm run screenshots`) — the dashboard can now show the break banner; add a Take-a-break shot to the README
+3. Move remaining inline page copy into `src/lib/i18n/en.ts`
 4. Split the Recharts chunk further / lazy-load framer-motion on non-animated pages
-5. PWA manifest shortcuts ("Check in", "Start focus timer") and screenshots for richer install UI
+5. Show planned breaks on the Calendar month view (e.g. a 🌴 marker on all-rest days)
