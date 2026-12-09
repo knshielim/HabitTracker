@@ -14,6 +14,7 @@ const HabitEditor = lazy(() => import('@/features/habits/HabitEditor'));
 const CoachPanel = lazy(() => import('@/features/coach/CoachPanel'));
 const WeeklyReview = lazy(() => import('@/features/journal/WeeklyReview'));
 const ShareCard = lazy(() => import('@/features/share/ShareCard'));
+const BreakDialog = lazy(() => import('@/features/breaks/BreakDialog'));
 const FocusWidget = lazy(() => import('@/features/focus/FocusWidget'));
 
 export function PageSkeleton() {
@@ -40,6 +41,7 @@ function LazyGlobals() {
       {ui.coach && <CoachPanel />}
       {ui.review && <WeeklyReview />}
       {ui.share && <ShareCard />}
+      {ui.breakDialog && <BreakDialog />}
       <FocusWidget />
     </Suspense>
   );

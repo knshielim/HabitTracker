@@ -49,12 +49,20 @@ function dayResting(habits: Habit[], map: CheckInMap, date: DateKey): boolean | 
 }
 
 /**
- * The break the user is on right now, if any: today has at least one scheduled habit and
- * all of them are rest days. The break runs until the last consecutive all-rest day
- * (days with nothing scheduled don't interrupt it).
+ * The break the user is on right now, if any. Today counts when every habit due today is
+ * resting — or, if the break was planned mid-day, already done or resting with at least one
+ * rest day and the break carrying on tomorrow or later. The break runs until the last
+ * consecutive all-rest day (days with nothing scheduled don't interrupt it).
  */
 export function currentBreak(habits: Habit[], map: CheckInMap, today: DateKey): { from: DateKey; to: DateKey; days: number } | null {
-  if (dayResting(habits, map, today) !== true) return null;
+  const dueToday = activeHabits(habits).filter((h) => isScheduled(h, today));
+  if (dueToday.length === 0) return null;
+  const restingToday = dueToday.filter((h) => map[ciKey(h.id, today)]?.skipped).length;
+  const settledToday = dueToday.every((h) => {
+    const ci = map[ciKey(h.id, today)];
+    return ci?.skipped || ci?.completed;
+  });
+  if (restingToday === 0 || !settledToday) return null;
   let to = today;
   for (let i = 1; i <= MAX_BREAK_DAYS * 2; i++) {
     const d = addDays(today, i);
@@ -62,6 +70,7 @@ export function currentBreak(habits: Habit[], map: CheckInMap, today: DateKey): 
     if (r === false) break;
     if (r === true) to = d;
   }
+  if (restingToday < dueToday.length && to === today) return null;
   return { from: today, to, days: diffDays(today, to) + 1 };
 }
 
