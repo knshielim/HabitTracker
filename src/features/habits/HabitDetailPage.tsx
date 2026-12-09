@@ -1,3 +1,4 @@
+import { formatPlan } from '@/lib/habits/cues';
 import { ArrowLeft, Flame, Pause, Pencil, Play, Timer, Trophy } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -82,6 +83,7 @@ export default function HabitDetailPage() {
               {measurable && ` · ${habit.target} ${habit.type === 'duration' ? 'min' : habit.unit} a day`}
               {habit.endDate && ` · until ${formatDate(habit.endDate, { month: 'short', day: 'numeric', year: 'numeric' })}`}
             </p>
+            {habit.cue && <p className="mt-2 text-sm text-fg-muted"><span aria-hidden>↪ </span><span className="font-medium text-fg">Plan:</span> {formatPlan(habit.cue, habit.name)}</p>}
             {habit.why && <p className="mt-3 max-w-2xl border-l-2 pl-3 text-sm italic text-fg-muted" style={{ borderColor: c.fg }}>“{habit.why}”</p>}
           </div>
           <div className="flex flex-wrap items-center gap-2">

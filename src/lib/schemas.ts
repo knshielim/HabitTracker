@@ -27,6 +27,7 @@ export const habitSchema = z.object({
   timeOfDay,
   reminders: z.array(z.string().regex(/^\d{2}:\d{2}$/)),
   why: z.string().max(280).optional(),
+  cue: z.string().max(120).optional(),
   startDate: dateKey,
   endDate: dateKey.optional(),
   order: z.number(),

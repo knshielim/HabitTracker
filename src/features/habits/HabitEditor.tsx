@@ -16,6 +16,7 @@ import { CATEGORIES, CATEGORY_KEYS, TIMES_OF_DAY, TIME_KEYS } from '@/lib/catego
 import { HABIT_COLORS, HABIT_COLOR_KEYS } from '@/lib/colors';
 import { weekdayNames } from '@/lib/date';
 import { scheduleLabel } from '@/lib/habits/schedule';
+import { cueSuggestions, formatPlan } from '@/lib/habits/cues';
 import { toast } from '@/lib/toast';
 import type { HabitType } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -36,7 +37,7 @@ const STEPS: { title: string; fields: FieldPath<EditorValues>[] }[] = [
   { title: 'Basics', fields: ['name', 'emoji', 'color', 'category'] },
   { title: 'Goal', fields: ['type', 'target', 'unit', 'step'] },
   { title: 'Schedule', fields: ['scheduleKind', 'days', 'n', 'timeOfDay', 'startDate', 'endMode', 'endDate', 'challengeDays'] },
-  { title: 'Motivation', fields: ['why', 'reminders'] },
+  { title: 'Motivation', fields: ['why', 'cue', 'reminders'] },
 ];
 
 export default function HabitEditor() {
@@ -267,6 +268,16 @@ export default function HabitEditor() {
                       <Field label="Why does this matter to you?" hint="We’ll show this when your streak needs a little nudge." error={errors.why?.message}>
                         {(p) => <Textarea {...p} {...register('why')} placeholder="e.g. I want to feel calmer and sleep better." maxLength={280} />}
                       </Field>
+                      <Field label="When will you do it?" hint="An if-then plan (“After I…, I will…”) makes a habit far more likely to stick." error={errors.cue?.message}>
+                        {(p) => <Input {...p} {...register('cue')} placeholder="e.g. After I pour my morning coffee" maxLength={120} />}
+                      </Field>
+                      <div className="-mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Cue suggestions">
+                        {cueSuggestions(v.timeOfDay ?? 'anytime').map((s) => (
+                          <button key={s} type="button" onClick={() => setValue('cue', s, { shouldDirty: true })} className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-fg-muted transition-colors hover:border-primary/40 hover:text-primary">
+                            {s}
+                          </button>
+                        ))}
+                      </div>
                       <Controller
                         control={control}
                         name="reminders"
@@ -326,6 +337,7 @@ export default function HabitEditor() {
                     <p className="text-xs text-fg-muted">{measurable ? `0/${v.target || '?'} ${v.type === 'duration' ? 'min' : v.unit || 'times'}` : v.type === 'quit' ? 'Stay on track today' : 'Not completed'}</p>
                   </div>
                 </div>
+                {v.cue && <p className="mt-3 text-xs text-fg-muted"><span aria-hidden>↪</span> {formatPlan(v.cue, v.name || 'do it')}</p>}
                 {v.why && <p className="mt-3 border-l-2 pl-3 text-xs italic text-fg-muted" style={{ borderColor: color.fg }}>“{v.why}”</p>}
                 {v.reminders?.length > 0 && <p className="mt-3 text-xs text-fg-muted">🔔 {v.reminders.join(', ')}</p>}
               </div>

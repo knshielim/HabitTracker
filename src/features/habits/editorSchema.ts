@@ -22,6 +22,7 @@ export const editorSchema = z
     endDate: z.string().optional(),
     challengeDays: z.coerce.number().int().min(1).max(365),
     why: z.string().trim().max(280, 'Keep it under 280 characters').optional(),
+    cue: z.string().trim().max(120, 'Keep it under 120 characters').optional(),
     reminders: z.array(z.string().regex(/^\d{2}:\d{2}$/)),
   })
   .superRefine((v, ctx) => {
@@ -66,6 +67,7 @@ export function toHabitInput(v: EditorValues): HabitInput {
     timeOfDay: v.timeOfDay,
     reminders: [...new Set(v.reminders)].sort(),
     why: v.why?.trim() || undefined,
+    cue: v.cue?.trim() || undefined,
     startDate: v.startDate,
     endDate,
   };
@@ -90,6 +92,7 @@ export function fromHabit(h: Partial<Habit>, today: string): EditorValues {
     endDate: h.endDate,
     challengeDays: 30,
     why: h.why ?? '',
+    cue: h.cue ?? '',
     reminders: h.reminders ?? [],
   };
 }

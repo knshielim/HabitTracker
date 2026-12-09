@@ -61,7 +61,10 @@ export const HabitCheckRow = memo(function HabitCheckRow({ habit, date, today, c
           )}
         </span>
         <div className="flex min-w-0 items-center gap-1.5">
-          <p className={cn('truncate text-xs', done ? 'text-success-strong' : 'text-fg-muted')}>{sub}</p>
+          <p className={cn('truncate text-xs', done ? 'text-success-strong' : 'text-fg-muted')}>
+            {sub}
+            {!done && habit.cue && <span className="hidden md:inline" title={`Plan: ${habit.cue}`}> · ↪ {habit.cue}</span>}
+          </p>
           {measurable && !readOnly && (
             <span className="flex shrink-0 items-center gap-0.5">
               <button type="button" onClick={() => add(habit, date, -step)} disabled={!ci || ci.value <= 0} className="grid size-6 place-items-center rounded-md border border-border text-fg-muted hover:bg-surface-3 hover:text-fg disabled:opacity-30" aria-label={`Decrease ${habit.name} by ${step}`}>
