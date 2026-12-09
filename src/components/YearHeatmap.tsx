@@ -146,9 +146,29 @@ export const YearHeatmap = memo(function YearHeatmap({
   const activeIdx = focusIdx ?? (todayIndex >= 0 ? todayIndex : cells.length - 1);
 
   // Scroll to the most recent week on mount / when the range changes.
+  // Keep it pinned to the end while the layout settles (fonts, animations, resizes) until the user scrolls.
   useLayoutEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollLeft = el.scrollWidth;
+    if (!el) return;
+    let userScrolled = false;
+    const pin = () => {
+      if (!userScrolled) el.scrollLeft = el.scrollWidth;
+    };
+    pin();
+    const onUser = () => (userScrolled = true);
+    el.addEventListener('pointerdown', onUser);
+    el.addEventListener('wheel', onUser, { passive: true });
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(pin) : null;
+    ro?.observe(el);
+    const raf = requestAnimationFrame(pin);
+    const t = window.setTimeout(pin, 600);
+    return () => {
+      ro?.disconnect();
+      cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+      el.removeEventListener('pointerdown', onUser);
+      el.removeEventListener('wheel', onUser);
+    };
   }, [start]);
 
   const onKeyDown = useCallback(
