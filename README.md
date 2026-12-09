@@ -31,7 +31,7 @@ A beautiful, private, offline-first habit tracker with streaks, analytics, achie
 | <img src="docs/screenshots/overview-desktop-dark.png" alt="Dashboard, dark mode" /> | **Dashboard.** Live stat cards with count-up numbers, a today checklist with animated check marks, routines you can complete in one tap, weekly bars you can click to jump to a day, a monthly trend line, habit streaks, achievements, a top insight, a year heatmap and **Pip**, your companion plant. |
 | <img src="docs/screenshots/habits-desktop-light.png" alt="Habits list" /> | **Habits.** Yes/No, count, duration (with a focus timer) and quit habits. Flexible schedules: daily, specific weekdays, N× per week, every N days, N× per month. List or grid view, filters, search, drag-and-drop ordering, routines and **48 one-click templates**. |
 | <img src="docs/screenshots/calendar-desktop-light.png" alt="Calendar" /> | **Calendar.** Month view with completion rings, a day panel for backfilling, notes and mood, a GitHub-style year heatmap, a **Year in Pixels** view you can export as an image, and a print-friendly monthly tracker. |
-| <img src="docs/screenshots/insights-desktop-dark.png" alt="Insights" /> | **Insights.** Completion over time, by habit, category, weekday and time of day. A streak leaderboard, most improved, needs attention, habit-pair and mood correlations, 18 ranked insight rules, and a downloadable weekly report. |
+| <img src="docs/screenshots/insights-desktop-dark.png" alt="Insights" /> | **Insights.** Completion over time, by habit, category, weekday and time of day. A streak leaderboard, most improved, needs attention, habit-pair and mood correlations, 19 ranked insight rules, and a downloadable weekly report. |
 | <img src="docs/screenshots/achievements-desktop-light.png" alt="Achievements" /> | **Achievements.** 32 badges, XP and levels with a level-up celebration, "almost there" nudges and an unlock timeline. |
 
 **Also included:**
@@ -102,7 +102,7 @@ On the first run, choose **Load demo data** to explore 90 days of realistic hist
 
 Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which builds with `base=/<repo-name>/` and publishes to GitHub Pages.
 
-> **One-time setup:** in the repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+> **One-time setup:** make sure a `main` branch exists (create it from the build branch if needed), then go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
 
 ## 🧪 Quality
 
