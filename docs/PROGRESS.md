@@ -55,4 +55,4 @@ WILD
 2. Refresh `docs/screenshots/` (`npm run build && npm run screenshots`) — the dashboard can now show the break banner; add a Take-a-break shot to the README
 3. Move remaining inline page copy into `src/lib/i18n/en.ts`
 4. Split the Recharts chunk further / lazy-load framer-motion on non-animated pages
-5. Show planned breaks on the Calendar month view (e.g. a 🌴 marker on all-rest days)
+5. ~~Show planned breaks on the Calendar month view~~ done (🌴 marker)
