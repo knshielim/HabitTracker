@@ -12,7 +12,7 @@ describe('gemini provider', () => {
     expect((init?.headers as Record<string, string>)['x-goog-api-key']).toBe('k');
   });
   it('surfaces API errors', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ error: { message: 'API key not valid' } }), { status: 400 }));
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(JSON.stringify({ error: { message: 'API key not valid' } }), { status: 400 }));
     await expect(geminiProvider.ask({ question: 'hi', summary: {}, apiKey: 'bad', model: 'm' })).rejects.toThrow('API key not valid');
     expect(await testConnection('bad', 'm')).toEqual({ ok: false, message: 'API key not valid' });
   });
