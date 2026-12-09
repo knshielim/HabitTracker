@@ -20,6 +20,7 @@ import { toast } from '@/lib/toast';
 import type { Challenge, Habit } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { selectActive, useData, useStore } from '@/store/store';
+import { useUI } from '@/store/ui';
 import { CHALLENGE_LENGTHS, challengeName, challengeProgress } from './challengeProgress';
 import { PathLegend, ProgressPath } from './ProgressPath';
 
@@ -95,9 +96,13 @@ export default function ChallengesPage() {
                   : 'Create a habit first, then come back to turn it into a challenge.'
               }
               action={
-                available.length > 0 && (
+                available.length > 0 ? (
                   <Button onClick={() => setStartOpen(true)}>
                     <Flag aria-hidden /> Start your first challenge
+                  </Button>
+                ) : (
+                  <Button onClick={() => useUI.getState().openEditor()}>
+                    <Plus aria-hidden /> Create a habit
                   </Button>
                 )
               }
