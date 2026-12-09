@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#5b4bea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b13" media="(prefers-color-scheme: dark)" />
+    <title>Sprig — tiny habits, real growth</title>
+    <meta name="description" content="Sprig is a free, offline-first habit tracker with streaks, beautiful analytics, achievements and a private on-device coach. No account needed." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sprig — tiny habits, real growth" />
+    <meta property="og:description" content="Build small habits that stick. Streaks, insights, achievements and a growing companion — all private, all on your device." />
+    <meta property="og:image" content="https://knshielim.github.io/HabitTracker/og-image.png" />
+    <meta property="og:url" content="https://knshielim.github.io/HabitTracker/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Apply theme before paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('sprig-theme') || 'system';
+          var a = localStorage.getItem('sprig-accent') || 'iris';
+          var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+          if (a !== 'iris') document.documentElement.dataset.accent = a;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Sprig needs JavaScript to run. It's a fully offline app — nothing is sent anywhere.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
