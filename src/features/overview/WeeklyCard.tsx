@@ -1,5 +1,6 @@
 import { TrendingDown, TrendingUp } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { Card, CardHeader } from '@/components/ui/card';
 import { Select } from '@/components/ui/input';
@@ -12,6 +13,7 @@ import { cn } from '@/lib/utils';
 export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileData; today: DateKey; date: DateKey; onSelectDay: (d: DateKey) => void }) {
   const [which, setWhich] = useState<'this' | 'last'>('this');
   const ws = data.profile.settings.weekStart;
+  const animate = !useReducedMotion();
   const start = addDays(startOfWeekKey(today, ws), which === 'this' ? 0 : -7);
   const series = useMemo(() => {
     const s = dailySeries(data.habits, data.checkIns, start, addDays(start, 6), ws);
@@ -59,7 +61,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
             <Bar dataKey="rate" radius={[8, 8, 8, 8]} maxBarSize={34} onClick={(d) => {
               const p = (d as unknown as { payload?: { date?: string; future?: boolean } }).payload;
               if (p?.date && !p.future) onSelectDay(p.date);
-            }} className="cursor-pointer" isAnimationActive>
+            }} className="cursor-pointer" isAnimationActive={animate}>
               {series.map((d) => (
                 <Cell key={d.date} fill={d.future ? 'rgb(var(--surface-3))' : 'url(#wk-bar)'} stroke={d.date === date ? 'rgb(var(--primary-strong))' : undefined} strokeWidth={d.date === date ? 2 : 0} />
               ))}

@@ -68,14 +68,14 @@ export default function OverviewPage() {
             </span>
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <Tooltip content={`Best: ${stats.streak.best} days. A day counts when you complete at least one habit.`}>
             <span className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-sm font-semibold shadow-xs" tabIndex={0}>
-              <Flame className="size-4 text-warning" aria-hidden /> {t.header.streakPill(stats.streak.current)}
+              <Flame className="size-4 text-warning" aria-hidden /> <span className="sm:hidden">{stats.streak.current}<span className="sr-only"> day streak</span></span><span className="hidden sm:inline">{t.header.streakPill(stats.streak.current)}</span>
             </span>
           </Tooltip>
           <DateNavigator date={date} today={today} backfillDays={backfill} onChange={setDate} />
-          <button onClick={() => useUI.getState().set({ share: true })} className="grid size-10 place-items-center rounded-lg border border-border bg-surface text-fg-muted shadow-xs hover:text-primary" aria-label="Share your progress">
+          <button onClick={() => useUI.getState().set({ share: true })} className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-surface text-fg-muted shadow-xs hover:text-primary" aria-label="Share your progress">
             <Share2 className="size-4" />
           </button>
         </div>

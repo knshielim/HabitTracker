@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Area, AreaChart, CartesianGrid, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Card, CardHeader } from '@/components/ui/card';
 import { Select } from '@/components/ui/input';
@@ -12,6 +13,7 @@ type Range = 'month' | 'last' | '90';
 export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; today: DateKey; onSelectDay: (d: DateKey) => void }) {
   const [range, setRange] = useState<Range>('month');
   const ws = data.profile.settings.weekStart;
+  const animate = !useReducedMotion();
   const [from, to] = useMemo((): [DateKey, DateKey] => {
     if (range === 'month') return [startOfMonthKey(today), today];
     if (range === 'last') {
@@ -74,7 +76,7 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
               if (!active || !p) return null;
               return <ChartTooltipBox title={formatDate(p.date, { weekday: 'short', month: 'short', day: 'numeric' })} rows={[{ label: range === '90' ? '7-day avg' : 'Completed', value: range === '90' ? `${p.rate}%` : `${p.done}/${p.due} · ${p.rate}%`, color: 'rgb(var(--primary))' }]} />;
             }} />
-            <Area type="monotone" dataKey="rate" stroke="rgb(var(--primary))" strokeWidth={2.5} fill="url(#mo-fill)" dot={series.length <= 31 ? { r: 2.5, fill: 'rgb(var(--surface))', stroke: 'rgb(var(--primary))', strokeWidth: 2 } : false} activeDot={{ r: 5, className: 'cursor-pointer' }} />
+            <Area isAnimationActive={animate} type="monotone" dataKey="rate" stroke="rgb(var(--primary))" strokeWidth={2.5} fill="url(#mo-fill)" dot={series.length <= 31 ? { r: 2.5, fill: 'rgb(var(--surface))', stroke: 'rgb(var(--primary))', strokeWidth: 2 } : false} activeDot={{ r: 5, className: 'cursor-pointer' }} />
             {last && (
               <ReferenceDot x={last.label} y={last.rate} r={5} fill="rgb(var(--primary))" stroke="rgb(var(--surface))" strokeWidth={2} label={{ value: `${last.rate}%`, position: 'top', offset: 10, className: 'fill-primary text-xs font-bold' }} />
             )}

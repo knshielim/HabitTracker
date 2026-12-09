@@ -11,7 +11,7 @@ function Stat({ icon, color, label, value, suffix, sub, subTone, children }: { i
       <IconChip color={color} size="lg" className="hidden sm:inline-grid">{icon}</IconChip>
       <IconChip color={color} size="sm" className="sm:hidden">{icon}</IconChip>
       <div className="min-w-0">
-        <p className="truncate text-xs font-medium text-fg-muted sm:text-sm">{label}</p>
+        <p className="text-xs font-medium leading-tight text-fg-muted sm:truncate sm:text-sm">{label}</p>
         <p className="mt-0.5 font-display text-2xl font-bold tracking-tight sm:text-[1.75rem]">
           <CountUp value={value} />
           {children}

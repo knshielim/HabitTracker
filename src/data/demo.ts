@@ -64,6 +64,8 @@ export function generateDemoData(today: string, name = 'Keisha', seed = 42): Pro
       const roll = rnd();
       const ts = fromKey(date).getTime() - 12 * 3600_000 + (d.hour + rnd() * 1.5) * 3600_000;
       if (h.status === 'paused' && ago < 12) continue;
+      // A couple of genuinely off days (travel, illness) keep the demo honest.
+      if (ago === 27 || ago === 58) continue;
       if (hot || roll < p) {
         const value = h.type === 'count' ? Math.max(h.target!, Math.round(h.target! * (0.9 + rnd() * 0.3))) : h.type === 'duration' ? Math.round(h.target! * (1 + rnd() * 0.6)) : 1;
         const mood = rnd() < 0.35 ? ((3 + Math.floor(rnd() * 3)) as Mood) : undefined;
