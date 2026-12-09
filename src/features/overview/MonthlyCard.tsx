@@ -52,7 +52,7 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
           </Select>
         }
       />
-      <figure className="h-[240px] px-2 pb-3 pt-4" aria-label={`Daily completion from ${formatDate(from)} to ${formatDate(to)}, averaging ${avg}%. Latest ${last?.rate ?? 0}%.`}>
+      <figure className="relative h-[240px] px-2 pb-3 pt-4" aria-label={`Daily completion from ${formatDate(from)} to ${formatDate(to)}, averaging ${avg}%. Latest ${last?.rate ?? 0}%.`}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={series}
@@ -77,11 +77,18 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
               return <ChartTooltipBox title={formatDate(p.date, { weekday: 'short', month: 'short', day: 'numeric' })} rows={[{ label: range === '90' ? '7-day avg' : 'Completed', value: range === '90' ? `${p.rate}%` : `${p.done}/${p.due} · ${p.rate}%`, color: 'rgb(var(--primary))' }]} />;
             }} />
             <Area isAnimationActive={animate} type="monotone" dataKey="rate" stroke="rgb(var(--primary))" strokeWidth={2.5} fill="url(#mo-fill)" dot={series.length <= 31 ? { r: 2.5, fill: 'rgb(var(--surface))', stroke: 'rgb(var(--primary))', strokeWidth: 2 } : false} activeDot={{ r: 5, className: 'cursor-pointer' }} />
-            {last && (
+            {last && valid.length > 0 && (
               <ReferenceDot x={last.label} y={last.rate} r={5} fill="rgb(var(--primary))" stroke="rgb(var(--surface))" strokeWidth={2} label={{ value: `${last.rate}%`, position: 'top', offset: 10, className: 'fill-primary text-xs font-bold' }} />
             )}
           </AreaChart>
         </ResponsiveContainer>
+        {valid.length === 0 && (
+          <figcaption className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center">
+            <span className="rounded-full border border-border bg-surface/90 px-4 py-2 text-sm text-fg-muted shadow-sm backdrop-blur-sm">
+              {range === 'last' ? 'Nothing was tracked last month' : 'Your trend line grows with every check-in 🌱'}
+            </span>
+          </figcaption>
+        )}
       </figure>
     </Card>
   );

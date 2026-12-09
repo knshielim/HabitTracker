@@ -1,4 +1,4 @@
-import { TrendingDown, TrendingUp } from 'lucide-react';
+import { Sprout, TrendingDown, TrendingUp } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from 'recharts';
@@ -17,7 +17,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
   const start = addDays(startOfWeekKey(today, ws), which === 'this' ? 0 : -7);
   const series = useMemo(() => {
     const s = dailySeries(data.habits, data.checkIns, start, addDays(start, 6), ws);
-    return s.map((d) => ({ ...d, label: formatDate(d.date, { weekday: 'short' }), future: d.date > today, rateLabel: d.date > today ? '' : `${d.rate}%` }));
+    return s.map((d) => ({ ...d, label: formatDate(d.date, { weekday: 'short' }), future: d.date > today, rateLabel: d.date > today || d.due === 0 ? '' : `${d.rate}%` }));
   }, [data.habits, data.checkIns, start, ws, today]);
   const prev = useMemo(() => dailySeries(data.habits, data.checkIns, addDays(start, -7), addDays(start, -1), ws), [data.habits, data.checkIns, start, ws]);
   const avgOf = (xs: { rate: number; due: number }[]) => {
@@ -26,8 +26,10 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
   };
   const avg = avgOf(series.filter((d) => !d.future));
   const prevAvg = avgOf(prev);
-  const up = avg >= prevAvg;
-  const note = avg >= 80 ? 'Great consistency!' : up ? `Up ${avg - prevAvg} pts on last week` : 'Every day is a fresh start';
+  const hasData = series.some((d) => !d.future && d.due > 0);
+  const hadPrev = prev.some((d) => d.due > 0);
+  const up = hasData && avg >= prevAvg;
+  const note = weeklyNote({ hasData, hadPrev, avg, prevAvg });
   const summary = series.map((d) => `${d.label} ${d.future ? 'upcoming' : `${d.rate}%`}`).join(', ');
 
   return (
@@ -56,7 +58,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
             <Tooltip cursor={{ fill: 'rgb(var(--surface-2))', radius: 8 }} content={({ active, payload }) => {
               const p = payload?.[0]?.payload as (typeof series)[number] | undefined;
               if (!active || !p) return null;
-              return <ChartTooltipBox title={formatDate(p.date, { weekday: 'long', month: 'short', day: 'numeric' })} rows={p.future ? [{ label: 'Upcoming', value: '—' }] : [{ label: 'Completed', value: `${p.done}/${p.due}`, color: 'rgb(var(--primary))' }, { label: 'Rate', value: `${p.rate}%` }]} />;
+              return <ChartTooltipBox title={formatDate(p.date, { weekday: 'long', month: 'short', day: 'numeric' })} rows={p.future ? [{ label: 'Upcoming', value: '—' }] : p.due === 0 ? [{ label: 'Nothing due', value: '—' }] : [{ label: 'Completed', value: `${p.done}/${p.due}`, color: 'rgb(var(--primary))' }, { label: 'Rate', value: `${p.rate}%` }]} />;
             }} />
             <Bar dataKey="rate" radius={[8, 8, 8, 8]} maxBarSize={34} onClick={(d) => {
               const p = (d as unknown as { payload?: { date?: string; future?: boolean } }).payload;
@@ -76,9 +78,20 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
           <p className="font-display text-xl font-bold">{avg}%</p>
         </div>
         <p className={cn('inline-flex items-center gap-1 text-xs font-semibold', up ? 'text-success-strong' : 'text-fg-muted')}>
-          {up ? <TrendingUp className="size-4" /> : <TrendingDown className="size-4" />} {note}
+          {up ? <TrendingUp className="size-4" aria-hidden /> : hasData ? <TrendingDown className="size-4" aria-hidden /> : <Sprout className="size-4" aria-hidden />} {note}
         </p>
       </div>
     </Card>
   );
+}
+
+/** Friendly, honest one-liner under the weekly average — never "Up 0 pts". */
+export function weeklyNote({ hasData, hadPrev, avg, prevAvg }: { hasData: boolean; hadPrev: boolean; avg: number; prevAvg: number }): string {
+  if (!hasData) return 'Your week starts with one check-in';
+  if (avg >= 80) return 'Great consistency!';
+  if (!hadPrev) return 'First week on the board';
+  const diff = avg - prevAvg;
+  if (diff > 0) return `Up ${diff} pts on last week`;
+  if (diff === 0) return 'Steady with last week';
+  return 'Every day is a fresh start';
 }
