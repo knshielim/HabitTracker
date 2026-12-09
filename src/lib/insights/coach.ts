@@ -1,15 +1,16 @@
-import { addDays, startOfMonthKey, startOfWeekKey, weekdayNames } from '../date';
+import { addDays, formatDate, startOfMonthKey, startOfWeekKey, weekdayNames } from '../date';
 import { buildContext } from '../gamification/context';
 import { evaluateAchievements, nextAchievements } from '../gamification/achievements';
 import { computeXp, levelFromXp, levelTitle } from '../gamification/xp';
 import { dayRatio, habitRatio, habitWeekdayRates, rangeRatio, globalStreak, averageValue } from '../habits/stats';
+import { currentBreak } from '../habits/breaks';
 import { computeStreak } from '../habits/streaks';
 import type { DateKey, Habit, ProfileData } from '../types';
 import { generateInsights } from './engine';
 
 export type CoachIntent =
   | 'greeting' | 'help' | 'best-habit' | 'worst-habit' | 'last-week' | 'this-week' | 'today' | 'month'
-  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'thanks' | 'unknown';
+  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'thanks' | 'unknown';
 
 export interface CoachReply {
   intent: CoachIntent;
@@ -23,6 +24,7 @@ const DAYS = weekdayNames(0, 'long', 'en-US');
 const PATTERNS: [CoachIntent, RegExp][] = [
   ['thanks', /\b(thanks|thank you|cheers|ty)\b/],
   ['help', /\b(help|what can you|how do you work|commands?)\b/],
+  ['break', /\b(break|holiday|vacation|travel\w*|trip|going away|sick|unwell|ill)\b/],
   ['skip-pattern', /\b(skip|miss|forget|fail|struggle)\w*\b/],
   ['best-habit', /\b(best|strongest|top|most consistent|favou?rite)\b/],
   ['worst-habit', /\b(worst|weakest|lowest|least|struggling|behind)\b/],
@@ -85,9 +87,19 @@ export function askCoach(question: string, data: ProfileData, today: DateKey): C
     case 'help':
       return {
         intent,
-        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”',
+        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m going on holiday — what happens to my streaks?”',
         followUps: follow,
       };
+    case 'break': {
+      const brk = currentBreak(data.habits, data.checkIns, today);
+      if (brk) return { intent, text: `You're on a break until **${formatDate(brk.to, { weekday: 'long', month: 'short', day: 'numeric' })}** 🌴 Your streaks are paused, not lost. Back sooner? Tap “I'm back early” on the Overview.`, followUps: follow };
+      const tokens = data.profile.freezeTokens;
+      return {
+        intent,
+        text: `Life happens! Open **Calendar → Take a break** (or press Ctrl/⌘ K and type “break”) and pick your dates — every habit in that stretch becomes a rest day, so your streaks wait for you. For a single surprise miss you also hold ${tokens} streak freeze${tokens === 1 ? '' : 's'}, which I apply automatically.`,
+        followUps: ['What’s my longest streak?', 'How did I do last week?'],
+      };
+    }
     case 'best-habit':
     case 'worst-habit': {
       const rows = active.map((h) => ({ h, r: last30(h) })).filter((x) => x.r.due > 0);
