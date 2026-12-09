@@ -57,13 +57,13 @@ export function generateDemoData(today: string, name = 'Keisha', seed = 42): Pro
     const start = h.startDate;
     for (const date of rangeKeys(start, addDays(today, -1))) {
       if (!isScheduled(h, date)) continue;
-      const age = diffDays(date, today); // days ago (negative)
-      const trend = 0.12 * (1 - Math.abs(age) / 92); // improving over time
+      const ago = diffDays(date, today); // days ago
+      const trend = 0.12 * (1 - ago / 92); // improving over time
       const p = Math.min(0.97, d.p * (d.wd?.[weekday(date)] ?? 1) + trend);
-      const hot = d.hotStreak && -age <= d.hotStreak;
+      const hot = !!d.hotStreak && ago <= d.hotStreak;
       const roll = rnd();
       const ts = fromKey(date).getTime() - 12 * 3600_000 + (d.hour + rnd() * 1.5) * 3600_000;
-      if (h.status === 'paused' && -age < 12) continue;
+      if (h.status === 'paused' && ago < 12) continue;
       if (hot || roll < p) {
         const value = h.type === 'count' ? Math.max(h.target!, Math.round(h.target! * (0.9 + rnd() * 0.3))) : h.type === 'duration' ? Math.round(h.target! * (1 + rnd() * 0.6)) : 1;
         const mood = rnd() < 0.35 ? ((3 + Math.floor(rnd() * 3)) as Mood) : undefined;
