@@ -142,10 +142,10 @@ export default function HabitDetailPage() {
           <CardHeader title="Trend" subtitle="Weekly completion over the last 12 weeks" />
           <figure className="h-[220px] px-2 pb-3 pt-4" aria-label={`Weekly completion trend: ${stats.trend.map((t) => `${t.label} ${t.rate}%`).join(', ')}`}>
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={stats.trend} margin={{ top: 8, right: 16, left: -14, bottom: 0 }}>
+              <LineChart data={stats.trend} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="label" {...axisProps} interval="preserveStartEnd" minTickGap={24} />
-                <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={44} />
+                <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={40} />
                 <Tooltip content={({ active, payload }) => { const p = payload?.[0]?.payload as (typeof stats.trend)[number] | undefined; return active && p ? <ChartTooltipBox title={`Week of ${p.label}`} rows={[{ label: 'Completed', value: `${p.done}/${p.due} · ${p.rate}%`, color: c.fg }]} /> : null; }} />
                 <Line type="monotone" dataKey="rate" stroke={c.fg} strokeWidth={2.5} dot={{ r: 3, fill: c.fg }} />
               </LineChart>
@@ -156,10 +156,10 @@ export default function HabitDetailPage() {
           <CardHeader title="By weekday" subtitle="Last 90 days" />
           <figure className="h-[220px] px-2 pb-3 pt-4" aria-label={`Completion by weekday: ${stats.wd.map((w) => `${DAY_LONG[w.day]} ${w.rate}%`).join(', ')}`}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={[...stats.wd.slice(ws), ...stats.wd.slice(0, ws)].map((w) => ({ ...w, label: DAY_LONG[w.day].slice(0, 3) }))} margin={{ top: 8, right: 16, left: -14, bottom: 0 }}>
+              <BarChart data={[...stats.wd.slice(ws), ...stats.wd.slice(0, ws)].map((w) => ({ ...w, label: DAY_LONG[w.day].slice(0, 3) }))} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="label" {...axisProps} />
-                <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={44} />
+                <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={40} />
                 <Tooltip cursor={{ fill: 'rgb(var(--surface-2))' }} content={({ active, payload }) => { const p = payload?.[0]?.payload as { day: number; done: number; due: number; rate: number } | undefined; return active && p ? <ChartTooltipBox title={DAY_LONG[p.day]} rows={[{ label: 'Completed', value: `${p.done}/${p.due} · ${p.rate}%`, color: c.fg }]} /> : null; }} />
                 <Bar dataKey="rate" radius={[6, 6, 6, 6]} maxBarSize={32}>
                   {stats.wd.map((w) => <Cell key={w.day} fill={stats.best && w.day === stats.best.day ? c.fg : `${c.fg}80`} />)}

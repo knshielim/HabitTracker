@@ -53,19 +53,21 @@ export const HabitCheckRow = memo(function HabitCheckRow({ habit, date, today, c
         <Link to={`/habits/${habit.id}`} className={cn('block truncate text-sm font-semibold text-fg hover:text-primary', done && 'text-fg-muted line-through decoration-fg-subtle/60')}>
           {habit.name}
         </Link>
-        <p className={cn('truncate text-xs', done ? 'text-success-strong' : 'text-fg-muted')}>{sub}</p>
-      </div>
-      {measurable && !readOnly && (
-        <div className="flex items-center gap-1">
-          <button type="button" onClick={() => add(habit, date, -step)} disabled={!ci || ci.value <= 0} className="grid size-7 place-items-center rounded-md text-fg-muted hover:bg-surface-3 hover:text-fg disabled:opacity-30" aria-label={`Decrease ${habit.name} by ${step}`}>
-            <Minus className="size-3.5" />
-          </button>
-          <button type="button" onClick={() => add(habit, date, step)} className="grid size-7 place-items-center rounded-md text-fg-muted hover:bg-surface-3 hover:text-fg" aria-label={`Increase ${habit.name} by ${step}`}>
-            <Plus className="size-3.5" />
-          </button>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <p className={cn('truncate text-xs', done ? 'text-success-strong' : 'text-fg-muted')}>{sub}</p>
+          {measurable && !readOnly && (
+            <span className="flex shrink-0 items-center gap-0.5">
+              <button type="button" onClick={() => add(habit, date, -step)} disabled={!ci || ci.value <= 0} className="grid size-6 place-items-center rounded-md border border-border text-fg-muted hover:bg-surface-3 hover:text-fg disabled:opacity-30" aria-label={`Decrease ${habit.name} by ${step}`}>
+                <Minus className="size-3" />
+              </button>
+              <button type="button" onClick={() => add(habit, date, step)} className="grid size-6 place-items-center rounded-md border border-border text-fg-muted hover:bg-surface-3 hover:text-fg" aria-label={`Increase ${habit.name} by ${step}`}>
+                <Plus className="size-3" />
+              </button>
+            </span>
+          )}
         </div>
-      )}
-      <div className="hidden w-[84px] shrink-0 text-right sm:block" title={`Best: ${streak.best} ${streak.unit}s`}>
+      </div>
+      <div className="hidden w-[68px] shrink-0 text-right sm:block" title={`Best: ${streak.best} ${streak.unit}s`}>
         <span className="inline-flex items-center gap-1 text-sm font-bold tabular-nums" style={{ color: streak.current ? HABIT_COLORS[habit.color]?.text : undefined }}>
           {streak.current > 0 && <Flame className="size-3.5" aria-hidden />}
           {streak.current}
