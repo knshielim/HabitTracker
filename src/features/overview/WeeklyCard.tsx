@@ -17,7 +17,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
   const start = addDays(startOfWeekKey(today, ws), which === 'this' ? 0 : -7);
   const series = useMemo(() => {
     const s = dailySeries(data.habits, data.checkIns, start, addDays(start, 6), ws);
-    return s.map((d) => ({ ...d, label: formatDate(d.date, { weekday: 'short' }), future: d.date > today }));
+    return s.map((d) => ({ ...d, label: formatDate(d.date, { weekday: 'short' }), future: d.date > today, rateLabel: d.date > today ? '' : `${d.rate}%` }));
   }, [data.habits, data.checkIns, start, ws, today]);
   const prev = useMemo(() => dailySeries(data.habits, data.checkIns, addDays(start, -7), addDays(start, -1), ws), [data.habits, data.checkIns, start, ws]);
   const avgOf = (xs: { rate: number; due: number }[]) => {
@@ -65,7 +65,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
               {series.map((d) => (
                 <Cell key={d.date} fill={d.future ? 'rgb(var(--surface-3))' : 'url(#wk-bar)'} stroke={d.date === date ? 'rgb(var(--primary-strong))' : undefined} strokeWidth={d.date === date ? 2 : 0} />
               ))}
-              <LabelList dataKey="rate" position="top" offset={6} formatter={(v: number) => `${v}%`} className="fill-fg-muted text-[11px] font-semibold" />
+              <LabelList dataKey="rateLabel" position="top" offset={6} stroke="none" className="fill-fg-muted text-[11px] font-semibold" />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
