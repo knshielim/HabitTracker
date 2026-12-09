@@ -1,0 +1,86 @@
+import { useMemo, useState } from 'react';
+import { Area, AreaChart, CartesianGrid, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Card, CardHeader } from '@/components/ui/card';
+import { Select } from '@/components/ui/input';
+import { ChartTooltipBox, axisProps, gridProps } from '@/components/charts/ChartTooltip';
+import { addDays, endOfMonthKey, formatDate, startOfMonthKey } from '@/lib/date';
+import { dailySeries } from '@/lib/habits/stats';
+import type { DateKey, ProfileData } from '@/lib/types';
+
+type Range = 'month' | 'last' | '90';
+
+export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; today: DateKey; onSelectDay: (d: DateKey) => void }) {
+  const [range, setRange] = useState<Range>('month');
+  const ws = data.profile.settings.weekStart;
+  const [from, to] = useMemo((): [DateKey, DateKey] => {
+    if (range === 'month') return [startOfMonthKey(today), today];
+    if (range === 'last') {
+      const s = startOfMonthKey(addDays(startOfMonthKey(today), -1));
+      return [s, endOfMonthKey(s)];
+    }
+    return [addDays(today, -89), today];
+  }, [range, today]);
+
+  const series = useMemo(() => {
+    const raw = dailySeries(data.habits, data.checkIns, from, to, ws);
+    if (range !== '90') return raw.map((d) => ({ ...d, label: formatDate(d.date) }));
+    // 7-day rolling average keeps 90 days readable.
+    return raw.map((d, i) => {
+      const win = raw.slice(Math.max(0, i - 6), i + 1).filter((x) => x.due > 0);
+      const rate = win.length ? Math.round(win.reduce((a, b) => a + b.rate, 0) / win.length) : 0;
+      return { ...d, rate, label: formatDate(d.date) };
+    });
+  }, [data.habits, data.checkIns, from, to, ws, range]);
+
+  const last = series[series.length - 1];
+  const valid = series.filter((d) => d.due > 0);
+  const avg = valid.length ? Math.round(valid.reduce((a, b) => a + b.rate, 0) / valid.length) : 0;
+  const ticks = series.length > 1 ? [series[0].label, series[Math.floor(series.length / 3)].label, series[Math.floor((2 * series.length) / 3)].label, last.label] : undefined;
+
+  return (
+    <Card className="flex flex-col">
+      <CardHeader
+        title="Monthly Progress"
+        subtitle={`Average ${avg}% · ${range === '90' ? '7-day rolling average' : 'daily completion'}`}
+        action={
+          <Select aria-label="Choose range" value={range} onChange={(e) => setRange(e.target.value as Range)} className="h-8 w-[128px] text-xs">
+            <option value="month">This Month</option>
+            <option value="last">Last Month</option>
+            <option value="90">Last 90 days</option>
+          </Select>
+        }
+      />
+      <figure className="h-[240px] px-2 pb-3 pt-4" aria-label={`Daily completion from ${formatDate(from)} to ${formatDate(to)}, averaging ${avg}%. Latest ${last?.rate ?? 0}%.`}>
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart
+            data={series}
+            margin={{ top: 26, right: 24, left: -14, bottom: 0 }}
+            onClick={(e: { activePayload?: { payload?: { date?: string } }[] }) => {
+              const d = e?.activePayload?.[0]?.payload?.date;
+              if (d) onSelectDay(d);
+            }}
+          >
+            <defs>
+              <linearGradient id="mo-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="rgb(var(--primary))" stopOpacity={0.28} />
+                <stop offset="100%" stopColor="rgb(var(--primary))" stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid {...gridProps} />
+            <XAxis dataKey="label" ticks={ticks} {...axisProps} interval="preserveStartEnd" />
+            <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={44} />
+            <Tooltip cursor={{ stroke: 'rgb(var(--primary))', strokeOpacity: 0.3 }} content={({ active, payload }) => {
+              const p = payload?.[0]?.payload as (typeof series)[number] | undefined;
+              if (!active || !p) return null;
+              return <ChartTooltipBox title={formatDate(p.date, { weekday: 'short', month: 'short', day: 'numeric' })} rows={[{ label: range === '90' ? '7-day avg' : 'Completed', value: range === '90' ? `${p.rate}%` : `${p.done}/${p.due} · ${p.rate}%`, color: 'rgb(var(--primary))' }]} />;
+            }} />
+            <Area type="monotone" dataKey="rate" stroke="rgb(var(--primary))" strokeWidth={2.5} fill="url(#mo-fill)" dot={series.length <= 31 ? { r: 2.5, fill: 'rgb(var(--surface))', stroke: 'rgb(var(--primary))', strokeWidth: 2 } : false} activeDot={{ r: 5, className: 'cursor-pointer' }} />
+            {last && (
+              <ReferenceDot x={last.label} y={last.rate} r={5} fill="rgb(var(--primary))" stroke="rgb(var(--surface))" strokeWidth={2} label={{ value: `${last.rate}%`, position: 'top', offset: 10, className: 'fill-primary text-xs font-bold' }} />
+            )}
+          </AreaChart>
+        </ResponsiveContainer>
+      </figure>
+    </Card>
+  );
+}

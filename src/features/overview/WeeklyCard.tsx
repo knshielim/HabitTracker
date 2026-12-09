@@ -1,0 +1,82 @@
+import { TrendingDown, TrendingUp } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from 'recharts';
+import { Card, CardHeader } from '@/components/ui/card';
+import { Select } from '@/components/ui/input';
+import { ChartTooltipBox, axisProps, gridProps } from '@/components/charts/ChartTooltip';
+import { addDays, formatDate, startOfWeekKey } from '@/lib/date';
+import { dailySeries } from '@/lib/habits/stats';
+import type { DateKey, ProfileData } from '@/lib/types';
+import { cn } from '@/lib/utils';
+
+export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileData; today: DateKey; date: DateKey; onSelectDay: (d: DateKey) => void }) {
+  const [which, setWhich] = useState<'this' | 'last'>('this');
+  const ws = data.profile.settings.weekStart;
+  const start = addDays(startOfWeekKey(today, ws), which === 'this' ? 0 : -7);
+  const series = useMemo(() => {
+    const s = dailySeries(data.habits, data.checkIns, start, addDays(start, 6), ws);
+    return s.map((d) => ({ ...d, label: formatDate(d.date, { weekday: 'short' }), future: d.date > today }));
+  }, [data.habits, data.checkIns, start, ws, today]);
+  const prev = useMemo(() => dailySeries(data.habits, data.checkIns, addDays(start, -7), addDays(start, -1), ws), [data.habits, data.checkIns, start, ws]);
+  const avgOf = (xs: { rate: number; due: number }[]) => {
+    const v = xs.filter((x) => x.due > 0);
+    return v.length ? Math.round(v.reduce((a, b) => a + b.rate, 0) / v.length) : 0;
+  };
+  const avg = avgOf(series.filter((d) => !d.future));
+  const prevAvg = avgOf(prev);
+  const up = avg >= prevAvg;
+  const note = avg >= 80 ? 'Great consistency!' : up ? `Up ${avg - prevAvg} pts on last week` : 'Every day is a fresh start';
+  const summary = series.map((d) => `${d.label} ${d.future ? 'upcoming' : `${d.rate}%`}`).join(', ');
+
+  return (
+    <Card className="flex flex-col">
+      <CardHeader
+        title="Weekly Progress"
+        action={
+          <Select aria-label="Choose week" value={which} onChange={(e) => setWhich(e.target.value as 'this' | 'last')} className="h-8 w-[118px] text-xs">
+            <option value="this">This Week</option>
+            <option value="last">Last Week</option>
+          </Select>
+        }
+      />
+      <figure className="h-[220px] px-2 pt-4" aria-label={`Weekly completion: ${summary}`}>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={series} margin={{ top: 22, right: 12, left: -14, bottom: 0 }}>
+            <defs>
+              <linearGradient id="wk-bar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="rgb(var(--primary))" stopOpacity={1} />
+                <stop offset="100%" stopColor="rgb(var(--primary))" stopOpacity={0.55} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid {...gridProps} />
+            <XAxis dataKey="label" {...axisProps} />
+            <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={44} />
+            <Tooltip cursor={{ fill: 'rgb(var(--surface-2))', radius: 8 }} content={({ active, payload }) => {
+              const p = payload?.[0]?.payload as (typeof series)[number] | undefined;
+              if (!active || !p) return null;
+              return <ChartTooltipBox title={formatDate(p.date, { weekday: 'long', month: 'short', day: 'numeric' })} rows={p.future ? [{ label: 'Upcoming', value: '—' }] : [{ label: 'Completed', value: `${p.done}/${p.due}`, color: 'rgb(var(--primary))' }, { label: 'Rate', value: `${p.rate}%` }]} />;
+            }} />
+            <Bar dataKey="rate" radius={[8, 8, 8, 8]} maxBarSize={34} onClick={(d) => {
+              const p = (d as unknown as { payload?: { date?: string; future?: boolean } }).payload;
+              if (p?.date && !p.future) onSelectDay(p.date);
+            }} className="cursor-pointer" isAnimationActive>
+              {series.map((d) => (
+                <Cell key={d.date} fill={d.future ? 'rgb(var(--surface-3))' : 'url(#wk-bar)'} stroke={d.date === date ? 'rgb(var(--primary-strong))' : undefined} strokeWidth={d.date === date ? 2 : 0} />
+              ))}
+              <LabelList dataKey="rate" position="top" offset={6} formatter={(v: number) => `${v}%`} className="fill-fg-muted text-[11px] font-semibold" />
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </figure>
+      <div className="m-5 mt-3 flex items-center justify-between rounded-lg bg-surface-2 px-4 py-3">
+        <div>
+          <p className="text-xs text-fg-muted">Weekly Average</p>
+          <p className="font-display text-xl font-bold">{avg}%</p>
+        </div>
+        <p className={cn('inline-flex items-center gap-1 text-xs font-semibold', up ? 'text-success-strong' : 'text-fg-muted')}>
+          {up ? <TrendingUp className="size-4" /> : <TrendingDown className="size-4" />} {note}
+        </p>
+      </div>
+    </Card>
+  );
+}
