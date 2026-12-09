@@ -33,8 +33,8 @@ export function checkInsCSV(data: ProfileData): string {
 }
 
 export function habitsCSV(data: ProfileData): string {
-  const header = ['name', 'emoji', 'category', 'type', 'target', 'unit', 'schedule', 'timeOfDay', 'status', 'startDate', 'why'];
-  const lines = data.habits.map((h) => [h.name, h.emoji, h.category, h.type, h.target, h.unit, JSON.stringify(h.schedule), h.timeOfDay, h.status, h.startDate, h.why].map(csvCell).join(','));
+  const header = ['name', 'emoji', 'category', 'type', 'target', 'unit', 'schedule', 'timeOfDay', 'status', 'startDate', 'why', 'cue'];
+  const lines = data.habits.map((h) => [h.name, h.emoji, h.category, h.type, h.target, h.unit, JSON.stringify(h.schedule), h.timeOfDay, h.status, h.startDate, h.why, h.cue].map(csvCell).join(','));
   return [header.join(','), ...lines].join('\n');
 }
 

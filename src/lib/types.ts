@@ -40,6 +40,8 @@ export interface Habit {
   timeOfDay: TimeOfDay;
   reminders: string[];
   why?: string;
+  /** Implementation intention — the cue that triggers the habit, e.g. "After I pour my morning coffee". */
+  cue?: string;
   startDate: DateKey;
   endDate?: DateKey;
   order: number;
