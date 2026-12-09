@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion';
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import {
   Area,
   AreaChart,
@@ -41,13 +41,22 @@ function useSvgId(prefix: string) {
   return `${prefix}-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 }
 
+/** Visual-only chart body: `inert` removes it (and Recharts' focusable SVG) from the accessibility tree. */
+function ChartBody({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.setAttribute('inert', '');
+  }, []);
+  return <div ref={ref} aria-hidden>{children}</div>;
+}
+
 /** Card + accessible figure wrapper: chart is hidden from AT, a text summary is provided instead. */
 export function ChartFigure({ title, subtitle, summary, children, className, action }: { title: string; subtitle?: ReactNode; summary: string; children: ReactNode; className?: string; action?: ReactNode }) {
   return (
     <Card className={cn('flex min-w-0 flex-col', className)}>
       <CardHeader title={title} subtitle={subtitle} action={action} />
       <figure aria-label={title} className="m-0 min-w-0 flex-1 px-3 pb-4 pt-3 sm:px-4">
-        <div aria-hidden>{children}</div>
+        <ChartBody>{children}</ChartBody>
         <figcaption className="sr-only">{summary}</figcaption>
       </figure>
     </Card>

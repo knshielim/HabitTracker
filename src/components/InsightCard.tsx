@@ -40,7 +40,7 @@ export function InsightCard({ insight, compact, className }: { insight: Insight;
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
           {insight.metric ? (
             <span className={cn('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs', s.chip)}>
-              <span className="opacity-80">{insight.metric.label}</span>
+              <span className="font-medium">{insight.metric.label}</span>
               <span className="font-semibold tabular-nums">{insight.metric.value}</span>
             </span>
           ) : (

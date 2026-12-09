@@ -85,7 +85,7 @@ export function AppearanceSection() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold">Read 20 minutes</p>
-              <ProgressBar value={65} size="sm" className="mt-1.5" />
+              <ProgressBar value={65} size="sm" className="mt-1.5" label="Preview progress" />
             </div>
             <span className="grid size-7 place-items-center rounded-full bg-primary text-primary-fg" aria-hidden>
               <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">

@@ -220,7 +220,7 @@ export const YearHeatmap = memo(function YearHeatmap({
 
   return (
     <div className={cn('min-w-0', className)}>
-      <div ref={scrollRef} className="scrollbar-thin overflow-x-auto pb-1">
+      <div ref={scrollRef} className="scrollbar-thin overflow-x-auto pb-1" tabIndex={interactive ? undefined : 0} aria-label={interactive ? undefined : 'Scrollable year heatmap'} role={interactive ? undefined : 'region'}>
         <div className="inline-flex gap-2">
           {!compact && (
             <div className="grid shrink-0 text-2xs text-fg-subtle" style={{ gridTemplateRows: `14px repeat(7, ${cellSize}px)`, rowGap: gap }} aria-hidden>
@@ -232,7 +232,7 @@ export const YearHeatmap = memo(function YearHeatmap({
           )}
           <div>
             {!compact && (
-              <div className="relative h-[14px] text-2xs text-fg-subtle" aria-hidden style={{ marginBottom: gap }}>
+              <div className="relative h-[14px] text-2xs text-fg-muted" aria-hidden style={{ marginBottom: gap }}>
                 {monthLabels.map((m) => (
                   <span key={m.col} className="absolute top-0 leading-none" style={{ left: m.col * (cellSize + gap) }}>
                     {m.text}
@@ -287,7 +287,7 @@ export const YearHeatmap = memo(function YearHeatmap({
           {habit ? (
             <HabitLegend color={(HABIT_COLORS[habit.color] ?? HABIT_COLORS.violet).fg} />
           ) : (
-            <div className="flex items-center gap-1" aria-label="Legend: lighter squares mean fewer habits completed, darker squares mean more">
+            <div className="flex items-center gap-1" role="img" aria-label="Legend: lighter squares mean fewer habits completed, darker squares mean more">
               <span aria-hidden>Less</span>
               {HEAT_COLORS.map((bg, i) => (
                 <span key={i} className="size-[11px] rounded-[3px]" style={{ background: bg }} aria-hidden />
