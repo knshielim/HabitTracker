@@ -314,7 +314,7 @@ export const useStore = create<StoreState>()(
           set((s) => {
             const a = active(s);
             a.journal.push(e);
-            a.journal.sort((x, y) => (x.date < y.date ? 1 : -1));
+            a.journal.sort((x, y) => (x.date === y.date ? y.createdAt - x.createdAt : x.date < y.date ? 1 : -1));
           }),
 
         saveRoutine: (r) => {
