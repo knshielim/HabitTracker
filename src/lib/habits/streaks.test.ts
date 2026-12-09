@@ -152,3 +152,18 @@ describe('daysSinceLastSuccess', () => {
     expect(daysSinceLastSuccess(h, mapOf(ci('h1', '2024-06-07')), TODAY)).toBe(3);
   });
 });
+
+import { missedYesterday } from './streaks';
+describe('missedYesterday (never miss twice)', () => {
+  const h = makeHabit({ startDate: '2024-06-01' });
+  it('flags a real miss yesterday when today is still open', () => {
+    expect(missedYesterday(h, mapOf(ci('h1', '2024-06-08')), TODAY)).toBe(true);
+  });
+  it('ignores rest days, freezes, completed today and unscheduled days', () => {
+    expect(missedYesterday(h, mapOf(ci('h1', '2024-06-09', { skipped: true, completed: false })), TODAY)).toBe(false);
+    expect(missedYesterday(h, mapOf(ci('h1', '2024-06-09', { frozen: true, completed: false })), TODAY)).toBe(false);
+    expect(missedYesterday(h, mapOf(ci('h1', TODAY)), TODAY)).toBe(false);
+    expect(missedYesterday(makeHabit({ schedule: { kind: 'weekdays', days: [1] }, startDate: '2024-06-01' }), {}, TODAY)).toBe(false);
+    expect(missedYesterday(makeHabit({ startDate: '2024-06-10' }), {}, TODAY)).toBe(false);
+  });
+});

@@ -7,7 +7,7 @@ import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/compo
 import { useHabitActions } from '@/hooks/useHabitActions';
 import { HABIT_COLORS } from '@/lib/colors';
 import { getCheckIn, isSuccess, periodCount, progressLabel, isPeriodic } from '@/lib/habits/schedule';
-import { computeStreak } from '@/lib/habits/streaks';
+import { computeStreak, missedYesterday } from '@/lib/habits/streaks';
 import type { CheckInMap, DateKey, Habit } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useFocus } from '@/features/focus/focusStore';
@@ -50,9 +50,16 @@ export const HabitCheckRow = memo(function HabitCheckRow({ habit, date, today, c
       />
       {showIcon && <HabitIcon emoji={habit.emoji} color={habit.color} size="sm" className="hidden sm:inline-grid" />}
       <div className="min-w-0 flex-1">
-        <Link to={`/habits/${habit.id}`} className={cn('block truncate text-sm font-semibold text-fg hover:text-primary', done && 'text-fg-muted line-through decoration-fg-subtle/60')}>
-          {habit.name}
-        </Link>
+        <span className="flex min-w-0 items-center gap-1.5">
+          <Link to={`/habits/${habit.id}`} className={cn('truncate text-sm font-semibold text-fg hover:text-primary', done && 'text-fg-muted line-through decoration-fg-subtle/60')}>
+            {habit.name}
+          </Link>
+          {date === today && !readOnly && missedYesterday(habit, checkIns, today) && (
+            <span className="shrink-0 rounded-full bg-warning-soft px-1.5 py-px text-[10px] font-semibold text-warning-strong" title="You missed this yesterday — a tiny version today keeps the chain going.">
+              Never miss twice
+            </span>
+          )}
+        </span>
         <div className="flex min-w-0 items-center gap-1.5">
           <p className={cn('truncate text-xs', done ? 'text-success-strong' : 'text-fg-muted')}>{sub}</p>
           {measurable && !readOnly && (

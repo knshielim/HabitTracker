@@ -109,3 +109,14 @@ export function daysSinceLastSuccess(h: Habit, map: CheckInMap, today: DateKey, 
   }
   return Infinity;
 }
+
+/**
+ * "Never miss twice": the habit was scheduled yesterday and genuinely missed
+ * (not rested or frozen), and today is scheduled and not done yet.
+ */
+export function missedYesterday(h: Habit, map: CheckInMap, today: DateKey): boolean {
+  if (h.status !== 'active' || isPeriodic(h)) return false;
+  const y = addDays(today, -1);
+  if (!isScheduled(h, y) || !isScheduled(h, today)) return false;
+  return dayState(h, map, y) === 'missed' && !isSuccess(h, getCheckIn(map, h.id, today));
+}
