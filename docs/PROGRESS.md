@@ -52,7 +52,7 @@ WILD
 
 ## Next up (for the next run)
 1. Keisha: create `main` from `claude/determined-wright-y406kk` and enable Pages (see OVERNIGHT_REPORT.md)
-2. Refresh `docs/screenshots/` (`npm run build && npm run screenshots`) — the dashboard can now show the break banner; add a Take-a-break shot to the README
+2. Add a Take-a-break screenshot (dialog + calendar palms) to the README feature tour (screenshots themselves refreshed in run 3)
 3. Move remaining inline page copy into `src/lib/i18n/en.ts`
 4. Split the Recharts chunk further / lazy-load framer-motion on non-animated pages
 5. ~~Show planned breaks on the Calendar month view~~ done (🌴 marker)
