@@ -54,7 +54,7 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={series}
-            margin={{ top: 26, right: 24, left: -14, bottom: 0 }}
+            margin={{ top: 26, right: 24, left: 0, bottom: 0 }}
             onClick={(e: { activePayload?: { payload?: { date?: string } }[] }) => {
               const d = e?.activePayload?.[0]?.payload?.date;
               if (d) onSelectDay(d);
@@ -68,7 +68,7 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
             </defs>
             <CartesianGrid {...gridProps} />
             <XAxis dataKey="label" ticks={ticks} {...axisProps} interval="preserveStartEnd" />
-            <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={44} />
+            <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={40} />
             <Tooltip cursor={{ stroke: 'rgb(var(--primary))', strokeOpacity: 0.3 }} content={({ active, payload }) => {
               const p = payload?.[0]?.payload as (typeof series)[number] | undefined;
               if (!active || !p) return null;

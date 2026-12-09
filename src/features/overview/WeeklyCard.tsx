@@ -41,7 +41,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
       />
       <figure className="h-[220px] px-2 pt-4" aria-label={`Weekly completion: ${summary}`}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={series} margin={{ top: 22, right: 12, left: -14, bottom: 0 }}>
+          <BarChart data={series} margin={{ top: 22, right: 12, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="wk-bar" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="rgb(var(--primary))" stopOpacity={1} />
@@ -50,7 +50,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
             </defs>
             <CartesianGrid {...gridProps} />
             <XAxis dataKey="label" {...axisProps} />
-            <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={44} />
+            <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={40} />
             <Tooltip cursor={{ fill: 'rgb(var(--surface-2))', radius: 8 }} content={({ active, payload }) => {
               const p = payload?.[0]?.payload as (typeof series)[number] | undefined;
               if (!active || !p) return null;
