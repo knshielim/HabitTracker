@@ -93,6 +93,27 @@ describe('store: check-ins', () => {
   });
 });
 
+describe('store: breaks (bulk rest days)', () => {
+  it('rests many days at once, comes back early, and undoes both', () => {
+    const id = s().addHabit({ name: 'Run', emoji: '🏃', color: 'orange', category: 'fitness', type: 'boolean', schedule: { kind: 'daily' }, timeOfDay: 'morning', reminders: [], startDate: '2024-06-01' });
+    s().toggleCheckIn(id, '2024-06-11');
+    s().setCheckIn(id, '2024-06-12', { note: 'feeling rough' });
+    const slots = ['2024-06-10', '2024-06-12'].map((date) => ({ habitId: id, date }));
+    const undo = s().setRestDays(slots, true);
+    expect(data().checkIns[ciKey(id, '2024-06-10')]).toMatchObject({ skipped: true, completed: false });
+    expect(data().checkIns[ciKey(id, '2024-06-12')]).toMatchObject({ skipped: true, note: 'feeling rough' });
+    expect(data().checkIns[ciKey(id, '2024-06-11')].completed).toBe(true);
+
+    s().setRestDays(slots, false);
+    expect(data().checkIns[ciKey(id, '2024-06-10')]).toBeUndefined();
+    expect(data().checkIns[ciKey(id, '2024-06-12')]).toMatchObject({ skipped: false, note: 'feeling rough' });
+
+    s().restoreCheckIns(undo);
+    expect(data().checkIns[ciKey(id, '2024-06-10')]).toBeUndefined();
+    expect(data().checkIns[ciKey(id, '2024-06-12')].skipped).toBeFalsy();
+  });
+});
+
 describe('store: routines, journal, challenges, day logs', () => {
   it('completes a routine in one tap', () => {
     const a = s().addFromTemplate('water', '2024-06-01')!;

@@ -47,6 +47,9 @@ export interface StoreState extends PersistedRoot {
   skipDay: (habitId: string, date: DateKey) => { prev?: CheckIn; next?: CheckIn };
   logSlip: (habitId: string, date: DateKey) => { prev?: CheckIn; next?: CheckIn };
   restoreCheckIn: (habitId: string, date: DateKey, prev: CheckIn | undefined) => void;
+  /** Mark many (habit, day) pairs as rest days (true) or clear plain rest days (false). Returns what to restore for undo. */
+  setRestDays: (slots: { habitId: string; date: DateKey }[], rest: boolean) => { habitId: string; date: DateKey; prev?: CheckIn }[];
+  restoreCheckIns: (items: { habitId: string; date: DateKey; prev?: CheckIn }[]) => void;
 
   setDayLog: (date: DateKey, patch: Partial<DayLog>) => void;
 
@@ -284,6 +287,36 @@ export const useStore = create<StoreState>()(
             const k = ciKey(habitId, date);
             if (prev) a.checkIns[k] = prev;
             else delete a.checkIns[k];
+          }),
+
+        setRestDays: (slots, rest) => {
+          const a0 = getActive(get());
+          const undo = slots.map(({ habitId, date }) => {
+            const prev = a0.checkIns[ciKey(habitId, date)];
+            return { habitId, date, prev: prev ? { ...prev } : undefined };
+          });
+          set((s) => {
+            const a = active(s);
+            for (const { habitId, date } of slots) {
+              const k = ciKey(habitId, date);
+              const prev = a.checkIns[k];
+              if (rest) a.checkIns[k] = { ...base(habitId, date, prev), skipped: true, completed: false, frozen: false, value: 0 };
+              else if (prev?.skipped) {
+                if (prev.note || prev.mood) a.checkIns[k] = { ...prev, skipped: false, updatedAt: Date.now() };
+                else delete a.checkIns[k];
+              }
+            }
+          });
+          return undo;
+        },
+        restoreCheckIns: (items) =>
+          set((s) => {
+            const a = active(s);
+            for (const { habitId, date, prev } of items) {
+              const k = ciKey(habitId, date);
+              if (prev) a.checkIns[k] = prev;
+              else delete a.checkIns[k];
+            }
           }),
 
         setDayLog: (date, patch) =>
