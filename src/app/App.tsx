@@ -41,7 +41,17 @@ const router = createHashRouter([
     ],
   },
   { path: '/print', element: <Suspense fallback={null}><PrintPage /></Suspense> },
-]);
+], {
+  // Opt in to React Router v7 behaviour now: keeps the console free of upgrade warnings
+  // and makes the eventual v7 bump a no-op.
+  future: {
+    v7_relativeSplatPath: true,
+    v7_fetcherPersist: true,
+    v7_normalizeFormMethod: true,
+    v7_partialHydration: true,
+    v7_skipActionErrorRevalidation: true,
+  },
+});
 
 function Splash() {
   return (
@@ -69,7 +79,7 @@ export function App() {
             <Toaster />
           </Suspense>
         ) : (
-          <RouterProvider router={router} fallbackElement={<PageSkeleton />} />
+          <RouterProvider router={router} fallbackElement={<PageSkeleton />} future={{ v7_startTransition: true }} />
         )}
       </TooltipProvider>
     </MotionConfig>
