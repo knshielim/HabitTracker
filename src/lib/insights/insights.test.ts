@@ -1,0 +1,156 @@
+import { generateDemoData } from '@/data/demo';
+import { emptyProfileData } from '@/lib/defaults';
+import { ci, doneOn, makeHabit, mapOf } from '@/test/factories';
+import { addDays, rangeKeys } from '../date';
+import { askCoach, detectIntent, findHabit, summarizeForLLM } from './coach';
+import { generateInsights, RULES } from './engine';
+import { pctChange, pearson, phi } from './math';
+import type { ProfileData } from '../types';
+
+const TODAY = '2024-06-10';
+
+function withHabits(habits: ProfileData['habits'], checkIns: ProfileData['checkIns'], over: Partial<ProfileData> = {}): ProfileData {
+  return { ...emptyProfileData(), habits, checkIns, ...over };
+}
+
+describe('math', () => {
+  it('pearson', () => {
+    expect(pearson([1, 2, 3, 4], [2, 4, 6, 8])).toBeCloseTo(1);
+    expect(pearson([1, 2, 3, 4], [8, 6, 4, 2])).toBeCloseTo(-1);
+    expect(pearson([1, 1], [1, 2])).toBe(0);
+    expect(pearson([1, 1, 1], [1, 2, 3])).toBe(0);
+  });
+  it('phi', () => {
+    expect(phi([true, false, true, false], [true, false, true, false])).toBeCloseTo(1);
+    expect(phi([true, true], [true, true])).toBe(0);
+  });
+  it('pctChange', () => {
+    expect(pctChange(10, 12)).toBe(20);
+    expect(pctChange(0, 5)).toBeNull();
+  });
+});
+
+describe('insight engine', () => {
+  it('has at least 15 rules', () => {
+    expect(Object.keys(RULES).length).toBeGreaterThanOrEqual(15);
+  });
+
+  it('returns nothing alarming for an empty profile', () => {
+    expect(generateInsights({ data: emptyProfileData(), today: TODAY })).toEqual([]);
+  });
+
+  it('produces ranked, well-formed insights for demo data', () => {
+    const data = generateDemoData(TODAY);
+    const out = generateInsights({ data, today: TODAY });
+    expect(out.length).toBeGreaterThan(3);
+    for (let i = 1; i < out.length; i++) expect(out[i - 1].score).toBeGreaterThanOrEqual(out[i].score);
+    for (const i of out) {
+      expect(i.title.length).toBeGreaterThan(3);
+      expect(i.message.length).toBeGreaterThan(10);
+      expect(['positive', 'info', 'warning', 'tip']).toContain(i.severity);
+    }
+    expect(new Set(out.map((i) => i.id)).size).toBe(out.length);
+  });
+
+  it('flags a streak at risk with the user\'s why', () => {
+    const h = makeHabit({ startDate: '2024-06-01', why: 'Because books are magic' });
+    const data = withHabits([h], mapOf(...doneOn('h1', rangeKeys('2024-06-05', '2024-06-09'))));
+    const risk = generateInsights({ data, today: TODAY }).find((i) => i.rule === 'streak-at-risk');
+    expect(risk?.message).toContain('Because books are magic');
+    expect(risk?.action?.command).toBe('check-in');
+  });
+
+  it('detects month-over-month improvement', () => {
+    const h = makeHabit({ startDate: '2024-04-01' });
+    const may = rangeKeys('2024-05-01', '2024-05-10').filter((_, i) => i % 2 === 0);
+    const june = rangeKeys('2024-06-01', '2024-06-10');
+    const data = withHabits([h], mapOf(...doneOn('h1', [...may, ...june])));
+    const mom = generateInsights({ data, today: TODAY }).find((i) => i.rule === 'month-over-month');
+    expect(mom?.message).toMatch(/more habits this month/);
+  });
+
+  it('suggests stacking habits that co-occur', () => {
+    const a = makeHabit({ id: 'a', name: 'Meditate', startDate: '2024-04-01' });
+    const b = makeHabit({ id: 'b', name: 'Journal', startDate: '2024-04-01' });
+    const days = rangeKeys('2024-04-12', '2024-06-09');
+    const on = days.filter((_, i) => i % 3 !== 0);
+    const data = withHabits([a, b], mapOf(...doneOn('a', on), ...doneOn('b', on)));
+    expect(generateInsights({ data, today: TODAY }).some((i) => i.rule === 'habit-pair')).toBe(true);
+  });
+
+  it('detects an overloaded schedule', () => {
+    const habits = Array.from({ length: 7 }, (_, i) => makeHabit({ id: `h${i}`, name: `H${i}`, startDate: '2024-05-01' }));
+    const cis = habits.flatMap((h, i) => doneOn(h.id, rangeKeys('2024-05-27', '2024-06-09').filter((_, j) => (j + i) % 4 === 0)));
+    const data = withHabits(habits, mapOf(...cis));
+    const o = generateInsights({ data, today: TODAY }).find((i) => i.rule === 'overloaded');
+    expect(o?.action?.command).toBe('pause-habit');
+  });
+
+  it('welcomes users back after time away', () => {
+    const h = makeHabit({ startDate: '2024-05-01' });
+    const data = withHabits([h], mapOf(ci('h1', '2024-06-04')));
+    expect(generateInsights({ data, today: TODAY })[0].rule).toBe('fresh-start');
+  });
+
+  it('suggests templates for missing categories', () => {
+    const h = makeHabit({ startDate: '2024-06-01', category: 'learning' });
+    const data = withHabits([h], {});
+    expect(generateInsights({ data, today: TODAY }).find((i) => i.rule === 'suggestion')?.action?.command).toBe('add-template');
+  });
+});
+
+describe('coach', () => {
+  const data = generateDemoData(TODAY);
+  it('detects intents', () => {
+    expect(detectIntent("what's my best habit?")).toBe('best-habit');
+    expect(detectIntent('how did I do last week')).toBe('last-week');
+    expect(detectIntent('when do I usually skip exercise?')).toBe('skip-pattern');
+    expect(detectIntent('hello')).toBe('greeting');
+    expect(detectIntent('banana')).toBe('unknown');
+  });
+  it('finds habits by fuzzy name', () => {
+    expect(findHabit('when do I skip exercising', data.habits)?.name).toBe('Exercise');
+    expect(findHabit('tell me about spanish', data.habits)?.name).toBe('Practise Spanish');
+    expect(findHabit('nothing here', data.habits)).toBeUndefined();
+  });
+  it.each([
+    "what's my best habit?",
+    'worst habit?',
+    'how did I do last week?',
+    'this week',
+    'this month',
+    'what is left today',
+    'my longest streak',
+    'read streak',
+    'when do I usually skip exercise?',
+    'does my mood relate',
+    'any suggestions?',
+    'what level am I',
+    'achievements',
+    'meditate',
+    'help',
+    'thanks',
+    'hi',
+    'qwerty',
+  ])('answers “%s”', (q) => {
+    const r = askCoach(q, data, TODAY);
+    expect(r.text.length).toBeGreaterThan(10);
+    expect(r.followUps.length).toBeGreaterThan(0);
+  });
+  it('names the weekday for skip patterns', () => {
+    expect(askCoach('when do I skip exercise', data, TODAY).text).toMatch(/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day/);
+  });
+  it('handles empty profiles kindly', () => {
+    expect(askCoach('best habit', emptyProfileData(), TODAY).text).toMatch(/don't have any/);
+  });
+  it('summarises without notes unless opted in', () => {
+    const s = summarizeForLLM(data, TODAY);
+    expect(s.notes).toBeUndefined();
+    expect(s.habits.length).toBeGreaterThan(0);
+    expect(JSON.stringify(s)).not.toContain('apiKey');
+    expect(summarizeForLLM(data, TODAY, true).notes).toBeDefined();
+  });
+  it('mentions recent date range sanity', () => {
+    expect(addDays(TODAY, -1)).toBe('2024-06-09');
+  });
+});
