@@ -27,6 +27,12 @@ export default defineConfig({
         display: 'standalone',
         start_url: '.',
         scope: '.',
+        categories: ['productivity', 'health', 'lifestyle'],
+        shortcuts: [
+          { name: 'New habit', short_name: 'New habit', description: 'Create a habit', url: './#/habits?new=1', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
+          { name: 'Calendar', short_name: 'Calendar', description: 'Check off or backfill a day', url: './#/calendar', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
+          { name: 'Insights', short_name: 'Insights', description: 'See your trends and coach tips', url: './#/insights', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
+        ],
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },

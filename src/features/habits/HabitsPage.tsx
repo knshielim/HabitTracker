@@ -2,7 +2,7 @@ import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, us
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Flame, GripVertical, LayoutGrid, List, Plus, Search, Timer, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -118,6 +118,14 @@ export default function HabitsPage() {
   const [tod, setTod] = useState<TimeOfDay | 'all'>('all');
   const openEditor = useUI((s) => s.openEditor);
   const startFocus = useFocus((s) => s.start);
+  // Deep link from the PWA "New habit" shortcut: /#/habits?new=1
+  useEffect(() => {
+    if (params.get('new') !== '1') return;
+    openEditor();
+    const next = new URLSearchParams(params);
+    next.delete('new');
+    setParams(next, { replace: true });
+  }, [params, setParams, openEditor]);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
 
   const filtered = useMemo(() => {
