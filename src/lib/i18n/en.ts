@@ -61,6 +61,7 @@ export const en = {
   toasts: {
     checked: (name: string) => `${name} done!`,
     unchecked: (name: string) => `${name} unchecked`,
+    tiny: (name: string) => `Tiny version of ${name} logged. Small still counts.`,
     skipped: (name: string) => `Rest day for ${name}`,
     deleted: (name: string) => `Deleted “${name}”`,
     freezeSaved: (name: string, n: number) => `A streak freeze saved your ${n}-day ${name} streak 🧊`,
