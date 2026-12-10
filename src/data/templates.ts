@@ -13,6 +13,8 @@ export interface HabitTemplate {
   schedule: Schedule;
   timeOfDay: TimeOfDay;
   why: string;
+  /** The two-minute version for low-energy days (not for quit habits). */
+  tinyVersion?: string;
   popular?: boolean;
 }
 
@@ -20,7 +22,7 @@ const daily: Schedule = { kind: 'daily' };
 const t = (x: HabitTemplate) => x;
 
 /** 48 curated habit templates, one click to add. */
-export const TEMPLATES: HabitTemplate[] = [
+const BASE_TEMPLATES: HabitTemplate[] = [
   // Health
   t({ id: 'water', name: 'Drink water', emoji: '💧', color: 'sky', category: 'health', type: 'count', target: 8, unit: 'glasses', step: 1, schedule: daily, timeOfDay: 'anytime', why: 'Hydration keeps my energy and focus up.', popular: true }),
   t({ id: 'sleep', name: 'In bed by 11pm', emoji: '🛌', color: 'violet', category: 'health', type: 'boolean', schedule: daily, timeOfDay: 'evening', why: 'Good sleep makes every other habit easier.', popular: true }),
@@ -78,3 +80,53 @@ export const TEMPLATES: HabitTemplate[] = [
   t({ id: 'invest', name: 'Learn about investing', emoji: '📈', color: 'lime', category: 'finance', type: 'duration', target: 15, unit: 'min', step: 5, schedule: { kind: 'timesPerWeek', n: 2 }, timeOfDay: 'anytime', why: 'Make my money work for me.' }),
   t({ id: 'cook', name: 'Cook at home', emoji: '🍳', color: 'orange', category: 'finance', type: 'boolean', schedule: { kind: 'timesPerWeek', n: 4 }, timeOfDay: 'evening', why: 'Healthier and cheaper.' }),
 ];
+
+/** Suggested tiny versions, keyed by template id. */
+const TINY: Record<string, string> = {
+  water: 'One glass, right now',
+  sleep: 'Screens off by 11:30',
+  vitamins: 'Put them next to the kettle',
+  fruit: 'One piece of fruit',
+  floss: 'Floss one tooth',
+  skincare: 'Just cleanser',
+  workout: 'One set of anything',
+  walk: 'Walk to the end of the street',
+  stretch: 'One long stretch',
+  run: 'Put on your running shoes and jog 5 minutes',
+  yoga: 'One sun salutation',
+  pushups: 'Five push-ups',
+  stairs: 'One flight',
+  cycle: 'A loop around the block',
+  read: 'Read one page',
+  language: 'Five flashcards',
+  leetcode: 'Read one problem',
+  podcast: 'Five minutes of an episode',
+  flashcards: 'Five cards',
+  study: 'Open the notes for 5 minutes',
+  instrument: 'Play one scale',
+  write: 'Write one sentence',
+  meditate: 'Three slow breaths',
+  gratitude: 'Name one good thing',
+  breathe: 'One round of box breathing',
+  outside: 'Step outside for a minute',
+  screens: 'Phone in another room for 15 minutes',
+  journal: 'Write one line',
+  plan: 'Pick tomorrow’s top task',
+  inbox: 'Clear five emails',
+  deepwork: '10 focused minutes',
+  tidy: 'Put away five things',
+  bed: 'Pull up the covers',
+  weekly: 'Glance at next week’s calendar',
+  project: 'Open the project file',
+  call: 'Send a voice note',
+  kind: 'One kind message',
+  friend: 'Send a “thinking of you” text',
+  network: 'Like and comment on one post',
+  familydinner: 'Sit together for dessert',
+  spend: 'Log just today’s biggest purchase',
+  save: 'Move a small amount',
+  invest: 'Read one article',
+  cook: 'Make a simple sandwich at home',
+};
+
+export const TEMPLATES: HabitTemplate[] = BASE_TEMPLATES.map((tp) => (tp.type !== 'quit' && TINY[tp.id] ? { ...tp, tinyVersion: TINY[tp.id] } : tp));

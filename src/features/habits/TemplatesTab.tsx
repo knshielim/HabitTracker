@@ -48,6 +48,12 @@ export function TemplatesTab() {
                 {t.popular && <Badge tone="primary" className="shrink-0">Popular</Badge>}
               </div>
               <p className="mt-3 flex-1 text-sm italic text-fg-muted">“{t.why}”</p>
+              {t.tinyVersion && (
+                <p className="mt-2 text-xs text-fg-muted">
+                  <span aria-hidden>🌱 </span>
+                  <span className="font-semibold text-fg">Tiny version:</span> {t.tinyVersion}
+                </p>
+              )}
               <div className="mt-4 flex gap-2">
                 <Button
                   size="sm"
