@@ -109,6 +109,16 @@ export const en = {
     savedTitle: 'Streaks saved 🌴',
     saved: (days: number) => `Those ${days} days are rest days now, so everything picks up from here. Changed your mind? Undo is on the note that just popped up.`,
   },
+  backup: {
+    title: 'Tuck your garden in safely',
+    body: (n: number) => `Sprig keeps everything in this browser, so clearing site data would take ${n} check-ins with it. A backup is one small file you can restore any time.`,
+    download: 'Download a backup',
+    later: 'Remind me next week',
+    close: 'Close the backup reminder',
+    done: 'Backup saved. Your garden is safe 🌿',
+    lastNever: 'No backup from this device yet.',
+    lastAgo: (days: number) => (days === 0 ? 'Last backup: today.' : days === 1 ? 'Last backup: yesterday.' : `Last backup: ${days} days ago.`),
+  },
   toasts: {
     checked: (name: string) => `${name} done!`,
     unchecked: (name: string) => `${name} unchecked`,

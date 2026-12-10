@@ -8,6 +8,8 @@ import { Field, Input } from '@/components/ui/input';
 import { checkInsCSV, exportJSON, habitsCSV, parseImport, type ImportPreview } from '@/features/data/io';
 import { todayKey } from '@/lib/date';
 import { habitsToICS } from '@/lib/ics';
+import { markBackedUp, readLastBackup } from '@/lib/backup';
+import { t } from '@/lib/i18n/en';
 import { toast } from '@/lib/toast';
 import { downloadFile, plural } from '@/lib/utils';
 import { selectActive, useData, useStore } from '@/store/store';
@@ -45,12 +47,15 @@ export function DataSection() {
   const [demoOpen, setDemoOpen] = useState(false);
   const [wipeOpen, setWipeOpen] = useState(false);
   const [wipeText, setWipeText] = useState('');
+  const [lastBackup, setLastBackup] = useState(readLastBackup);
+  const lastBackupLine = lastBackup === null ? t.backup.lastNever : t.backup.lastAgo(Math.max(0, Math.floor((Date.now() - lastBackup) / 86_400_000)));
 
   const stamp = todayKey();
   const activeHabits = data.habits.filter((h) => h.status === 'active');
 
   const onExportJSON = () => {
     exportJSON(useStore.getState());
+    setLastBackup(readLastBackup());
     toast({ title: 'Backup downloaded', emoji: '💾', description: 'API keys are never included in exports.', tone: 'success' });
   };
   const onExportCSV = () => {
@@ -84,6 +89,9 @@ export function DataSection() {
   const confirmImport = () => {
     if (!preview) return;
     importState(preview.root);
+    // The data now on this device came straight from a backup file.
+    markBackedUp();
+    setLastBackup(readLastBackup());
     setPreview(null);
     toast({ title: 'Backup restored', emoji: '🌱', description: `${plural(preview.profiles.length, 'profile')} imported.`, tone: 'success' });
   };
@@ -96,7 +104,7 @@ export function DataSection() {
 
   return (
     <Section id="data" title="Your data" subtitle="It’s yours. Export it, back it up, or start over any time." icon={Database}>
-      <ActionRow title="Export a backup" description="A full JSON backup of every profile (minus API keys), or CSV files for spreadsheets.">
+      <ActionRow title="Export a backup" description={`A full JSON backup of every profile (minus API keys), or CSV files for spreadsheets. ${lastBackupLine}`}>
         <Button variant="secondary" onClick={onExportJSON}>
           <FileJson aria-hidden /> Export JSON
         </Button>
