@@ -195,13 +195,13 @@ const DayCell = memo(function DayCell({
       className={cn(
         'group relative flex min-h-[54px] flex-col items-stretch rounded-md border border-transparent p-1 text-left transition-colors duration-fast sm:min-h-[92px] sm:p-2',
         'hover:border-border hover:bg-surface-2',
-        inMonth ? 'bg-surface-2/50' : 'opacity-60',
-        future && inMonth && 'opacity-60',
+        inMonth && !future && 'bg-surface-2/50',
+        future && inMonth && 'border-dashed border-border/70',
         isToday && 'border-primary bg-primary-soft/60 ring-2 ring-primary/40',
       )}
     >
       <span className="flex items-start justify-between gap-0.5 leading-none">
-        <span className={cn('text-2xs font-semibold tabular-nums sm:text-sm', isToday ? 'text-primary' : 'text-fg')}>{Number(date.slice(8))}</span>
+        <span className={cn('text-2xs font-semibold tabular-nums sm:text-sm', isToday ? 'text-primary' : inMonth && !future ? 'text-fg' : 'text-fg-subtle font-medium')}>{Number(date.slice(8))}</span>
         {m && (
           <span className="text-[10px] leading-none sm:text-sm" aria-hidden>
             {m.emoji}
