@@ -1,6 +1,7 @@
 import { Pencil } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Card } from '@/components/ui/card';
+import { Hills, SunDoodle } from '@/components/Doodles';
 import { Companion } from '@/components/Companion';
 import { ProgressBar } from '@/components/ui/progress';
 import { STAGE_NAMES, companionMood, companionStage, companionWilt } from '@/lib/gamification/companion';
@@ -25,8 +26,14 @@ export function CompanionCard({ data, today }: { data: ProfileData; today: DateK
   const nextStageLevel = [2, 3, 6, 10, 15][stage];
 
   return (
-    <Card className="relative flex flex-col items-center overflow-hidden p-5 text-center">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-success-soft to-transparent" aria-hidden />
+    <Card className="relative flex h-full flex-col items-center overflow-hidden p-5 text-center">
+      {/* A little garden window: sunrise sky by day, a moonlit one at night */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[190px] bg-gradient-to-b from-sun-soft via-sun-soft/40 to-transparent dark:from-primary-soft dark:via-primary-soft/30" aria-hidden />
+      <SunDoodle className="absolute right-5 top-4 size-11 animate-sway dark:hidden" />
+      <svg viewBox="0 0 40 40" className="absolute right-6 top-5 hidden size-9 dark:block" aria-hidden>
+        <path d="M26 6a15 15 0 1 0 9 22A12 12 0 0 1 26 6Z" fill="rgb(var(--sun))" />
+      </svg>
+      <Hills fade className="absolute inset-x-0 top-[112px] h-[84px] w-full" />
       <Companion stage={stage} wilt={wilt} size={150} className="relative" label={`${name}, your companion plant, is at the ${STAGE_NAMES[stage]} stage${wilt > 0 ? ' and a little droopy' : ''}`} />
       <div className="relative mt-1 flex items-center gap-1.5">
         {editing ? (
@@ -46,7 +53,7 @@ export function CompanionCard({ data, today }: { data: ProfileData; today: DateK
           </form>
         ) : (
           <>
-            <h2 className="font-display text-lg font-bold">{name}</h2>
+            <h2 className="font-display text-xl font-semibold">{name}</h2>
             <button onClick={() => setEditing(true)} className="rounded p-1 text-fg-subtle hover:bg-surface-2 hover:text-fg" aria-label={`Rename ${name}`}>
               <Pencil className="size-3.5" />
             </button>
@@ -58,7 +65,7 @@ export function CompanionCard({ data, today }: { data: ProfileData; today: DateK
         {name} {mood}
       </p>
       <div className="relative mt-4 w-full">
-        <ProgressBar value={lv.progress * 100} label="Progress to next level" color="#22c55e" />
+        <ProgressBar value={lv.progress * 100} label="Progress to next level" color="linear-gradient(90deg, rgb(var(--leaf)), rgb(var(--primary)))" />
         <p className="mt-1.5 text-[11px] text-fg-muted">
           {lv.needed - lv.into} XP to level {lv.level + 1}
           {nextStageLevel ? ` · grows again at level ${nextStageLevel}` : ' · fully grown!'}
