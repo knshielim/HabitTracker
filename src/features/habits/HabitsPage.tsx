@@ -27,6 +27,7 @@ import { cn } from '@/lib/utils';
 import { useData, useStore } from '@/store/store';
 import { useUI } from '@/store/ui';
 import { useFocus } from '@/features/focus/focusStore';
+import { GardenBed } from './GardenBed';
 import { HabitMenu } from './HabitMenu';
 import { RoutinesTab } from './RoutinesTab';
 import { TemplatesTab } from './TemplatesTab';
@@ -213,6 +214,7 @@ export default function HabitsPage() {
             </div>
           )}
           {sortable && filtered.length > 1 && <p className="mt-3 text-xs text-fg-muted">Tip: drag the handles to reorder — your Today list follows this order.</p>}
+          <GardenBed habits={data.habits} map={data.checkIns} today={today} ws={ws} />
         </TabsContent>
         <TabsContent value="routines"><RoutinesTab /></TabsContent>
         <TabsContent value="templates"><TemplatesTab /></TabsContent>
