@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { addDays, todayKey } from '@/lib/date';
 import { computeStreak } from '@/lib/habits/streaks';
 import { ciKey } from '@/lib/habits/schedule';
-import { selectActive, useStore } from '@/store/store';
+import { selectActive, useData, useStore } from '@/store/store';
 import { WelcomeBack } from './WelcomeBack';
 
 vi.mock('@/lib/feedback', () => ({
@@ -14,6 +14,11 @@ vi.mock('@/lib/feedback', () => ({
 }));
 
 const data = () => selectActive(useStore.getState());
+
+/** Re-renders with the store, like the dashboard does. */
+function Live({ today }: { today: string }) {
+  return <WelcomeBack data={useData()} today={today} />;
+}
 
 describe('Welcome back', () => {
   const today = todayKey();
@@ -30,14 +35,17 @@ describe('Welcome back', () => {
   });
 
   it('offers to count the quiet days as rest, which keeps the streak', async () => {
-    render(<WelcomeBack data={data()} today={today} />);
+    render(<Live today={today} />);
     expect(screen.getByRole('heading', { name: /Welcome back/ })).toBeInTheDocument();
     expect(screen.getByText(/away 4 days/)).toBeInTheDocument();
     expect(screen.getByText(/One stretch/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Count them as rest' }));
     const h = data().habits[0];
     expect([1, 2, 3, 4].every((i) => data().checkIns[ciKey(h.id, addDays(today, -i))]?.skipped)).toBe(true);
-    act(() => void useStore.getState().toggleCheckIn(h.id, today));
+    expect(screen.getByRole('heading', { name: /Streaks saved/ })).toBeInTheDocument();
+    expect(screen.getByText(/Those 4 days are rest days now/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Do the tiny version' }));
+    expect(data().checkIns[ciKey(h.id, today)]).toMatchObject({ completed: true, tiny: true });
     expect(computeStreak(h, data().checkIns, today).current).toBe(11);
   });
 

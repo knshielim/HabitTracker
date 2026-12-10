@@ -106,6 +106,8 @@ export const en = {
     doTiny: 'Do the tiny version',
     dismiss: 'Not now',
     close: 'Close the welcome back note',
+    savedTitle: 'Streaks saved 🌴',
+    saved: (days: number) => `Those ${days} days are rest days now, so everything picks up from here. Changed your mind? Undo is on the note that just popped up.`,
   },
   toasts: {
     checked: (name: string) => `${name} done!`,
