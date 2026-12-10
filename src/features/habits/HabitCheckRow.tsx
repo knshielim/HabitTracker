@@ -1,4 +1,4 @@
-import { Minus, MoreHorizontal, NotebookPen, Plus, Moon, Timer, ExternalLink, CloudRain, Flame } from 'lucide-react';
+import { Minus, MoreHorizontal, NotebookPen, Plus, Moon, Timer, ExternalLink, CloudRain, Flame, Sprout } from 'lucide-react';
 import { memo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckToggle } from '@/components/CheckToggle';
@@ -25,7 +25,7 @@ interface Props {
 
 /** A single habit check-in row: toggle, progress, steppers, streak and a context menu. */
 export const HabitCheckRow = memo(function HabitCheckRow({ habit, date, today, checkIns, weekStart, showIcon = true, readOnly }: Props) {
-  const { toggle, add, skip, slip } = useHabitActions();
+  const { toggle, add, skip, tiny, slip } = useHabitActions();
   const nav = useNavigate();
   const [noteOpen, setNoteOpen] = useState(false);
   const startFocus = useFocus((s) => s.start);
@@ -55,7 +55,7 @@ export const HabitCheckRow = memo(function HabitCheckRow({ habit, date, today, c
             {habit.name}
           </Link>
           {date === today && !readOnly && missedYesterday(habit, checkIns, today) && (
-            <span className="shrink-0 rounded-full bg-warning-soft px-1.5 py-px text-[10px] font-semibold text-warning-strong" title="You missed this yesterday — a tiny version today keeps the chain going.">
+            <span className="shrink-0 rounded-full bg-warning-soft px-1.5 py-px text-[10px] font-semibold text-warning-strong" title={habit.tinyVersion ? `You missed this yesterday. Even the tiny version (${habit.tinyVersion}) keeps the chain going.` : 'You missed this yesterday. A tiny version today keeps the chain going.'}>
               Never miss twice
             </span>
           )}
@@ -94,6 +94,11 @@ export const HabitCheckRow = memo(function HabitCheckRow({ habit, date, today, c
             <MenuItem icon={<NotebookPen />} onSelect={() => setNoteOpen(true)}>{ci?.note || ci?.mood ? 'Edit note & mood' : 'Add note & mood'}</MenuItem>
             {habit.type === 'duration' && (
               <MenuItem icon={<Timer />} onSelect={() => startFocus(habit.id, habit.target ?? 25, date)}>Start focus timer</MenuItem>
+            )}
+            {!done && habit.type !== 'quit' && !ci?.skipped && (
+              <MenuItem icon={<Sprout />} onSelect={() => tiny(habit, date)}>
+                {habit.tinyVersion ? `Did the tiny version: ${habit.tinyVersion}` : 'Did a tiny version'}
+              </MenuItem>
             )}
             <MenuItem icon={<Moon />} onSelect={() => skip(habit, date)}>{ci?.skipped ? 'Undo rest day' : 'Take a rest day'}</MenuItem>
             {habit.type === 'quit' && <MenuItem icon={<CloudRain />} onSelect={() => slip(habit, date)}>I slipped today</MenuItem>}

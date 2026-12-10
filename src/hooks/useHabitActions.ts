@@ -75,6 +75,17 @@ export function useHabitActions() {
     undoToast('Slip logged — tomorrow is a fresh start 🌱', () => useStore.getState().restoreCheckIn(habit.id, date, prev));
   }, []);
 
+  const tiny = useCallback((habit: Habit, date: DateKey) => {
+    const s = useStore.getState();
+    const d = selectActive(s);
+    const before = dayRatio(d.habits, d.checkIns, date, d.profile.settings.weekStart).done;
+    const { prev } = s.logTiny(habit.id, date);
+    haptic();
+    if (soundsOn()) sounds.check();
+    undoToast(t.toasts.tiny(habit.name), () => useStore.getState().restoreCheckIn(habit.id, date, prev), '🌱');
+    celebrateAfterCheckIn(date, before);
+  }, []);
+
   const deleteHabit = useCallback((habit: Habit) => {
     const snap = useStore.getState().deleteHabit(habit.id);
     if (snap) undoToast(t.toasts.deleted(habit.name), () => useStore.getState().restoreHabit(snap), '🗑️');
@@ -105,5 +116,5 @@ export function useHabitActions() {
     celebrateAfterCheckIn(date, before);
   }, []);
 
-  return { toggle, add, skip, slip, deleteHabit, setStatus, completeRoutine };
+  return { toggle, add, skip, tiny, slip, deleteHabit, setStatus, completeRoutine };
 }
