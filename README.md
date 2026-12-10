@@ -119,7 +119,7 @@ Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which bu
 
 ## 🧪 Quality
 
-- 170+ unit and component tests. Coverage of `src/lib` and the store is above 90%.
+- 220+ unit and component tests. Coverage of `src/lib` and the store is above 90%.
 - Exhaustive tests for streaks: schedules, rest days, freezes, day rollover, periodic quotas.
 - A Playwright smoke test on desktop and mobile that fails on any console error.
 - WCAG 2.1 AA colour contrast (measured; see [docs/BRAND.md](docs/BRAND.md)), full keyboard navigation, `prefers-reduced-motion` respected, aria-live toasts and text summaries for charts.

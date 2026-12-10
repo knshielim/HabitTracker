@@ -3,21 +3,22 @@
 Good morning, Keisha! Here's what happened while you were asleep.
 
 ## TL;DR
+- **New in run 6 (v1.4.0):** **Welcome back**. After a few quiet days, the dashboard greets you, offers to count those days as rest so your streaks survive, and suggests your steadiest habit as a tiny first win. The coach understands "I fell off, how do I restart?" too. Also: tiny versions in the Calendar and print tracker, a cleaner day panel and calendar header on phones, dashboard charts that load after the checklist, empty-state copy moved into the i18n file, and refreshed screenshots.
 - **New in run 5 (v1.3.0):** **Tiny versions** (a two-minute version per habit that still counts on hard days, suggested on all 48 templates and understood by the coach and Pip), garden-tuned habit and mood colours, seed-note chart tooltips, Pip on the Achievements level card, garden tier chips, and an entry bundle that's 27% smaller because framer-motion now loads lazily.
 - **Run 4: a full Sunrise Garden restyle**, with a cream-paper palette, Fraunces headings, leaf-shaped cards, a growing vine signature, seed-packet stats, Pip's window and a moonlit dark mode. Every feature and test still works.
 - **Built "Sprig"**, a complete, local-first habit tracker (React 18 + TypeScript strict + Vite + Tailwind). It recreates the reference dashboard with live data and adds calendar, insights, an offline AI coach, achievements, challenges, a journal, settings, onboarding and a design-system page.
-- **Quality:** 205 unit and component tests (91% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 90 · Accessibility 100 · Best Practices 100 · SEO 100**.
-- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus five new ones: "Never miss twice", if-then plans, **Take a break** (plan holiday or sick days so streaks pause instead of breaking), **Your garden** (each habit is a plant that grows with its streak) and **Tiny versions**.
+- **Quality:** 222 unit and component tests (92% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 90 · Accessibility 100 · Best Practices 100 · SEO 100**.
+- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus six new ones: "Never miss twice", if-then plans, **Welcome back** (a guilt-free restart after a few quiet days), **Take a break** (plan holiday or sick days so streaks pause instead of breaking), **Your garden** (each habit is a plant that grows with its streak) and **Tiny versions**.
 - **Live URL (after the two manual steps below):** https://knshielim.github.io/HabitTracker/
 - **Run locally:** `npm ci && npm run dev`, then open http://localhost:5173/HabitTracker/ and choose **Load demo data**.
 
 ## ⚠️ What you need to do (about 2 minutes)
-1. **Create `main` from the newest branch.** The work happened over several scheduled runs, and each run could only push to its own session branch. Each branch builds on the one before, so **`claude/determined-wright-jnirst` contains everything** (the older `…-q9dsn1`, `…-wltwd6`, `…-y406kk` and `…-j28s6o` branches are strict ancestors and can be deleted afterwards). Pick one:
-   - **On GitHub:** Branches → New branch → name it `main`, source `claude/determined-wright-jnirst`. Then Settings → General → Default branch → `main`.
-   - **Locally:** `git fetch origin && git push origin origin/claude/determined-wright-jnirst:refs/heads/main`, then switch the default branch as above.
+1. **Create `main` from the newest branch.** The work happened over several scheduled runs, and each run could only push to its own session branch. Each branch builds on the one before, so **`claude/determined-wright-5ga4f7` contains everything** (the older `…-q9dsn1`, `…-wltwd6`, `…-y406kk`, `…-j28s6o` and `…-jnirst` branches are strict ancestors and can be deleted afterwards). Pick one:
+   - **On GitHub:** Branches → New branch → name it `main`, source `claude/determined-wright-5ga4f7`. Then Settings → General → Default branch → `main`.
+   - **Locally:** `git fetch origin && git push origin origin/claude/determined-wright-5ga4f7:refs/heads/main`, then switch the default branch as above.
 2. **Enable Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**. The next push to `main` (or Actions → *Deploy to GitHub Pages* → *Run workflow*) will publish the site.
 
-All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
+All 150+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 
 ## The brand
 - **Name: Sprig.** It scored 19/20 out of 12 candidates (see `docs/BRAND.md`). A sprig is a small shoot that grows, which fits "tiny habits, real growth".
@@ -37,12 +38,12 @@ All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 | Insights hub (5 chart types, leaderboard, improved/at risk, correlations, weekly HTML report) | ✅ |
 | Offline insight engine (20 rule groups, 22+ insight types) + "Ask your coach" chat; optional Gemini key | ✅ |
 | Achievements (32), XP and levels, level-up animation, timeline | ✅ |
-| Streak freezes, rest days, **Take a break** (multi-day), **Tiny versions**, if-then cues, notes and mood, focus timer, 48 templates, undo everywhere, share card | ✅ |
+| Streak freezes, rest days, **Take a break** (multi-day), **Welcome back**, **Tiny versions**, if-then cues, notes and mood, focus timer, 48 templates, undo everywhere, share card | ✅ |
 | Challenges, weekly review, journal, routines, daily tip, sounds, print styles | ✅ |
 | Companion, Year in Pixels, difficulty auto-tuning, soundscapes, multi-profile, .ics export | ✅ |
 | Command palette, shortcuts, onboarding, themes and accents, JSON/CSV export, validated import with preview, schema migrations, error boundaries, 404, PWA | ✅ |
 | Reminders | 🟡 Browser notifications work only while the app is open or installed; true push would need a server (not allowed by the brief) |
-| i18n | 🟡 Shell, nav and core strings live in `src/lib/i18n/en.ts`; some page-level copy is still inline |
+| i18n | 🟡 Shell, nav, page headers, empty states and core strings live in `src/lib/i18n/en.ts`; some card titles and dialog copy are still inline |
 
 ## Key decisions (full log in `docs/DECISIONS.md`)
 - Pinned stable major versions (React 18, Vite 5, Tailwind 3, Zod 3) rather than the newest majors, to keep the overnight build low-risk.
@@ -54,15 +55,15 @@ All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 ## Ideas for next steps
 - Web Push reminders via the service worker, plus optional encrypted sync.
 - More AI providers behind the existing `AIProvider` interface.
-- Move the remaining page copy into the i18n file, then add a second language.
+- Move the remaining card and dialog copy into the i18n file, then add a second language.
 - Rich home-screen widgets in the PWA manifest (install shortcuts are done).
 
 ## How to present it in an interview
 > "Sprig is a local-first habit tracker I designed and built end to end. The core is a pure, heavily tested domain layer. The streak engine handles weekday schedules, N-times-per-week quotas, rest days, streak freezes and a configurable day-rollover hour for night owls. On top of that sits an offline insight engine that uses simple statistics such as phi-coefficient habit pairs and mood correlation to produce ranked, actionable insights, plus an intent-based coach you can chat with. Optionally, it can call Gemini with your own key, sending only a privacy-preserving summary. The UI is an accessible design system on Radix primitives with light/dark themes, and it scores 100 on Lighthouse accessibility with zero axe violations. It's an installable PWA with versioned storage migrations, zod-validated import/export and CI/CD to GitHub Pages."
 
 ## Stats
-- **Commits:** 130 (Conventional Commits, all authored as knshielim)
-- **Tests:** 205 unit/component (Vitest + Testing Library) + 4 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow)
-- **Coverage (src/lib + store):** 92.0% statements, 89.3% branches
-- **Lighthouse (production build, mobile simulation, run 5):** Performance 90 (88–91 across runs) · Accessibility 100 · Best Practices 100 · SEO 100
-- **Source:** ~16.5k lines of TypeScript/TSX
+- **Commits:** 155 (Conventional Commits, all authored as knshielim)
+- **Tests:** 222 unit/component (Vitest + Testing Library) + 5 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow, welcome back)
+- **Coverage (src/lib + store):** 92.2% statements, 89.3% branches
+- **Lighthouse (production build, mobile simulation):** Performance 85–91 across runs (85 in run 6 on the fresh-start screen) · Accessibility 100 · Best Practices 100 · SEO 100
+- **Source:** ~18.7k lines of TypeScript/TSX
