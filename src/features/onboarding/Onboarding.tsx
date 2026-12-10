@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, BarChart3, Check, Database, Flame, Monitor, Moon, ShieldCheck, Sprout, Sun } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Hills, SeedlingsDoodle, SunDoodle } from '@/components/Doodles';

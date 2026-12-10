@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import { Sparkles, Target, Trophy } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Companion } from '@/components/Companion';

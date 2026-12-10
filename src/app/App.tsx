@@ -1,6 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'framer-motion';
+
+const motionFeatures = () => import('@/lib/motion/features').then((mod) => mod.default);
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Vine } from '@/components/Vine';
 import { Logomark } from '@/components/Logo';
@@ -23,36 +25,46 @@ const NotFound = lazy(() => import('@/features/misc/NotFoundPage'));
 const Onboarding = lazy(() => import('@/features/onboarding/Onboarding'));
 const PrintPage = lazy(() => import('@/features/calendar/PrintPage'));
 
-const router = createHashRouter([
+const router = createHashRouter(
+  [
+    {
+      path: '/',
+      element: <Layout />,
+      children: [
+        { index: true, element: <Overview /> },
+        { path: 'habits', element: <Habits /> },
+        { path: 'habits/:id', element: <HabitDetail /> },
+        { path: 'calendar', element: <Calendar /> },
+        { path: 'insights', element: <Insights /> },
+        { path: 'achievements', element: <Achievements /> },
+        { path: 'challenges', element: <Challenges /> },
+        { path: 'journal', element: <Journal /> },
+        { path: 'settings', element: <Settings /> },
+        { path: 'design', element: <Design /> },
+        { path: '*', element: <NotFound /> },
+      ],
+    },
+    {
+      path: '/print',
+      element: (
+        <Suspense fallback={null}>
+          <PrintPage />
+        </Suspense>
+      ),
+    },
+  ],
   {
-    path: '/',
-    element: <Layout />,
-    children: [
-      { index: true, element: <Overview /> },
-      { path: 'habits', element: <Habits /> },
-      { path: 'habits/:id', element: <HabitDetail /> },
-      { path: 'calendar', element: <Calendar /> },
-      { path: 'insights', element: <Insights /> },
-      { path: 'achievements', element: <Achievements /> },
-      { path: 'challenges', element: <Challenges /> },
-      { path: 'journal', element: <Journal /> },
-      { path: 'settings', element: <Settings /> },
-      { path: 'design', element: <Design /> },
-      { path: '*', element: <NotFound /> },
-    ],
+    // Opt in to React Router v7 behaviour now: keeps the console free of upgrade warnings
+    // and makes the eventual v7 bump a no-op.
+    future: {
+      v7_relativeSplatPath: true,
+      v7_fetcherPersist: true,
+      v7_normalizeFormMethod: true,
+      v7_partialHydration: true,
+      v7_skipActionErrorRevalidation: true,
+    },
   },
-  { path: '/print', element: <Suspense fallback={null}><PrintPage /></Suspense> },
-], {
-  // Opt in to React Router v7 behaviour now: keeps the console free of upgrade warnings
-  // and makes the eventual v7 bump a no-op.
-  future: {
-    v7_relativeSplatPath: true,
-    v7_fetcherPersist: true,
-    v7_normalizeFormMethod: true,
-    v7_partialHydration: true,
-    v7_skipActionErrorRevalidation: true,
-  },
-});
+);
 
 function Splash() {
   return (
@@ -72,18 +84,24 @@ export function App() {
   const onboarded = useStore((s) => selectActive(s).profile.onboarded);
   return (
     <MotionConfig reducedMotion="user">
-      <TooltipProvider>
-        {!hydrated ? (
-          <Splash />
-        ) : !onboarded ? (
-          <Suspense fallback={<Splash />}>
-            <Onboarding />
-            <Toaster />
-          </Suspense>
-        ) : (
-          <RouterProvider router={router} fallbackElement={<PageSkeleton />} future={{ v7_startTransition: true }} />
-        )}
-      </TooltipProvider>
+      <LazyMotion features={motionFeatures} strict>
+        <TooltipProvider>
+          {!hydrated ? (
+            <Splash />
+          ) : !onboarded ? (
+            <Suspense fallback={<Splash />}>
+              <Onboarding />
+              <Toaster />
+            </Suspense>
+          ) : (
+            <RouterProvider
+              router={router}
+              fallbackElement={<PageSkeleton />}
+              future={{ v7_startTransition: true }}
+            />
+          )}
+        </TooltipProvider>
+      </LazyMotion>
     </MotionConfig>
   );
 }
