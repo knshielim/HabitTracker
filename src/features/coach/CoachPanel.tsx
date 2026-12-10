@@ -1,3 +1,4 @@
+import { readLastBackup } from '@/lib/backup';
 import { useReducedMotion } from 'framer-motion';
 import { Bot, SendHorizontal, ShieldCheck, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
@@ -70,7 +71,7 @@ export default function CoachPanel() {
       setBusy(true);
       // Read fresh state at send time so answers reflect the latest check-ins.
       const fresh = selectActive(useStore.getState());
-      const offline = askCoach(question, fresh, today);
+      const offline = askCoach(question, fresh, today, { lastBackup: readLastBackup(), now: Date.now() });
       const reply = (text: string, source: Message['source']) => {
         setMessages((m) => [...m, { id: nextId++, role: 'coach', text, source }]);
         setFollowUps(offline.followUps.length ? offline.followUps : INITIAL_FOLLOW_UPS);

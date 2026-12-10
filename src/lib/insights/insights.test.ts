@@ -210,6 +210,24 @@ describe('coach: tiny versions', () => {
   });
 });
 
+describe('coach: backups', () => {
+  it('detects data-safety questions without stealing other intents', () => {
+    expect(detectIntent('Is my data backed up?')).toBe('backup');
+    expect(detectIntent('will I lose my progress if I clear my browser?')).toBe('backup');
+    expect(detectIntent('how do I export?')).toBe('backup');
+    expect(detectIntent('I fell off, how do I restart?')).toBe('comeback');
+  });
+  it('says when the last backup was and how much is unsaved', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', startDate: '2024-05-01' });
+    const data = withHabits([a], mapOf(...doneOn('a', ['2024-06-08'])));
+    const never = askCoach('is my data safe?', data, TODAY, { lastBackup: null, now: Date.now() }).text;
+    expect(never).toContain('haven’t saved a backup');
+    expect(never).toContain('Export JSON');
+    const recent = askCoach('backup?', data, TODAY, { lastBackup: Date.now() - 3 * 86_400_000, now: Date.now() }).text;
+    expect(recent).toContain('3 days ago');
+  });
+});
+
 describe('coach: coming back', () => {
   it('detects restart questions', () => {
     expect(detectIntent('I fell off, how do I restart?')).toBe('comeback');

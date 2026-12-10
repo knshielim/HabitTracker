@@ -9,10 +9,11 @@ import { getCheckIn, isDue, isSuccess } from '../habits/schedule';
 import { computeStreak } from '../habits/streaks';
 import type { DateKey, Habit, ProfileData } from '../types';
 import { generateInsights } from './engine';
+import { backupStatus } from '../backup';
 
 export type CoachIntent =
   | 'greeting' | 'help' | 'best-habit' | 'worst-habit' | 'last-week' | 'this-week' | 'today' | 'month'
-  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'comeback' | 'thanks' | 'unknown';
+  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'comeback' | 'backup' | 'thanks' | 'unknown';
 
 export interface CoachReply {
   intent: CoachIntent;
@@ -26,6 +27,7 @@ const DAYS = weekdayNames(0, 'long', 'en-US');
 const PATTERNS: [CoachIntent, RegExp][] = [
   ['thanks', /\b(thanks|thank you|cheers|ty)\b/],
   ['help', /\b(help|what can you|how do you work|commands?)\b/],
+  ['backup', /\b(back ?ups?|backed up|export\w*|(is )?my data (safe|saved)|lose my (data|progress|habits)|clear(ing)? (my )?(browser|cache|site data))\b/],
   ['comeback', /\b(fell off|fallen off|been away|i'?m back|back again|restart\w*|start(ing)? (over|again)|(get|getting) back on track|lapsed|gave up|lost (my )?(streak|motivation))\b/],
   ['break', /\b(break|holiday|vacation|travel\w*|trip|going away|sick|unwell|ill)\b/],
   ['tiny', /\b(tiny|small(er)? version|too tired|tired|low[- ]energy|no energy|exhausted|bare minimum|minimum)\b/],
@@ -68,7 +70,13 @@ export function findHabit(q: string, habits: Habit[]): Habit | undefined {
 
 const pctText = (n: number) => `${n}%`;
 
-export function askCoach(question: string, data: ProfileData, today: DateKey): CoachReply {
+/** `backup` carries the device's last-backup time (kept in localStorage, so the caller reads it). */
+export function askCoach(
+  question: string,
+  data: ProfileData,
+  today: DateKey,
+  backup: { lastBackup: number | null; now: number } = { lastBackup: null, now: Date.now() },
+): CoachReply {
   const ws = data.profile.settings.weekStart;
   const active = data.habits.filter((h) => h.status === 'active');
   const habit = findHabit(question, data.habits);
@@ -77,7 +85,7 @@ export function askCoach(question: string, data: ProfileData, today: DateKey): C
   const name = data.profile.name || 'friend';
   const follow = ['What’s my best habit?', 'How did I do last week?', 'Any suggestions?'];
 
-  if (!active.length && !['greeting', 'help', 'thanks'].includes(intent)) {
+  if (!active.length && !['greeting', 'help', 'thanks', 'backup'].includes(intent)) {
     return { intent, text: `You don't have any active habits yet, ${name}. Add one from the templates library and I'll have plenty to say soon! 🌱`, followUps: ['What can you do?'] };
   }
 
@@ -91,7 +99,7 @@ export function askCoach(question: string, data: ProfileData, today: DateKey): C
     case 'help':
       return {
         intent,
-        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m too tired today, what’s the tiny version?”\n• “I’m going on holiday — what happens to my streaks?”\n• “I fell off, how do I restart?”',
+        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m too tired today, what’s the tiny version?”\n• “I’m going on holiday — what happens to my streaks?”\n• “I fell off, how do I restart?”\n• “Is my data backed up?”',
         followUps: follow,
       };
     case 'break': {
@@ -197,6 +205,16 @@ export function askCoach(question: string, data: ProfileData, today: DateKey): C
         habitId: pick?.id,
         text: `Starting again is the habit that matters most. Don't try to make up for lost days; just do one thing today.${start} Remember: never miss twice, and a tiny version always counts.`,
         followUps: ['I’m too tired today', 'What should I work on?'],
+      };
+    }
+    case 'backup': {
+      const st = backupStatus(data.checkIns, backup.lastBackup, null, backup.now);
+      const when = st.daysSince === null ? 'You haven’t saved a backup from this device yet' : st.daysSince === 0 ? 'Your last backup was today' : `Your last backup was ${st.daysSince} day${st.daysSince === 1 ? '' : 's'} ago`;
+      const since = st.unsaved ? `, and ${st.unsaved} check-in${st.unsaved === 1 ? '' : 's'} since then live only in this browser` : '';
+      return {
+        intent,
+        text: `Everything in Sprig stays on this device; nothing is uploaded. That keeps it private, but clearing your browser's site data would erase it. ${when}${since}. Settings → Your data → **Export JSON** saves one small file you can restore any time. 💾`,
+        followUps: follow,
       };
     }
     case 'tiny': {
