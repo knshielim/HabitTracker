@@ -24,17 +24,17 @@ const csvCell = (v: unknown) => {
 export function checkInsCSV(data: ProfileData): string {
   const names = new Map(data.habits.map((h) => [h.id, h]));
   const rows = Object.values(data.checkIns).sort((a, b) => (a.date === b.date ? a.habitId.localeCompare(b.habitId) : a.date.localeCompare(b.date)));
-  const header = ['date', 'habit', 'category', 'type', 'value', 'unit', 'completed', 'skipped', 'frozen', 'mood', 'note'];
+  const header = ['date', 'habit', 'category', 'type', 'value', 'unit', 'completed', 'skipped', 'frozen', 'tiny', 'mood', 'note'];
   const lines = rows.map((c) => {
     const h = names.get(c.habitId);
-    return [c.date, h?.name ?? c.habitId, h?.category, h?.type, c.value, h?.type === 'duration' ? 'min' : h?.unit, c.completed, !!c.skipped, !!c.frozen, c.mood, c.note].map(csvCell).join(',');
+    return [c.date, h?.name ?? c.habitId, h?.category, h?.type, c.value, h?.type === 'duration' ? 'min' : h?.unit, c.completed, !!c.skipped, !!c.frozen, !!c.tiny, c.mood, c.note].map(csvCell).join(',');
   });
   return [header.join(','), ...lines].join('\n');
 }
 
 export function habitsCSV(data: ProfileData): string {
-  const header = ['name', 'emoji', 'category', 'type', 'target', 'unit', 'schedule', 'timeOfDay', 'status', 'startDate', 'why', 'cue'];
-  const lines = data.habits.map((h) => [h.name, h.emoji, h.category, h.type, h.target, h.unit, JSON.stringify(h.schedule), h.timeOfDay, h.status, h.startDate, h.why, h.cue].map(csvCell).join(','));
+  const header = ['name', 'emoji', 'category', 'type', 'target', 'unit', 'schedule', 'timeOfDay', 'status', 'startDate', 'why', 'cue', 'tinyVersion'];
+  const lines = data.habits.map((h) => [h.name, h.emoji, h.category, h.type, h.target, h.unit, JSON.stringify(h.schedule), h.timeOfDay, h.status, h.startDate, h.why, h.cue, h.tinyVersion].map(csvCell).join(','));
   return [header.join(','), ...lines].join('\n');
 }
 
