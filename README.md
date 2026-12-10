@@ -39,6 +39,7 @@ Sprig is designed to look like a cosy allotment at 7 am rather than another SaaS
 | <img src="docs/screenshots/calendar-desktop-light.png" alt="Calendar" /> | **Calendar.** Month view with completion rings, a day panel for backfilling, notes and mood, a GitHub-style year heatmap, a **Year in Pixels** view you can export as an image, and a print-friendly monthly tracker. |
 | <img src="docs/screenshots/insights-desktop-dark.png" alt="Insights" /> | **Insights.** Completion over time, by habit, category, weekday and time of day. A streak leaderboard, most improved, needs attention, habit-pair and mood correlations, 20 ranked insight rules, and a downloadable weekly report. |
 | <img src="docs/screenshots/achievements-desktop-light.png" alt="Achievements" /> | **Achievements.** 32 badges, XP and levels with a level-up celebration, "almost there" nudges and an unlock timeline. |
+| <img src="docs/screenshots/break-dialog-desktop-light.png" alt="Take a break dialog" /> <img src="docs/screenshots/break-calendar-desktop-light.png" alt="Calendar with planned rest days marked by palm trees" /> | **Take a break.** Travelling or unwell? Pick a weekend, a week or any range and every habit in it becomes a rest day, marked with a 🌴 on the calendar. Streaks wait for you, one tap undoes it, and you can come back early. Days done as a **tiny version** get a 🌱 in the same cells. |
 
 **Also included:**
 - 🧊 **Streak freezes.** Earn one for each 7-day streak; they're used automatically if you miss a day.
