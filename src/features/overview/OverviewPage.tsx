@@ -17,6 +17,7 @@ import type { DateKey } from '@/lib/types';
 import { useData } from '@/store/store';
 import { useUI } from '@/store/ui';
 import { BreakBanner } from '@/features/breaks/BreakBanner';
+import { WelcomeBack } from './WelcomeBack';
 import { AchievementsCard } from './AchievementsCard';
 import { CompanionCard } from './CompanionCard';
 import { DateNavigator } from './DateNavigator';
@@ -89,6 +90,7 @@ export default function OverviewPage() {
       </motion.header>
 
       <BreakBanner data={data} today={today} />
+      {date === today && <WelcomeBack data={data} today={today} />}
 
       {/* Garden hero: greeting + seed packets on the left, Pip's window on the right */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px]">
