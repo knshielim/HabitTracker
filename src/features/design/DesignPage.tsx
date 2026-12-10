@@ -4,7 +4,10 @@ import { CheckToggle } from '@/components/CheckToggle';
 import { HabitIcon } from '@/components/HabitIcon';
 import { HexBadge } from '@/components/HexBadge';
 import { CalendarIllustration, ChartIllustration, JournalIllustration, PlantIllustration, SearchIllustration, TrophyIllustration } from '@/components/Illustrations';
+import { FlameBloomDoodle, Hills, SeedlingsDoodle, SproutDoodle, SunDoodle, WateringCanDoodle } from '@/components/Doodles';
 import { Logo, Logomark } from '@/components/Logo';
+import { SeedPacket } from '@/components/SeedPacket';
+import { Vine } from '@/components/Vine';
 import { PageHeader } from '@/components/PageHeader';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -24,6 +27,7 @@ import { ALL_TOKENS, channelsToHex, readComputed, readRuleVars, TOKEN_GROUPS } f
 
 const SECTIONS = [
   ['brand', 'Brand'],
+  ['signature', 'Signature'],
   ['colour', 'Colour tokens'],
   ['accents', 'Accents'],
   ['palette', 'Habit palette'],
@@ -142,7 +146,14 @@ const ILLUSTRATIONS: [string, ComponentType<{ className?: string }>][] = [
 const BUTTON_VARIANTS = ['primary', 'secondary', 'soft', 'ghost', 'danger', 'link'] as const;
 const BUTTON_SIZES = ['sm', 'md', 'lg'] as const;
 const BADGE_TONES = ['neutral', 'primary', 'success', 'warning', 'danger', 'info'] as const;
-const RADII = ['sm', 'md', 'lg', 'xl', '2xl'] as const;
+const RADII = ['sm', 'md', 'lg', 'xl', '2xl', 'leaf'] as const;
+const DOODLES: [string, ComponentType<{ className?: string }>][] = [
+  ['Sprout', SproutDoodle],
+  ['Sun', SunDoodle],
+  ['Flame bloom', FlameBloomDoodle],
+  ['Watering can', WateringCanDoodle],
+  ['Seedlings', SeedlingsDoodle],
+];
 const SHADOWS = ['xs', 'card', 'lift', 'pop'] as const;
 const DURATIONS = [
   { token: '--dur-fast', ms: 120, use: 'Hover, press, small toggles' },
@@ -301,8 +312,8 @@ export default function DesignPage() {
         <DSection id="brand" title="Brand" note="The logomark is a check-off whose tip sprouts a leaf: every tiny completed habit is the start of something growing. Keep clear space of ¼ the mark’s width around it.">
           <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
             <Card className="relative overflow-hidden">
-              <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-primary/15 blur-3xl" aria-hidden />
-              <CardBody className="relative space-y-5">
+              <Hills className="absolute inset-x-0 bottom-0 h-12 w-full" />
+              <CardBody className="relative space-y-5 pb-14">
                 <Logo size={48} className="[&>span:last-child]:text-4xl" />
                 <p className="font-display text-2xl font-bold tracking-tight">Tiny habits. Real growth.</p>
                 <p className="max-w-prose text-sm text-fg-muted">
@@ -326,13 +337,44 @@ export default function DesignPage() {
                     <code className="text-2xs text-fg-muted">{s}px</code>
                   </div>
                 ))}
-                <div className="flex flex-col items-center gap-2 rounded-lg bg-[#161625] p-3">
+                <div className="flex flex-col items-center gap-2 rounded-lg bg-[#0f1714] p-3">
                   <Logo size={28} className="[&>span:last-child]:text-white" />
                   <code className="text-2xs text-white/70">On dark</code>
                 </div>
               </CardBody>
             </Card>
           </div>
+        </DSection>
+
+        <DSection id="signature" title="Signature: the vine" note="Sunrise Garden's signature. A hand-drawn stem underlines every page title; on the dashboard it sprouts one leaf per sixth of today's habits completed, with a sun-gold bud when the day is done. Leaf-shaped cards, seed packets and doodles carry the same hand.">
+          <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
+            <Card>
+              <CardHeader title="The vine grows with your day" subtitle="progress = 0, ⅓, ⅔, 1" as="h3" />
+              <CardBody className="space-y-4">
+                {[0, 1 / 3, 2 / 3, 1].map((p) => (
+                  <div key={p} className="flex items-center gap-4">
+                    <code className="w-10 text-2xs text-fg-muted">{Math.round(p * 100)}%</code>
+                    <Vine progress={p} animate={false} className="h-[18px] w-[190px]" />
+                  </div>
+                ))}
+              </CardBody>
+            </Card>
+            <SeedPacket doodle={<SproutDoodle />} tone="leaf" className="self-start" label="Seed packet" value="3/6" sub="Stat tile: tint, big Fraunces number, a doodle peeking in." subTone="success" />
+          </div>
+          <Card className="relative mt-4 overflow-hidden pb-10">
+            <CardHeader title="Doodles" subtitle="Original SVG, drawn with theme tokens so they shift between sunrise and night." as="h3" />
+            <CardBody>
+              <ul className="grid grid-cols-3 gap-4 sm:grid-cols-5">
+                {DOODLES.map(([name, D]) => (
+                  <li key={name} className="flex flex-col items-center gap-2">
+                    <D className="size-16" />
+                    <span className="text-xs font-medium text-fg-muted">{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardBody>
+            <Hills className="absolute inset-x-0 bottom-0 h-10 w-full" />
+          </Card>
         </DSection>
 
         <DSection id="colour" title="Colour tokens" note="Colours are RGB-channel CSS variables so Tailwind can apply opacity (bg-primary/15). Use semantic names, never raw hex. Every text/background pairing meets WCAG AA. Values below are read live from computed styles.">
@@ -482,7 +524,7 @@ export default function DesignPage() {
           <FormsDemo />
         </DSection>
 
-        <DSection id="surfaces" title="Cards & badges" note="Cards are the main container: 16px radius, a 1px border and a soft shadow. Interactive cards lift on hover. Badges label status — keep them to one or two words.">
+        <DSection id="surfaces" title="Cards & badges" note="Cards are the main container: a leaf-shaped radius (26 10 26 10), a 1px border and a warm, soft shadow. Interactive cards lift on hover. Badges label status — keep them to one or two words.">
           <div className="grid gap-4 md:grid-cols-3">
             <Card>
               <CardHeader title="Basic card" subtitle="CardHeader + CardBody" as="h3" />
@@ -538,7 +580,7 @@ export default function DesignPage() {
           </Card>
         </DSection>
 
-        <DSection id="gamification" title="Badges & check-offs" note="Hex badges represent achievements (locked ones show progress). The check toggle is the most-used control in the app — it’s big, round and satisfying, with a drawn checkmark.">
+        <DSection id="gamification" title="Badges & check-offs" note="Hex badges represent achievements (locked ones show progress). The check toggle is the most-used control in the app — it’s big, round and satisfying, with a drawn checkmark and a leaf that sprouts when it’s done.">
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
               <CardHeader title="HexBadge" as="h3" />
@@ -571,7 +613,7 @@ export default function DesignPage() {
           </ul>
         </DSection>
 
-        <DSection id="shape" title="Radius & shadow" note="Rounded, soft and layered. Larger surfaces get larger radii. Shadows are subtle in light mode and deeper in dark mode so cards still separate.">
+        <DSection id="shape" title="Radius & shadow" note="Rounded, soft and layered. Cards use the leaf radius; controls stay symmetrical so they read as controls. Shadows are subtle in light mode and deeper in dark mode so cards still separate.">
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader title="Radius" as="h3" />

@@ -8,6 +8,7 @@ export const TOKEN_GROUPS: { label: string; tokens: string[] }[] = [
   { label: 'Warning', tokens: ['warning', 'warning-strong', 'warning-soft'] },
   { label: 'Danger', tokens: ['danger', 'danger-strong', 'danger-soft'] },
   { label: 'Info', tokens: ['info', 'info-strong', 'info-soft'] },
+  { label: 'Garden', tokens: ['sun', 'sun-strong', 'sun-soft', 'clay', 'leaf'] },
 ];
 
 export const ALL_TOKENS = TOKEN_GROUPS.flatMap((g) => g.tokens);
