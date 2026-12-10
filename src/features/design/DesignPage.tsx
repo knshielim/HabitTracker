@@ -24,6 +24,7 @@ import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { useSettings, useStore } from '@/store/store';
 import { ALL_TOKENS, channelsToHex, readComputed, readRuleVars, TOKEN_GROUPS } from './tokens';
+import { t } from '@/lib/i18n/en';
 
 const SECTIONS = [
   ['brand', 'Brand'],
@@ -298,7 +299,7 @@ export default function DesignPage() {
 
   return (
     <div className="[&_h2]:outline-none">
-      <PageHeader eyebrow="Design system" title="Sprig, by design" subtitle="The tokens, components and principles behind every screen. Everything here is live — switch themes and accents to see it adapt." />
+      <PageHeader eyebrow={t.pages.design.eyebrow} title={t.pages.design.title} subtitle={t.pages.design.subtitle} />
 
       <nav aria-label="Design system sections" className="mb-8 flex flex-wrap gap-1.5">
         {SECTIONS.map(([id, label]) => (

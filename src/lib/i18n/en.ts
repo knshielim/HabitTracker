@@ -16,6 +16,20 @@ export const en = {
     design: 'Design system',
     more: 'More',
   },
+  pages: {
+    habits: {
+      title: 'Habits',
+      subtitle: (c: { active: number; paused: number; archived: number }) =>
+        `${c.active} active${c.paused ? ` · ${c.paused} paused` : ''}${c.archived ? ` · ${c.archived} archived` : ''}`,
+    },
+    calendar: { title: 'Calendar', subtitle: 'See your progress day by day, fill in past days and spot your patterns.' },
+    insights: { title: 'Insights', subtitle: 'Patterns, trends and gentle nudges from your check-ins — all calculated on your device.' },
+    achievements: { eyebrow: 'Rewards', title: 'Achievements', subtitle: 'Every badge here is a small story of you showing up.' },
+    challenges: { eyebrow: 'Commit', title: 'Challenges', subtitle: 'Pick a habit and a length, then walk the trail one day at a time.' },
+    journal: { eyebrow: 'Reflect', title: 'Journal', subtitle: 'Your notes, check-in thoughts and weekly reviews, all in one gentle timeline.' },
+    settings: { eyebrow: 'Settings', title: 'Make Sprig yours', subtitle: 'Changes save instantly and stay on this device.' },
+    design: { eyebrow: 'Design system', title: 'Sprig, by design', subtitle: 'The tokens, components and principles behind every screen. Everything here is live — switch themes and accents to see it adapt.' },
+  },
   sidebar: { motto: 'Small habits, big changes.', mottoSub: 'Every check-in is a vote for who you’re becoming.' },
   header: { subtitle: 'Let’s build some great habits today.', streakPill: (n: number) => `${n} day streak`, today: 'Today' },
   stats: {

@@ -23,6 +23,7 @@ import { useUI } from '@/store/ui';
 import { computeInsightsView, habitTrends, RANGES, trackedDays, type InsightsView, type RangeKey } from './compute';
 import { CategoryDonut, ChartFigure, CompletionChart, HabitBarsChart, TimeOfDayChart, WeekdayChart } from './InsightCharts';
 import { buildWeeklyReport } from './report';
+import { t } from '@/lib/i18n/en';
 
 const RANGE_OPTIONS = (Object.keys(RANGES) as RangeKey[]).map((k) => ({ value: k, label: RANGES[k].label, title: `Show ${RANGES[k].long}` }));
 const ATTENTION_RULES = new Set(['slipping', 'streak-at-risk', 'overloaded']);
@@ -48,8 +49,8 @@ export default function InsightsPage() {
 
   const header = (
     <PageHeader
-      title="Insights"
-      subtitle="Patterns, trends and gentle nudges from your check-ins — all calculated on your device."
+      title={t.pages.insights.title}
+      subtitle={t.pages.insights.subtitle}
       actions={
         <>
           {hasData && <Segmented label="Date range" value={range} onChange={setRange} options={RANGE_OPTIONS} size="sm" />}

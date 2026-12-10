@@ -7,6 +7,7 @@ import { AiSection } from './AiSection';
 import { DataSection } from './DataSection';
 import { ProfilesSection } from './ProfilesSection';
 import { AboutSection, AppearanceSection, DaysSection, ProfileSection, RemindersSection } from './sections';
+import { t } from '@/lib/i18n/en';
 
 const NAV: { id: string; label: string; icon: LucideIcon }[] = [
   { id: 'profile', label: 'Profile', icon: UserRound },
@@ -93,7 +94,7 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Settings" title="Make Sprig yours" subtitle="Changes save instantly and stay on this device." />
+      <PageHeader eyebrow={t.pages.settings.eyebrow} title={t.pages.settings.title} subtitle={t.pages.settings.subtitle} />
       <nav aria-label="Settings sections (mobile)" className="-mx-4 mb-4 overflow-x-auto px-4 pb-1 scrollbar-thin lg:hidden">
         <div className="flex w-max gap-1">{NAV.map((n) => link(n, true))}</div>
       </nav>
