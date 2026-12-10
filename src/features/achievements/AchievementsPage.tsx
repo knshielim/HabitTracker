@@ -274,8 +274,8 @@ export default function AchievementsPage() {
               <EmptyState
                 compact
                 illustration={<TrophyIllustration />}
-                title="Your trophy shelf is waiting"
-                body="Complete your first habit to earn the First Sprout badge. Every tiny win counts here."
+                title={t.empty.achievementsTitle}
+                body={t.empty.achievementsBody}
               />
             </Card>
           )}

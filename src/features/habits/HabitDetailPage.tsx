@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n/en';
 import { formatPlan } from '@/lib/habits/cues';
 import { ArrowLeft, Flame, Pause, Pencil, Play, Timer, Trophy } from 'lucide-react';
 import { useMemo } from 'react';
@@ -57,7 +58,7 @@ export default function HabitDetailPage() {
   }, [habit, data.checkIns, today, ws]);
 
   if (!habit || !stats) {
-    return <Card><EmptyState illustration={<SearchIllustration />} title="Habit not found" body="It may have been deleted. Your other habits are safe and sound." action={<Button onClick={() => nav('/habits')}>Back to habits</Button>} /></Card>;
+    return <Card><EmptyState illustration={<SearchIllustration />} title={t.empty.habitMissingTitle} body={t.empty.habitMissingBody} action={<Button onClick={() => nav('/habits')}>Back to habits</Button>} /></Card>;
   }
   const c = HABIT_COLORS[habit.color];
   const done = isSuccess(habit, getCheckIn(data.checkIns, habit.id, today));

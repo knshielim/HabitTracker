@@ -90,11 +90,11 @@ export default function ChallengesPage() {
           <Card>
             <EmptyState
               illustration={<PlantIllustration />}
-              title="No challenge underway"
+              title={t.empty.challengesTitle}
               body={
                 data.habits.some((h) => h.status === 'active')
-                  ? 'Pick one habit you care about and give it a focused stretch. Start small with Spark 7!'
-                  : 'Create a habit first, then come back to turn it into a challenge.'
+                  ? t.empty.challengesBody
+                  : t.empty.challengesNoHabitsBody
               }
               action={
                 available.length > 0 ? (

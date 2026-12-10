@@ -74,11 +74,11 @@ export default function InsightsPage() {
         <Card>
           <EmptyState
             illustration={<ChartIllustration />}
-            title={data.habits.length ? 'Your insights are sprouting 🌱' : 'No insights… yet!'}
+            title={data.habits.length ? t.empty.insightsSproutingTitle : t.empty.insightsNoHabitsTitle}
             body={
               data.habits.length
-                ? 'Check in for at least three days and Sprig will start spotting your patterns, best days and streaks.'
-                : 'Add your first habit and check in for a few days. Sprig will turn your progress into charts, streaks and friendly tips.'
+                ? t.empty.insightsSproutingBody
+                : t.empty.insightsNoHabitsBody
             }
             action={
               <Button onClick={() => useUI.getState().openEditor()}>
@@ -176,7 +176,7 @@ export default function InsightsPage() {
           </>
         ) : (
           <Card>
-            <EmptyState compact title="Nothing to flag right now" body="Keep checking in — new patterns will appear here as your history grows." />
+            <EmptyState compact title={t.empty.insightsQuietTitle} body={t.empty.insightsQuietBody} />
           </Card>
         )}
       </section>

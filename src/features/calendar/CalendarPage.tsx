@@ -68,8 +68,8 @@ export default function CalendarPage() {
         <div className="card">
           <EmptyState
             illustration={<CalendarIllustration />}
-            title="Your calendar is ready to bloom"
-            body="Add your first habit and every day you show up will light up here."
+            title={t.empty.calendarTitle}
+            body={t.empty.calendarBody}
             action={
               <Button asChild>
                 <Link to="/habits">
