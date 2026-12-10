@@ -3,120 +3,171 @@
 @tailwind utilities;
 
 /*
- * Sprig design tokens. Colours are stored as RGB channels so Tailwind can apply alpha.
+ * Sprig design tokens: "Sunrise Garden" (see docs/DESIGN_DIRECTION.md).
+ * Colours are stored as RGB channels so Tailwind can apply alpha.
  * Every text/background pairing below was checked for WCAG AA (see docs/BRAND.md).
  */
 @layer base {
   :root {
-    --bg: 247 247 251;
-    --surface: 255 255 255;
-    --surface-2: 243 243 248;
-    --surface-3: 233 233 242;
-    --border: 230 230 239;
-    --fg: 22 22 37;
-    --fg-muted: 92 92 116;
-    --fg-subtle: 112 112 136;
+    /* Cream paper, bark-brown ink */
+    --bg: 251 245 234;
+    --surface: 255 252 246;
+    --surface-2: 246 238 223;
+    --surface-3: 237 226 206;
+    --border: 230 217 195;
+    --fg: 42 33 24;
+    --fg-muted: 95 82 68;
+    --fg-subtle: 117 104 90;
 
-    --primary: 91 75 234;
-    --primary-strong: 72 56 214;
+    /* Fern green */
+    --primary: 45 117 71;
+    --primary-strong: 34 90 55;
     --primary-fg: 255 255 255;
-    --primary-soft: 239 237 254;
+    --primary-soft: 230 242 226;
 
-    --success: 22 163 74;
-    --success-strong: 19 112 54;
-    --success-soft: 226 247 234;
-    --warning: 234 108 12;
-    --warning-strong: 180 70 9;
-    --warning-soft: 255 239 224;
-    --danger: 220 38 38;
-    --danger-strong: 185 28 28;
-    --danger-soft: 254 232 232;
-    --info: 37 99 235;
-    --info-strong: 29 78 216;
-    --info-soft: 230 239 254;
+    /* Sunrise accents: decorative only, never body text (use --sun-strong for text) */
+    --sun: 242 165 65;
+    --sun-strong: 154 91 14;
+    --sun-soft: 253 236 204;
+    --clay: 200 85 61;
+    --leaf: 111 178 102;
 
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 20px;
-    --radius-2xl: 28px;
+    --success: 58 154 79;
+    --success-strong: 31 107 51;
+    --success-soft: 228 244 226;
+    --warning: 217 115 13;
+    --warning-strong: 163 81 10;
+    --warning-soft: 253 235 211;
+    --danger: 200 67 58;
+    --danger-strong: 163 49 42;
+    --danger-soft: 251 229 224;
+    --info: 47 127 168;
+    --info-strong: 31 95 128;
+    --info-soft: 225 239 245;
 
-    --shadow-xs: 0 1px 2px rgb(22 22 37 / 0.04);
-    --shadow-card: 0 1px 2px rgb(22 22 37 / 0.04), 0 4px 16px -6px rgb(22 22 37 / 0.06);
-    --shadow-lift: 0 2px 4px rgb(22 22 37 / 0.04), 0 12px 28px -8px rgb(22 22 37 / 0.12);
-    --shadow-pop: 0 8px 16px -4px rgb(22 22 37 / 0.08), 0 24px 48px -12px rgb(22 22 37 / 0.2);
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 22px;
+    --radius-2xl: 30px;
+    /* Signature "leaf" card: two opposite corners generous, two tucked in */
+    --radius-leaf: 26px 10px 26px 10px;
+
+    --shadow-xs: 0 1px 2px rgb(74 52 28 / 0.06);
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 1px 2px rgb(74 52 28 / 0.05), 0 8px 22px -12px rgb(74 52 28 / 0.18);
+    --shadow-lift: 0 2px 4px rgb(74 52 28 / 0.06), 0 16px 32px -12px rgb(74 52 28 / 0.24);
+    --shadow-pop: 0 8px 16px -4px rgb(74 52 28 / 0.1), 0 28px 56px -14px rgb(74 52 28 / 0.3);
 
     --z-nav: 30;
     --z-overlay: 40;
     --z-modal: 50;
     --z-toast: 60;
 
-    --dur-fast: 120ms;
-    --dur-base: 200ms;
-    --dur-slow: 360ms;
+    --dur-fast: 150ms;
+    --dur-base: 220ms;
+    --dur-slow: 380ms;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Paper grain (tiny inline SVG noise) */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --horizon: radial-gradient(120% 60% at 70% -10%, rgb(253 214 160 / 0.55), transparent 60%),
+      radial-gradient(80% 40% at 0% 0%, rgb(230 242 226 / 0.8), transparent 70%);
 
     color-scheme: light;
   }
 
+  /* Night garden: a moonlit greenhouse, designed rather than inverted */
   .dark {
-    --bg: 11 11 19;
-    --surface: 20 20 32;
-    --surface-2: 28 28 43;
-    --surface-3: 38 38 56;
-    --border: 42 42 62;
-    --fg: 237 237 246;
-    --fg-muted: 168 168 192;
-    --fg-subtle: 140 140 166;
+    --bg: 15 23 20;
+    --surface: 22 33 28;
+    --surface-2: 29 42 36;
+    --surface-3: 39 54 47;
+    --border: 44 61 53;
+    --fg: 238 243 232;
+    --fg-muted: 175 192 179;
+    --fg-subtle: 141 162 149;
 
-    --primary: 142 131 255;
-    --primary-strong: 172 164 255;
-    --primary-fg: 14 12 38;
-    --primary-soft: 38 34 78;
+    --primary: 143 214 160;
+    --primary-strong: 180 232 191;
+    --primary-fg: 15 31 21;
+    --primary-soft: 31 58 42;
 
-    --success: 52 199 111;
-    --success-strong: 92 214 140;
-    --success-soft: 18 52 34;
-    --warning: 251 146 60;
-    --warning-strong: 253 172 104;
-    --warning-soft: 58 34 16;
-    --danger: 248 113 113;
-    --danger-strong: 252 150 150;
-    --danger-soft: 60 22 26;
-    --info: 96 165 250;
-    --info-strong: 147 197 253;
-    --info-soft: 20 36 66;
+    --sun: 246 201 107;
+    --sun-strong: 248 214 140;
+    --sun-soft: 58 44 20;
+    --clay: 242 139 125;
+    --leaf: 127 211 148;
 
-    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px -6px rgb(0 0 0 / 0.4);
-    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 28px -8px rgb(0 0 0 / 0.5);
-    --shadow-pop: 0 8px 16px -4px rgb(0 0 0 / 0.4), 0 24px 48px -12px rgb(0 0 0 / 0.6);
+    --success: 127 211 148;
+    --success-strong: 168 229 182;
+    --success-soft: 26 51 34;
+    --warning: 245 178 107;
+    --warning-strong: 248 201 148;
+    --warning-soft: 58 40 18;
+    --danger: 242 139 125;
+    --danger-strong: 247 173 163;
+    --danger-soft: 61 28 25;
+    --info: 124 195 227;
+    --info-strong: 169 216 238;
+    --info-soft: 21 48 61;
+
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 24px -12px rgb(0 0 0 / 0.55);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 16px 32px -10px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(143 214 160 / 0.08);
+    --shadow-pop: 0 8px 16px -4px rgb(0 0 0 / 0.45), 0 28px 56px -12px rgb(0 0 0 / 0.7);
+
+    /* Faint stars and fireflies instead of paper grain */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23EEF3E8'%3E%3Ccircle cx='18' cy='30' r='.8' opacity='.35'/%3E%3Ccircle cx='120' cy='12' r='.6' opacity='.3'/%3E%3Ccircle cx='200' cy='70' r='.9' opacity='.25'/%3E%3Ccircle cx='70' cy='110' r='.6' opacity='.3'/%3E%3Ccircle cx='160' cy='160' r='.8' opacity='.3'/%3E%3Ccircle cx='30' cy='190' r='.7' opacity='.25'/%3E%3C/g%3E%3Ccircle cx='96' cy='60' r='1.4' fill='%23F6C96B' opacity='.35'/%3E%3Ccircle cx='190' cy='200' r='1.2' fill='%23F6C96B' opacity='.3'/%3E%3C/svg%3E");
+    --horizon: radial-gradient(90% 55% at 80% -15%, rgb(143 214 160 / 0.12), transparent 65%),
+      radial-gradient(60% 40% at 0% 0%, rgb(246 201 107 / 0.06), transparent 70%);
     color-scheme: dark;
   }
 
-  /* User-selectable accent colours (Settings → Appearance). */
-  [data-accent='leaf'] { --primary: 21 128 61; --primary-strong: 22 101 52; --primary-soft: 226 247 234; }
-  [data-accent='ocean'] { --primary: 37 99 235; --primary-strong: 29 78 216; --primary-soft: 230 239 254; }
-  [data-accent='sunset'] { --primary: 194 65 12; --primary-strong: 154 52 18; --primary-soft: 255 237 222; }
-  [data-accent='rose'] { --primary: 190 24 93; --primary-strong: 157 23 77; --primary-soft: 253 232 242; }
-  [data-accent='teal'] { --primary: 15 118 110; --primary-strong: 17 94 89; --primary-soft: 222 246 242; }
-  .dark[data-accent='leaf'] { --primary: 74 222 128; --primary-strong: 134 239 172; --primary-soft: 18 52 34; }
-  .dark[data-accent='ocean'] { --primary: 96 165 250; --primary-strong: 147 197 253; --primary-soft: 20 36 66; }
-  .dark[data-accent='sunset'] { --primary: 251 146 60; --primary-strong: 253 186 116; --primary-soft: 58 34 16; }
-  .dark[data-accent='rose'] { --primary: 244 114 182; --primary-strong: 249 168 212; --primary-soft: 66 20 42; }
-  .dark[data-accent='teal'] { --primary: 45 212 191; --primary-strong: 94 234 212; --primary-soft: 16 50 48; }
+  /*
+   * User-selectable accent colours (Settings → Appearance). Fern is the default (no attribute).
+   * `leaf` is a legacy id kept valid for old exports; it maps onto Fern.
+   */
+  [data-accent='iris'] { --primary: 91 75 234; --primary-strong: 72 56 214; --primary-soft: 239 237 254; }
+  [data-accent='ocean'] { --primary: 31 95 128; --primary-strong: 22 74 101; --primary-soft: 225 239 245; }
+  [data-accent='sunset'] { --primary: 180 67 32; --primary-strong: 146 52 22; --primary-soft: 253 233 220; }
+  [data-accent='rose'] { --primary: 176 42 96; --primary-strong: 145 30 78; --primary-soft: 252 232 240; }
+  [data-accent='teal'] { --primary: 15 110 102; --primary-strong: 13 88 82; --primary-soft: 222 244 239; }
+  .dark[data-accent='iris'] { --primary: 178 168 255; --primary-strong: 204 197 255; --primary-soft: 42 38 80; }
+  .dark[data-accent='ocean'] { --primary: 124 195 227; --primary-strong: 169 216 238; --primary-soft: 21 48 61; }
+  .dark[data-accent='sunset'] { --primary: 245 160 110; --primary-strong: 248 190 152; --primary-soft: 62 34 20; }
+  .dark[data-accent='rose'] { --primary: 244 150 190; --primary-strong: 248 186 213; --primary-soft: 66 24 44; }
+  .dark[data-accent='teal'] { --primary: 110 214 196; --primary-strong: 160 231 218; --primary-soft: 16 50 46; }
 
   * { @apply border-border; }
   html { -webkit-tap-highlight-color: transparent; }
   body {
     @apply bg-bg font-sans text-fg antialiased;
+    background-image: var(--grain), var(--horizon);
+    background-attachment: fixed, fixed;
     font-feature-settings: 'ss01', 'cv11';
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, .font-display { font-family: theme('fontFamily.display'); letter-spacing: -0.02em; }
-  :focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; border-radius: 6px; }
-  ::selection { background: rgb(var(--primary) / 0.2); }
+  h1, h2, h3, .font-display {
+    font-family: theme('fontFamily.display');
+    letter-spacing: -0.015em;
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-optical-sizing: auto;
+  }
+  :focus-visible {
+    outline: 2.5px solid rgb(var(--primary));
+    outline-offset: 3px;
+    border-radius: 10px;
+    box-shadow: 0 0 0 6px rgb(var(--sun) / 0.28);
+  }
+  ::selection { background: rgb(var(--sun) / 0.4); }
+
+  /* Custom scrollbars: a slim stem on a paper track */
+  * { scrollbar-color: rgb(var(--fg-subtle) / 0.45) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--fg-subtle) / 0.35); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--primary) / 0.6); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -129,10 +180,15 @@
 }
 
 @layer components {
-  .card { @apply rounded-lg border border-border bg-surface shadow-card; }
+  .card {
+    @apply border border-border bg-surface shadow-card;
+    border-radius: var(--radius-leaf);
+  }
   .chip { @apply inline-flex items-center justify-center rounded-md; }
   .scrollbar-thin { scrollbar-width: thin; }
   .tabular { font-variant-numeric: tabular-nums; }
+  /* Big numbers in the display face, with tabular figures */
+  .num { font-family: theme('fontFamily.display'); font-variant-numeric: tabular-nums lining-nums; font-variation-settings: 'SOFT' 100; }
 }
 
 @layer utilities {
