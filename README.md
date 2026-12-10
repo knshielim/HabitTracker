@@ -47,6 +47,7 @@ Sprig is designed to look like a cosy allotment at 7 am rather than another SaaS
 - 🌴 **Take a break.** Going away or feeling unwell? Plan up to 30 days off and every habit in that stretch becomes a rest day — your streaks wait for you, and you can come back early.
 - 🔗 **If-then plans.** Anchor a habit to something you already do ("After I pour my morning coffee…").
 - 🔁 **Never miss twice.** A gentle nudge when a habit slipped yesterday, because one miss is fine — two is the start of a new pattern.
+- 👋 **Welcome back.** Away for a few days? The dashboard greets you, offers to count those days as rest so streaks survive, and suggests one easy habit to restart with.
 - 🌱 **Tiny versions.** Give each habit a two-minute version for low-energy days ("Read one page"). It still counts, so a hard day never has to break a streak.
 - 📓 **Journal and weekly review.** A guided three-step reflection every Sunday.
 - 🏁 **Challenges.** 7, 21, 30 or 66 days, with a winding progress path.
