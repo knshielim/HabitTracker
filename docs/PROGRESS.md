@@ -62,6 +62,6 @@ WILD
 1. Keisha: create `main` from `claude/determined-wright-5ga4f7` and enable Pages (see OVERNIGHT_REPORT.md)
 2. Move the remaining inline copy (card titles, dialog labels inside pages) into `src/lib/i18n/en.ts`; page headers and empty states are done
 3. Entry bundle: `src/data/demo.ts` and `templates.ts` sit in the entry chunk via the store; consider loading demo data on demand (`loadDemo` would become async, so update tests)
-4. Welcome back: after "Count them as rest", consider a short follow-up line with the restart suggestion (today the card closes and a toast confirms)
+4. ~~Welcome back follow-up after resting~~ done in run 6 ("Streaks saved" state)
 5. Design review round 6: Settings and Habit detail on mobile dark; Insights at 1600px+
 6. Lighthouse Performance varies 85–91 on the fresh-start screen; look at framer-motion's eager `features` chunk (95 KB) and whether onboarding needs it on first paint

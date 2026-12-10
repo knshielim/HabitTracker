@@ -4,7 +4,7 @@ All notable changes to Sprig. Format based on [Keep a Changelog](https://keepach
 
 ## [1.4.0] — 2026-12-10
 ### Added
-- **Welcome back:** after three or more quiet days, the dashboard greets you by name, offers to count those days (inside your backfill limit) as rest days so streaks carry on, and suggests your steadiest habit as a tiny first win. One tap logs the tiny version; "Not now" hides it for that stretch. No new stored data: it is derived from check-ins and writes ordinary rest days, with undo.
+- **Welcome back:** after three or more quiet days, the dashboard greets you by name, offers to count those days (inside your backfill limit) as rest days so streaks carry on, and suggests your steadiest habit as a tiny first win. One tap logs the tiny version; "Not now" hides it for that stretch. After resting, the card says "Streaks saved" and keeps the restart tip until you close it. No new stored data: it is derived from check-ins and writes ordinary rest days, with undo.
 - The coach answers "I fell off / I've been away / how do I restart?" with the same welcome back and restart suggestion.
 - Tiny versions show up in the Calendar: a 🌱 beside the mood in month cells (and in each cell's label), and a ½ mark with a legend on the printable tracker.
 - Take a break and Welcome back screenshots in the README feature tour.
