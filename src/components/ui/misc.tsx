@@ -1,10 +1,10 @@
 import { useReducedMotion } from 'framer-motion';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { initials } from '@/lib/defaults';
 import { cn } from '@/lib/utils';
 
-export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn('skeleton', className)} aria-hidden />;
+export function Skeleton({ className, style }: { className?: string; style?: CSSProperties }) {
+  return <div className={cn('skeleton', className)} style={style} aria-hidden />;
 }
 
 export function Kbd({ children, className }: { children: ReactNode; className?: string }) {

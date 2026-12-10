@@ -1,8 +1,9 @@
 import { Flame, Share2 } from 'lucide-react';
-import { useMemo } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
 import { Card, CardHeader } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/misc';
 import { Tooltip } from '@/components/ui/tooltip';
 import { YearHeatmap } from '@/components/YearHeatmap';
 import { Vine } from '@/components/Vine';
@@ -20,11 +21,27 @@ import { AchievementsCard } from './AchievementsCard';
 import { CompanionCard } from './CompanionCard';
 import { DateNavigator } from './DateNavigator';
 import { InsightBanner } from './InsightBanner';
-import { MonthlyCard } from './MonthlyCard';
 import { StatCards } from './StatCards';
 import { StreaksCard } from './StreaksCard';
 import { TodayCard } from './TodayCard';
-import { WeeklyCard } from './WeeklyCard';
+
+// The two chart cards pull in Recharts (~100 KB gzipped). Loading them separately lets the
+// checklist, stats and Pip paint first; the charts slot in a moment later.
+const WeeklyCard = lazy(() => import('./WeeklyCard').then((m) => ({ default: m.WeeklyCard })));
+const MonthlyCard = lazy(() => import('./MonthlyCard').then((m) => ({ default: m.MonthlyCard })));
+
+function ChartCardSkeleton({ title, height }: { title: string; height: number }) {
+  return (
+    <Card className="flex flex-col" aria-busy="true">
+      <CardHeader title={title} />
+      <div className="flex flex-1 items-end gap-3 px-5 pb-5" style={{ minHeight: height }} aria-hidden>
+        {[52, 70, 44, 82, 64, 90, 58].map((h, i) => (
+          <Skeleton key={i} className="flex-1 rounded-full" style={{ height: `${h}%` }} />
+        ))}
+      </div>
+    </Card>
+  );
+}
 
 const fade = (i: number) => ({ initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] } });
 
@@ -104,7 +121,9 @@ export default function OverviewPage() {
           <TodayCard data={data} date={date} today={today} />
         </motion.div>
         <motion.div {...fade(3)}>
-          <WeeklyCard data={data} today={today} date={date} onSelectDay={setDate} />
+          <Suspense fallback={<ChartCardSkeleton title="Weekly Progress" height={300} />}>
+            <WeeklyCard data={data} today={today} date={date} onSelectDay={setDate} />
+          </Suspense>
         </motion.div>
         <motion.div {...fade(4)}>
           <StreaksCard data={data} today={today} />
@@ -113,7 +132,9 @@ export default function OverviewPage() {
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <motion.div {...fade(5)} className="xl:col-span-2">
-          <MonthlyCard data={data} today={today} onSelectDay={(d) => (d >= addDays(today, -backfill) ? setDate(d) : undefined)} />
+          <Suspense fallback={<ChartCardSkeleton title="Monthly Progress" height={260} />}>
+            <MonthlyCard data={data} today={today} onSelectDay={(d) => (d >= addDays(today, -backfill) ? setDate(d) : undefined)} />
+          </Suspense>
         </motion.div>
         <motion.div {...fade(6)}>
           <AchievementsCard data={data} today={today} />
