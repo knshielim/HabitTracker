@@ -2,6 +2,22 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.2.0] — 2026-12-10
+### Changed
+- **Sunrise Garden restyle:** cream-paper palette with fern green, marigold and terracotta; a designed moonlit dark mode; Fraunces display type; leaf-shaped cards; pill buttons; custom focus rings and scrollbars.
+- New leaf-tile logomark, favicons, PWA icons and a garden OG image.
+- Dashboard: an asymmetric hero with a big greeting, Pip's sunrise window and seed-packet stat tiles; weekly bars drawn as stems that sprout leaves; a sunny insight note.
+- Fern is the new default accent; storage migration v3 moves the old default (Iris) to Fern and keeps every other choice. The accents are renamed Terracotta, Pond, Petal, Lavender and Eucalyptus.
+
+### Added
+- **The vine:** a hand-drawn signature under every page title that grows a leaf as today's habits get done.
+- Completed check-ins sprout a little leaf.
+- `docs/DESIGN_DIRECTION.md` and `docs/DESIGN_REVIEW.md`.
+
+### Fixed
+- Calendar day numbers for upcoming and out-of-month days now meet AA contrast.
+- Unchecked habit rings meet 3:1 non-text contrast.
+
 ## [1.1.0] — 2026-12-09
 ### Added
 - **Take a break:** plan up to 30 days of rest days from the Calendar or command palette, with a dashboard banner, "I'm back early" and undo. The coach answers holiday/sick-day questions.

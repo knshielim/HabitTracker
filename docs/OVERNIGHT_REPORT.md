@@ -3,26 +3,28 @@
 Good morning, Keisha! Here's what happened while you were asleep.
 
 ## TL;DR
+- **New this run: a full Sunrise Garden restyle**, with a cream-paper palette, Fraunces headings, leaf-shaped cards, a growing vine signature, seed-packet stats, Pip's window and a moonlit dark mode. Every feature and test still works.
 - **Built "Sprig"**, a complete, local-first habit tracker (React 18 + TypeScript strict + Vite + Tailwind). It recreates the reference dashboard with live data and adds calendar, insights, an offline AI coach, achievements, challenges, a journal, settings, onboarding and a design-system page.
-- **Quality:** 193 unit and component tests (91% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 91 · Accessibility 100 · Best Practices 100 · SEO 100**.
+- **Quality:** 195 unit and component tests (91% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 91 · Accessibility 100 · Best Practices 100 · SEO 100**.
 - **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus three new ones: "Never miss twice", if-then plans and **Take a break** (plan holiday/sick days so streaks pause instead of breaking).
 - **Live URL (after the two manual steps below):** https://knshielim.github.io/HabitTracker/
 - **Run locally:** `npm ci && npm run dev`, then open http://localhost:5173/HabitTracker/ and choose **Load demo data**.
 
 ## ⚠️ What you need to do (about 2 minutes)
-1. **Create `main` from the newest branch.** The work happened over several scheduled runs, and each run could only push to its own session branch. Each branch builds on the one before, so **`claude/determined-wright-y406kk` contains everything** (the older `…-q9dsn1` and `…-wltwd6` branches are strict ancestors and can be deleted afterwards). Pick one:
-   - **On GitHub:** Branches → New branch → name it `main`, source `claude/determined-wright-y406kk`. Then Settings → General → Default branch → `main`.
-   - **Locally:** `git fetch origin && git push origin origin/claude/determined-wright-y406kk:refs/heads/main`, then switch the default branch as above.
+1. **Create `main` from the newest branch.** The work happened over several scheduled runs, and each run could only push to its own session branch. Each branch builds on the one before, so **`claude/determined-wright-j28s6o` contains everything** (the older `…-q9dsn1`, `…-wltwd6` and `…-y406kk` branches are strict ancestors and can be deleted afterwards). Pick one:
+   - **On GitHub:** Branches → New branch → name it `main`, source `claude/determined-wright-j28s6o`. Then Settings → General → Default branch → `main`.
+   - **Locally:** `git fetch origin && git push origin origin/claude/determined-wright-j28s6o:refs/heads/main`, then switch the default branch as above.
 2. **Enable Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**. The next push to `main` (or Actions → *Deploy to GitHub Pages* → *Run workflow*) will publish the site.
 
 All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 
 ## The brand
 - **Name: Sprig.** It scored 19/20 out of 12 candidates (see `docs/BRAND.md`). A sprig is a small shoot that grows, which fits "tiny habits, real growth".
-- **Logo:** a violet rounded square with a white check mark whose tip sprouts a green leaf, meaning completion that grows. It's an original SVG and reads clearly at 16 px. The favicons, PWA icons (including maskable) and the OG image are all generated from it.
-- **Palette:** Iris violet `#5B4BEA` as primary, leaf green for success and warm orange for streak flames. There are full light and dark themes and 6 user-selectable accents, and every text/background pair is measured for WCAG AA.
-- **Type:** Bricolage Grotesque for display and Plus Jakarta Sans for UI, both self-hosted.
-- **Signature:** **Pip**, an SVG plant on the dashboard. It grows through 6 stages as you level up and droops (but never dies) when you're away. You can rename it.
+- **Art direction: Sunrise Garden** (run 4). The first version looked like a generic SaaS dashboard (violet accent, white cards, icon-in-a-circle tiles), so I explored three directions in `docs/DESIGN_DIRECTION.md` and restyled the whole app without touching data, logic or tests. It feels like a cosy allotment at 7 am: cream paper, bark-brown ink and fern green, with marigold and terracotta accents. Dark mode is designed as a **moonlit greenhouse** with moss-black surfaces, moon-mint, firefly gold and faint stars.
+- **Signature:** **the vine**, a hand-drawn stem that underlines every page title and grows a leaf for each sixth of today's habits you complete. It's backed up by **leaf-shaped cards** (two round corners, two tucked in), **seed-packet** stat tiles with original doodles, weekly bars drawn as **stems that sprout leaves**, check-ins that sprout a leaf, and **Pip** in a terracotta pot in a sunrise window at the top of the dashboard.
+- **Logo:** a fern-green tile cut in the same leaf shape as the cards, with a cream check whose tip sprouts a sun-gold leaf. It reads clearly at 16 px. The favicons, PWA icons and a new garden OG image are generated from it.
+- **Type:** **Fraunces** (soft serif, `SOFT` axis) for display and Plus Jakarta Sans for UI, both self-hosted.
+- **Accessibility:** every token pair is measured for WCAG AA (table in BRAND.md), and the axe scan of every page in light/dark on desktop/mobile is clean. The design critique rounds are in `docs/DESIGN_REVIEW.md`.
 
 ## Features
 | Area | Status |
@@ -58,8 +60,8 @@ All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 > "Sprig is a local-first habit tracker I designed and built end to end. The core is a pure, heavily tested domain layer. The streak engine handles weekday schedules, N-times-per-week quotas, rest days, streak freezes and a configurable day-rollover hour for night owls. On top of that sits an offline insight engine that uses simple statistics such as phi-coefficient habit pairs and mood correlation to produce ranked, actionable insights, plus an intent-based coach you can chat with. Optionally, it can call Gemini with your own key, sending only a privacy-preserving summary. The UI is an accessible design system on Radix primitives with light/dark themes, and it scores 100 on Lighthouse accessibility with zero axe violations. It's an installable PWA with versioned storage migrations, zod-validated import/export and CI/CD to GitHub Pages."
 
 ## Stats
-- **Commits:** 70+ (Conventional Commits)
-- **Tests:** 193 unit/component (Vitest + Testing Library) + 4 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow)
+- **Commits:** 100+ (Conventional Commits)
+- **Tests:** 195 unit/component (Vitest + Testing Library) + 4 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow)
 - **Coverage (src/lib + store):** 91.5% statements/lines
 - **Lighthouse (production build, mobile simulation):** Performance 91 · Accessibility 100 · Best Practices 100 · SEO 100
 - **Source:** ~16.5k lines of TypeScript/TSX

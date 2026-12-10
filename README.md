@@ -10,7 +10,7 @@ A beautiful, private, offline-first habit tracker with streaks, analytics, achie
 
 [![CI](https://github.com/knshielim/HabitTracker/actions/workflows/ci.yml/badge.svg)](https://github.com/knshielim/HabitTracker/actions/workflows/ci.yml)
 [![Deploy](https://github.com/knshielim/HabitTracker/actions/workflows/deploy.yml/badge.svg)](https://github.com/knshielim/HabitTracker/actions/workflows/deploy.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-5b4bea.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2d7547.svg)](LICENSE)
 ![React 18](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)
@@ -23,6 +23,12 @@ A beautiful, private, offline-first habit tracker with streaks, analytics, achie
 </div>
 
 ---
+
+## 🌱 Design: Sunrise Garden
+
+Sprig is designed to look like a cosy allotment at 7 am rather than another SaaS dashboard: cream paper, bark-brown ink, fern green, and marigold and terracotta accents. The display face is **Fraunces**, cards are cut like **leaves**, and stats sit on **seed packets** with hand-drawn doodles. The signature element is **the vine**, which underlines every page and grows a leaf as you complete today's habits. Dark mode is a **moonlit greenhouse** with its own palette, not an inverted day. See [`docs/DESIGN_DIRECTION.md`](docs/DESIGN_DIRECTION.md), [`docs/BRAND.md`](docs/BRAND.md) and the live design system at `/#/design`.
+
+<img src="docs/screenshots/overview-desktop-dark.png" alt="Sprig dashboard in dark mode — the moonlit greenhouse" width="900" />
 
 ## ✨ Feature tour
 
@@ -125,6 +131,6 @@ Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which bu
 ## 🙏 Credits
 
 Designed and built by **Shielim Keisha Nalani ([@knshielim](https://github.com/knshielim))**.
-Fonts: Bricolage Grotesque and Plus Jakarta Sans (OFL), self-hosted via Fontsource. Icons: Lucide. All illustrations and the Sprig logo are original SVG.
+Fonts: Fraunces and Plus Jakarta Sans (OFL), self-hosted via Fontsource. Icons: Lucide. All illustrations and the Sprig logo are original SVG.
 
 Licensed under the [MIT License](LICENSE).
