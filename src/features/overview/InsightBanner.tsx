@@ -1,27 +1,24 @@
-import { Lightbulb } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { Hills, SunDoodle } from '@/components/Doodles';
 import type { Insight } from '@/lib/insights/types';
 
+/** The day's top insight, written on a sunny note pinned above a strip of hills. */
 export function InsightBanner({ insight }: { insight?: Insight }) {
   const nav = useNavigate();
   if (!insight) return null;
   return (
-    <section aria-label="Top insight" className="relative overflow-hidden rounded-lg border border-primary/20 bg-gradient-to-r from-primary-soft via-surface to-surface p-5 shadow-card">
+    <section aria-label="Top insight" className="relative overflow-hidden rounded-leaf border border-sun/50 bg-sun-soft p-5 pb-8 shadow-card sm:pb-5">
+      <Hills className="absolute inset-x-0 bottom-0 h-8 w-full opacity-70" />
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
-        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary text-primary-fg shadow-lift">
-          <Lightbulb className="size-6" aria-hidden />
-        </span>
+        <SunDoodle className="size-14 shrink-0 animate-sway" />
         <p className="flex-1 text-sm leading-relaxed text-fg">
-          <span className="font-semibold">Insight: {insight.title}</span> <span className="text-fg-muted">{insight.message}</span>
+          <span className="font-display text-base font-semibold">{insight.title}{/[.!?]$/.test(insight.title) ? "" : "."}</span> <span className="text-fg-muted">{insight.message}</span>
         </p>
-        <Button variant="primary" onClick={() => nav('/insights')} className="shrink-0">
+        <Button variant="primary" onClick={() => nav('/insights')} className="shrink-0 self-start sm:self-auto">
           View Insights
         </Button>
       </div>
-      <svg viewBox="0 0 200 200" className="pointer-events-none absolute -right-10 -top-16 size-48 text-primary opacity-[0.07]" aria-hidden>
-        <circle cx="100" cy="100" r="100" fill="currentColor" />
-      </svg>
     </section>
   );
 }

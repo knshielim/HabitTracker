@@ -45,7 +45,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
       />
       <figure className="h-[220px] px-2 pt-4" aria-label={`Weekly completion: ${summary}`}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={series} margin={{ top: 22, right: 12, left: 0, bottom: 0 }}>
+          <BarChart data={series} margin={{ top: 30, right: 12, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="wk-bar" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="rgb(var(--primary))" stopOpacity={1} />
@@ -60,28 +60,50 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
               if (!active || !p) return null;
               return <ChartTooltipBox title={formatDate(p.date, { weekday: 'long', month: 'short', day: 'numeric' })} rows={p.future ? [{ label: 'Upcoming', value: '—' }] : p.due === 0 ? [{ label: 'Nothing due', value: '—' }] : [{ label: 'Completed', value: `${p.done}/${p.due}`, color: 'rgb(var(--primary))' }, { label: 'Rate', value: `${p.rate}%` }]} />;
             }} />
-            <Bar dataKey="rate" radius={[8, 8, 8, 8]} maxBarSize={34} onClick={(d) => {
+            <Bar dataKey="rate" shape={(p: unknown) => <StemBar {...(p as StemProps)} />} maxBarSize={34} onClick={(d) => {
               const p = (d as unknown as { payload?: { date?: string; future?: boolean } }).payload;
               if (p?.date && !p.future) onSelectDay(p.date);
             }} className="cursor-pointer" isAnimationActive={animate}>
               {series.map((d) => (
                 <Cell key={d.date} fill={d.future ? 'rgb(var(--surface-3))' : 'url(#wk-bar)'} stroke={d.date === date ? 'rgb(var(--primary-strong))' : undefined} strokeWidth={d.date === date ? 2 : 0} />
               ))}
-              <LabelList dataKey="rateLabel" position="top" offset={6} stroke="none" className="fill-fg-muted text-[11px] font-semibold" />
+              <LabelList dataKey="rateLabel" position="top" offset={14} stroke="none" className="fill-fg-muted text-[11px] font-semibold" />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
       </figure>
-      <div className="m-5 mt-3 flex items-center justify-between rounded-lg bg-surface-2 px-4 py-3">
+      <div className="m-5 mt-3 flex items-center justify-between rounded-2xl border border-dashed border-border bg-surface-2/70 px-4 py-3">
         <div>
           <p className="text-xs text-fg-muted">Weekly Average</p>
-          <p className="font-display text-xl font-bold">{avg}%</p>
+          <p className="num text-2xl font-semibold">{avg}%</p>
         </div>
         <p className={cn('inline-flex items-center gap-1 text-xs font-semibold', up ? 'text-success-strong' : 'text-fg-muted')}>
           {up ? <TrendingUp className="size-4" aria-hidden /> : hasData ? <TrendingDown className="size-4" aria-hidden /> : <Sprout className="size-4" aria-hidden />} {note}
         </p>
       </div>
     </Card>
+  );
+}
+
+type StemProps = { x?: number; y?: number; width?: number; height?: number; fill?: string; stroke?: string; payload?: { future?: boolean; due?: number; rate?: number } };
+
+/** A bar drawn as a plant stem: rounded column with a leaf pair sprouting from the top on good days. */
+function StemBar({ x = 0, y = 0, width = 0, height = 0, fill, stroke, payload }: StemProps) {
+  if (height <= 0) return null;
+  const w = Math.min(width, 26);
+  const cx = x + width / 2;
+  const left = cx - w / 2;
+  const leaf = !payload?.future && (payload?.rate ?? 0) >= 50;
+  return (
+    <g>
+      <rect x={left} y={y} width={w} height={height} rx={w / 2} fill={fill} stroke={stroke} strokeWidth={stroke ? 2 : 0} />
+      {leaf && (
+        <g transform={`translate(${cx} ${y + 2})`} aria-hidden>
+          <path d="M0 0c-3-8-11-11-17-9 2 7 9 11 17 9Z" fill="rgb(var(--leaf))" />
+          <path d="M0 0c3-8 11-11 17-9-2 7-9 11-17 9Z" fill="rgb(var(--leaf))" opacity=".8" />
+        </g>
+      )}
+    </g>
   );
 }
 
