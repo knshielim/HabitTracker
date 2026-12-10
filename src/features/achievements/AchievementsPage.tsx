@@ -402,9 +402,11 @@ function PipVisit({ level, name }: { level: number; name: string }) {
   const stage = companionStage(level);
   const nextAt = [2, 3, 6, 10, 15][stage];
   return (
-    <div className="relative hidden w-36 shrink-0 flex-col items-center self-stretch text-center sm:flex">
-      <Hills fade className="absolute inset-x-0 bottom-10 h-14 w-full" />
-      <Companion stage={stage} size={112} className="relative" label={`${name} is at the ${STAGE_NAMES[stage]} stage`} />
+    <div className="relative hidden w-36 shrink-0 flex-col items-center justify-center text-center sm:flex">
+      <div className="relative w-full">
+        <Hills fade className="absolute inset-x-0 bottom-0 h-12 w-full" />
+        <Companion stage={stage} size={112} className="relative mx-auto" label={`${name} is at the ${STAGE_NAMES[stage]} stage`} />
+      </div>
       <p className="relative mt-1 text-2xs leading-snug text-fg-muted">
         <span className="font-semibold text-fg">{name}</span> · {STAGE_NAMES[stage]}
         <br />
