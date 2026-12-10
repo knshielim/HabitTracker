@@ -93,7 +93,7 @@ export default function PrintPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="print-table w-full min-w-[900px] table-fixed border-collapse text-[11px]">
-              <caption className="sr-only">Habit check-ins for {monthLabel}: ✓ done, ○ rest day, empty box to fill in, grey not scheduled</caption>
+              <caption className="sr-only">Habit check-ins for {monthLabel}: ✓ done, ½ tiny version, ○ rest day, empty box to fill in, grey not scheduled</caption>
               <colgroup>
                 <col className="w-[170px]" />
                 {days.map((d) => (
@@ -129,8 +129,9 @@ export default function PrintPage() {
                       const done = isSuccess(h, ci);
                       const rest = !!ci?.skipped;
                       const scheduled = isScheduled(h, d);
-                      const mark = done ? '✓' : rest ? '○' : '';
-                      const label = done ? 'done' : rest ? 'rest day' : scheduled ? 'open' : 'not scheduled';
+                      const small = done && !!ci?.tiny;
+                      const mark = small ? '½' : done ? '✓' : rest ? '○' : '';
+                      const label = small ? 'tiny version' : done ? 'done' : rest ? 'rest day' : scheduled ? 'open' : 'not scheduled';
                       return (
                         <td key={d} className={`h-7 border border-neutral-400 p-0 text-center align-middle ${!scheduled && !done && !rest ? 'bg-neutral-100' : ''}`}>
                           <span className="sr-only">{`${h.name}, ${Number(d.slice(8))}: ${label}`}</span>
@@ -151,7 +152,7 @@ export default function PrintPage() {
                 ))}
               </tbody>
             </table>
-            <p className="mt-2 text-[10px] text-neutral-600">✓ done · ○ rest day · empty box: ready for your tick · grey: not scheduled</p>
+            <p className="mt-2 text-[10px] text-neutral-600">✓ done · ½ tiny version · ○ rest day · empty box: ready for your tick · grey: not scheduled</p>
           </div>
         )}
 
