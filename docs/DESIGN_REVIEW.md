@@ -82,3 +82,8 @@ Shot at 390×844 with a tiny version logged today.
 - **Settings tabs** scroll sideways on phones, but "Habits & days" was simply cut off at the edge, with no hint there was more. The row now fades out on the right, with end padding so the last tab can scroll clear of the fade.
 - **Monthly Progress:** the latest-point label sat on top of the line whenever the last day dipped. It's now a small pill on the side away from the incoming line.
 - *Checked and left as is:* Habit detail on mobile dark has clear hierarchy (identity card → streak → rates) and readable rate labels; Settings sections read well.
+
+## Round 7 (run 7): Insights and Achievements at 1680px, onboarding on a 360px phone
+
+- **Onboarding on a 360px phone:** the sun (and the dark-mode moon) was pinned to the top right, which on narrow screens landed right on the step headings ("call you?", "feel like yours") and the subtitle on the habit picker. On phones it now sits small, centred in the gap between the logo and the step dots; from `sm` up it keeps its place in the sky. Checked at 360 and 768px, light and dark.
+- *Checked and left as is:* Insights at 1680px keeps a clear left-to-right reading order (KPI packets → trend → breakdowns → cards) with no stretched charts. Achievements at 1680px gives the gallery four columns beside the "Recently unlocked" timeline; the level card and Pip read as one focal point in dark mode.
