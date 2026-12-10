@@ -95,8 +95,9 @@ export default function SettingsPage() {
   return (
     <div>
       <PageHeader eyebrow={t.pages.settings.eyebrow} title={t.pages.settings.title} subtitle={t.pages.settings.subtitle} />
-      <nav aria-label="Settings sections (mobile)" className="-mx-4 mb-4 overflow-x-auto px-4 pb-1 scrollbar-thin lg:hidden">
-        <div className="flex w-max gap-1">{NAV.map((n) => link(n, true))}</div>
+      <nav aria-label="Settings sections (mobile)" className="-mx-4 mb-4 overflow-x-auto px-4 pb-1 scrollbar-thin [mask-image:linear-gradient(to_right,black_82%,transparent)] lg:hidden">
+        {/* The fade on the right hints that the row scrolls; the end padding lets the last tab clear it. */}
+        <div className="flex w-max gap-1 pr-12">{NAV.map((n) => link(n, true))}</div>
       </nav>
       <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:gap-8">
         <nav aria-label="Settings sections" className="hidden lg:block">
