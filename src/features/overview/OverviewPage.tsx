@@ -18,6 +18,7 @@ import { useData } from '@/store/store';
 import { useUI } from '@/store/ui';
 import { BreakBanner } from '@/features/breaks/BreakBanner';
 import { WelcomeBack } from './WelcomeBack';
+import { BackupNudge } from './BackupNudge';
 import { AchievementsCard } from './AchievementsCard';
 import { CompanionCard } from './CompanionCard';
 import { DateNavigator } from './DateNavigator';
@@ -146,6 +147,8 @@ export default function OverviewPage() {
       <motion.div {...fade(7)}>
         <InsightBanner insight={topInsight} />
       </motion.div>
+
+      {date === today && <BackupNudge data={data} />}
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <motion.div {...fade(8)} className="xl:col-span-3">
