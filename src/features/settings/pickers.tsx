@@ -9,12 +9,12 @@ import { cn } from '@/lib/utils';
 
 /** Accent options. Swatch colours mirror the light-mode `--primary` for each `[data-accent]` in index.css. */
 export const ACCENTS: { id: Accent; label: string; swatch: string; dark: string }[] = [
-  { id: 'iris', label: 'Iris', swatch: '#5b4bea', dark: '#8e83ff' },
-  { id: 'leaf', label: 'Leaf', swatch: '#15803d', dark: '#4ade80' },
-  { id: 'ocean', label: 'Ocean', swatch: '#2563eb', dark: '#60a5fa' },
-  { id: 'sunset', label: 'Sunset', swatch: '#c2410c', dark: '#fb923c' },
-  { id: 'rose', label: 'Rose', swatch: '#be185d', dark: '#f472b6' },
-  { id: 'teal', label: 'Teal', swatch: '#0f766e', dark: '#2dd4bf' },
+  { id: 'fern', label: 'Fern', swatch: '#2d7547', dark: '#8fd6a0' },
+  { id: 'sunset', label: 'Terracotta', swatch: '#b44320', dark: '#f5a06e' },
+  { id: 'ocean', label: 'Pond', swatch: '#1f5f80', dark: '#7cc3e3' },
+  { id: 'rose', label: 'Petal', swatch: '#b02a60', dark: '#f496be' },
+  { id: 'iris', label: 'Lavender', swatch: '#5b4bea', dark: '#b2a8ff' },
+  { id: 'teal', label: 'Eucalyptus', swatch: '#0f6e66', dark: '#6ed6c4' },
 ];
 
 /** Arrow-key handling shared by our custom radio groups (roving tabindex). */

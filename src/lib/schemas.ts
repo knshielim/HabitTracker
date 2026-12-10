@@ -52,7 +52,7 @@ export const checkInSchema = z.object({
 
 export const settingsSchema = z.object({
   theme: z.enum(['light', 'dark', 'system']),
-  accent: z.enum(['iris', 'leaf', 'ocean', 'sunset', 'rose', 'teal']),
+  accent: z.enum(['fern', 'iris', 'leaf', 'ocean', 'sunset', 'rose', 'teal']),
   weekStart: z.union([z.literal(0), z.literal(1)]),
   dayRolloverHour: z.number().int().min(0).max(6),
   backfillDays: z.number().int().min(0).max(365),

@@ -5,7 +5,7 @@ import type { HabitTemplate } from '@/data/templates';
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
-  accent: 'iris',
+  accent: 'fern',
   weekStart: 1,
   dayRolloverHour: 0,
   backfillDays: 7,

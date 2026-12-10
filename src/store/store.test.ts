@@ -227,6 +227,15 @@ describe('migrations', () => {
     expect(prof.focusSessions).toEqual([]);
     expect(profileDataSchema.safeParse(prof).success).toBe(true);
   });
+  it('moves the old default accent to Fern but keeps deliberate choices (v2 → v3)', () => {
+    const mk = (accent: string) => ({ profile: { settings: { accent, theme: 'light' } } });
+    const v2 = { activeProfileId: 'a', profiles: { a: mk('iris'), b: mk('leaf'), c: mk('ocean') } };
+    const out = migrate(v2, 2) as unknown as { profiles: Record<string, { profile: { settings: { accent: string; theme: string } } }> };
+    expect(out.profiles.a.profile.settings.accent).toBe('fern');
+    expect(out.profiles.b.profile.settings.accent).toBe('fern');
+    expect(out.profiles.c.profile.settings.accent).toBe('ocean');
+    expect(out.profiles.a.profile.settings.theme).toBe('light');
+  });
   it('is a no-op at the current version and tolerates garbage', () => {
     const root = { activeProfileId: 'x', profiles: {} };
     expect(migrate(root, SCHEMA_VERSION)).toBe(root);

@@ -1,7 +1,7 @@
 import { createProfile, emptyProfileData, DEFAULT_SETTINGS } from '@/lib/defaults';
 import type { ProfileData } from '@/lib/types';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export interface PersistedRoot {
   activeProfileId: string;
@@ -16,6 +16,8 @@ type AnyObj = Record<string, unknown>;
  *
  * v0 → v1: single-profile shape `{ profile, habits, checkIns, … }` → `{ activeProfileId, profiles }`.
  * v1 → v2: settings gained `soundscape` and `ai`; profiles gained `focusSessions` and `freezeAwards`.
+ * v2 → v3: the Sunrise Garden restyle made Fern the default accent. Profiles still on the old
+ *          default (`iris`) or the retired `leaf` move to `fern`; every other choice is kept.
  */
 export const MIGRATIONS: Record<number, (s: AnyObj) => AnyObj> = {
   0: (s) => {
@@ -38,6 +40,14 @@ export const MIGRATIONS: Record<number, (s: AnyObj) => AnyObj> = {
       p.journal ??= [];
       p.dayLogs ??= {};
       p.achievements ??= {};
+    }
+    return s;
+  },
+  2: (s) => {
+    const profiles = (s.profiles ?? {}) as Record<string, AnyObj>;
+    for (const p of Object.values(profiles)) {
+      const settings = (p.profile as AnyObj | undefined)?.settings as AnyObj | undefined;
+      if (settings && (settings.accent === 'iris' || settings.accent === 'leaf')) settings.accent = 'fern';
     }
     return s;
   },
