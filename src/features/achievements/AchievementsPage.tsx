@@ -31,6 +31,7 @@ import { useData } from '@/store/store';
 
 type Filter = 'all' | 'unlocked' | 'progress' | 'locked';
 
+/** Tier chips in garden materials: copper pot, pebble, marigold and plum (all AA). */
 export const TIER_STYLE: Record<AchievementTier, { label: string; className: string }> = {
   bronze: {
     label: 'Bronze',
@@ -38,7 +39,7 @@ export const TIER_STYLE: Record<AchievementTier, { label: string; className: str
   },
   silver: {
     label: 'Silver',
-    className: 'bg-[#e8eaf0] text-[#3f4656] dark:bg-[#2a2d38] dark:text-[#d3d7e2]',
+    className: 'bg-[#ebe6dc] text-[#4a4538] dark:bg-[#2e2c26] dark:text-[#ddd6c6]',
   },
   gold: {
     label: 'Gold',
@@ -46,7 +47,7 @@ export const TIER_STYLE: Record<AchievementTier, { label: string; className: str
   },
   legendary: {
     label: 'Legendary',
-    className: 'bg-[#efe3ff] text-[#6b21a8] dark:bg-[#2f1a48] dark:text-[#d8b4fe]',
+    className: 'bg-[#f3e3ee] text-[#7a2f5f] dark:bg-[#3a1e31] dark:text-[#f0b8db]',
   },
 };
 
