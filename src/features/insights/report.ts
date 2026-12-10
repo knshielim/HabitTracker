@@ -1,3 +1,4 @@
+import { HABIT_COLORS } from '@/lib/colors';
 import { addDays, formatDate, rangeKeys } from '@/lib/date';
 import { getCheckIn } from '@/lib/habits/schedule';
 import { globalStreak, habitRatio, rangeRatio } from '@/lib/habits/stats';
@@ -31,10 +32,9 @@ export interface WeeklyReport {
   insights: Insight[];
 }
 
-const COLOR_HEX: Record<string, string> = {
-  violet: '#7c6cf2', green: '#22c55e', orange: '#f97316', blue: '#3b82f6', pink: '#ec4899',
-  teal: '#14b8a6', amber: '#f59e0b', red: '#ef4444', sky: '#0ea5e9', lime: '#84cc16',
-};
+const COLOR_HEX: Record<string, string> = Object.fromEntries(
+  Object.entries(HABIT_COLORS).map(([k, v]) => [k, v.fg]),
+);
 
 const MOOD_EMOJI = ['', '😞', '😕', '😐', '🙂', '😄'];
 
@@ -125,7 +125,7 @@ export function buildWeeklyReport(data: ProfileData, today: DateKey, opts: { ins
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width:760px; margin:0 auto; padding:32px 16px 48px; }
-  header { background:linear-gradient(135deg, var(--primary), #a855f7); color:#fff; border-radius:20px; padding:28px; }
+  header { background:linear-gradient(135deg, #2d7547, #8a4a22); color:#fff; border-radius:20px; padding:28px; }
   header .eyebrow { text-transform:uppercase; letter-spacing:.08em; font-size:12px; opacity:.85; font-weight:600; }
   header h1 { margin:6px 0 4px; font-size:28px; line-height:1.2; }
   header p { margin:0; opacity:.92; }
