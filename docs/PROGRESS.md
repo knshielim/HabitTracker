@@ -44,7 +44,7 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
-- Pass 16 (run 7): full `check` (233 tests) and E2E (14 checks, incl. axe) green; docs, changelog v1.5.0 and report updated.
+- Pass 16 (run 7): coach answers "is my data backed up?" (last backup + unsaved count); full `check` (235 tests) and E2E (14 checks, incl. axe) green; docs, changelog v1.5.0 and report updated.
 - Pass 15 (run 7): design review round 7 (Insights/Achievements at 1680px, onboarding at 360/768px): the onboarding sun no longer covers headings on phones. New feature **Backup nudge** (`src/lib/backup.ts` + dashboard card + last-backup line in Settings), with unit and component tests.
 - Pass 14 (run 6): Welcome back "Streaks saved" follow-up; fixed the card's × button being covered on phones (caught by the new E2E); Settings tab row fades at the edge; design review round 6; full E2E (14 checks) and check green.
 - Pass 13 (run 6): new feature **Welcome back** (dashboard card after 3+ quiet days: rest the missed days, restart with a tiny win), a coach "I fell off" intent, unit + component + E2E/axe tests, README feature tour (Welcome back, Take a break), all screenshots refreshed, v1.4.0 changelog. Lighthouse (fresh start, mobile sim): 85/100/100/100.
@@ -68,4 +68,4 @@ WILD
 4. ~~Welcome back follow-up after resting~~ done in run 6 ("Streaks saved" state)
 5. ~~Design review round 7~~ done in run 7. Next: round 8 on Habit editor dialog steps at 360px and the coach panel in dark mode
 6. Lighthouse Performance varies 85–91 on the fresh-start screen; look at framer-motion's eager `features` chunk (95 KB) and whether onboarding needs it on first paint
-7. Backup nudge follow-ups: an E2E step for the nudge, and a coach intent ("is my data safe?") that answers with the last-backup line
+7. Backup nudge follow-up: an E2E step for the nudge (the coach intent landed in run 7)
