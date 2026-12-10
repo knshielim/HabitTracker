@@ -1,6 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Sparkles, Target, Trophy } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { Companion } from '@/components/Companion';
+import { Hills } from '@/components/Doodles';
 import { EmptyState } from '@/components/EmptyState';
 import { HexBadge } from '@/components/HexBadge';
 import { TrophyIllustration } from '@/components/Illustrations';
@@ -19,6 +21,7 @@ import {
   type AchievementStatus,
   type AchievementTier,
 } from '@/lib/gamification/achievements';
+import { STAGE_NAMES, companionStage } from '@/lib/gamification/companion';
 import { buildContext } from '@/lib/gamification/context';
 import { computeXp, levelFromXp, levelTitle } from '@/lib/gamification/xp';
 import { formatDate, toKey } from '@/lib/date';
@@ -128,6 +131,7 @@ export default function AchievementsPage() {
     [data.achievements, statuses],
   );
   const almost = nextAchievements(statuses, 3);
+  const companionName = data.profile.companionName || 'Pip';
 
   return (
     <div>
@@ -139,7 +143,7 @@ export default function AchievementsPage() {
 
       <div className="grid gap-4 xl:grid-cols-3">
         <Card className="overflow-hidden xl:col-span-2">
-          <div className="flex flex-col gap-6 bg-gradient-to-br from-primary-soft/70 via-surface to-surface p-5 sm:flex-row sm:items-center sm:p-6">
+          <div className="flex h-full flex-col gap-6 bg-gradient-to-br from-primary-soft/70 via-surface to-surface p-5 sm:flex-row sm:items-center sm:p-6">
             <ProgressRing
               value={lvl.progress * 100}
               size={132}
@@ -185,6 +189,7 @@ export default function AchievementsPage() {
                 {almost.length > 0 && <Badge tone="neutral">{almost.length} within reach</Badge>}
               </div>
             </div>
+            <PipVisit level={lvl.level} name={companionName} />
           </div>
         </Card>
 
@@ -388,6 +393,23 @@ function BadgeCard({ s, unlockedAt }: { s: AchievementStatus; unlockedAt?: numbe
         )}
       </div>
     </li>
+  );
+}
+
+/** Pip pops by the level card to show how levels make the companion grow. */
+function PipVisit({ level, name }: { level: number; name: string }) {
+  const stage = companionStage(level);
+  const nextAt = [2, 3, 6, 10, 15][stage];
+  return (
+    <div className="relative hidden w-36 shrink-0 flex-col items-center self-stretch text-center sm:flex">
+      <Hills fade className="absolute inset-x-0 bottom-10 h-14 w-full" />
+      <Companion stage={stage} size={112} className="relative" label={`${name} is at the ${STAGE_NAMES[stage]} stage`} />
+      <p className="relative mt-1 text-2xs leading-snug text-fg-muted">
+        <span className="font-semibold text-fg">{name}</span> · {STAGE_NAMES[stage]}
+        <br />
+        {nextAt ? `Grows again at level ${nextAt}` : 'Fully grown. Wow.'}
+      </p>
+    </div>
   );
 }
 
