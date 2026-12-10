@@ -64,5 +64,5 @@ Critique after re-shoot: the Insights page finally reads as part of the garden, 
 
 ## Still open (next rounds)
 
-- On mobile, the Insights KPI seed packets could use the tilt/stagger rhythm from the dashboard.
+- ~~Mobile Insights seed packets.~~ Checked in run 5: they already share the dashboard's tilt; the completion subtitle no longer truncates.
 - ~~Pip could react when a tiny version is logged.~~ Done in run 5: Pip's line changes to "loves a small step".

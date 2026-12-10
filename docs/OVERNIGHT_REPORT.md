@@ -3,10 +3,10 @@
 Good morning, Keisha! Here's what happened while you were asleep.
 
 ## TL;DR
-- **New in run 5 (v1.3.0):** **Tiny versions** (a two-minute version per habit that still counts on hard days), garden-tuned habit and mood colours, seed-note chart tooltips, Pip on the Achievements level card, garden tier chips, and an entry bundle that's 27% smaller because framer-motion now loads lazily.
+- **New in run 5 (v1.3.0):** **Tiny versions** (a two-minute version per habit that still counts on hard days, suggested on all 48 templates and understood by the coach and Pip), garden-tuned habit and mood colours, seed-note chart tooltips, Pip on the Achievements level card, garden tier chips, and an entry bundle that's 27% smaller because framer-motion now loads lazily.
 - **Run 4: a full Sunrise Garden restyle**, with a cream-paper palette, Fraunces headings, leaf-shaped cards, a growing vine signature, seed-packet stats, Pip's window and a moonlit dark mode. Every feature and test still works.
 - **Built "Sprig"**, a complete, local-first habit tracker (React 18 + TypeScript strict + Vite + Tailwind). It recreates the reference dashboard with live data and adds calendar, insights, an offline AI coach, achievements, challenges, a journal, settings, onboarding and a design-system page.
-- **Quality:** 200 unit and component tests (91% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 90 · Accessibility 100 · Best Practices 100 · SEO 100**.
+- **Quality:** 205 unit and component tests (91% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 90 · Accessibility 100 · Best Practices 100 · SEO 100**.
 - **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus five new ones: "Never miss twice", if-then plans, **Take a break** (plan holiday or sick days so streaks pause instead of breaking), **Your garden** (each habit is a plant that grows with its streak) and **Tiny versions**.
 - **Live URL (after the two manual steps below):** https://knshielim.github.io/HabitTracker/
 - **Run locally:** `npm ci && npm run dev`, then open http://localhost:5173/HabitTracker/ and choose **Load demo data**.
@@ -61,8 +61,8 @@ All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 > "Sprig is a local-first habit tracker I designed and built end to end. The core is a pure, heavily tested domain layer. The streak engine handles weekday schedules, N-times-per-week quotas, rest days, streak freezes and a configurable day-rollover hour for night owls. On top of that sits an offline insight engine that uses simple statistics such as phi-coefficient habit pairs and mood correlation to produce ranked, actionable insights, plus an intent-based coach you can chat with. Optionally, it can call Gemini with your own key, sending only a privacy-preserving summary. The UI is an accessible design system on Radix primitives with light/dark themes, and it scores 100 on Lighthouse accessibility with zero axe violations. It's an installable PWA with versioned storage migrations, zod-validated import/export and CI/CD to GitHub Pages."
 
 ## Stats
-- **Commits:** 100+ (Conventional Commits)
-- **Tests:** 200 unit/component (Vitest + Testing Library) + 4 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow)
+- **Commits:** 130 (Conventional Commits, all authored as knshielim)
+- **Tests:** 205 unit/component (Vitest + Testing Library) + 4 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow)
 - **Coverage (src/lib + store):** 92.0% statements, 89.3% branches
 - **Lighthouse (production build, mobile simulation, run 5):** Performance 90 (88–91 across runs) · Accessibility 100 · Best Practices 100 · SEO 100
 - **Source:** ~16.5k lines of TypeScript/TSX
