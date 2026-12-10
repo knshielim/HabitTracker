@@ -379,14 +379,38 @@ const neverMissTwice: Rule = ({ data, today, active }) => {
   return [{
     id: `nmt-${h.id}`, rule: 'never-miss-twice', severity: 'tip', emoji: '🔁', habitId: h.id,
     title: `Never miss twice: ${h.name}`,
-    message: `Yesterday slipped by — that's human. Doing even a tiny version today keeps one miss from becoming a habit of missing.${missed.length > 1 ? ` (${missed.length - 1} other habit${missed.length > 2 ? 's' : ''} too.)` : ''}`,
+    message: `Yesterday slipped by — that's human. Doing even a tiny version today${h.tinyVersion ? ` (${h.tinyVersion.replace(/[.!]+$/, '').toLowerCase()})` : ''} keeps one miss from becoming a habit of missing.${missed.length > 1 ? ` (${missed.length - 1} other habit${missed.length > 2 ? 's' : ''} too.)` : ''}`,
     score: 72,
     action: { label: 'Check in', command: 'check-in', payload: { habitId: h.id } },
   }];
 };
 
+/* 22. Tiny versions that kept streaks alive */
+const tinySaves: Rule = ({ data, today, active }) => {
+  const since = addDays(today, -13);
+  const ids = new Set(active.map((h) => h.id));
+  const tiny = Object.values(data.checkIns).filter((c) => c.tiny && c.completed && !c.skipped && c.date >= since && c.date <= today && ids.has(c.habitId));
+  if (!tiny.length) return [];
+  const counts = new Map<string, number>();
+  for (const c of tiny) counts.set(c.habitId, (counts.get(c.habitId) ?? 0) + 1);
+  const [topId, topN] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+  const h = active.find((x) => x.id === topId);
+  if (!h) return [];
+  const many = topN >= 4;
+  return [{
+    id: `tiny-${h.id}`, rule: 'tiny-saves', severity: many ? 'tip' : 'positive', emoji: '🌱', habitId: h.id,
+    title: many ? `${h.name} keeps shrinking to its tiny version` : `Tiny versions saved ${plural(tiny.length, 'day')}`,
+    message: many
+      ? `You've done the tiny version of ${h.name} ${topN} times in two weeks. That's still showing up! If it keeps happening, a smaller everyday target might feel better.`
+      : `In the last two weeks, small steps kept your streaks going on ${plural(tiny.length, 'low-energy day')}. Showing up small is still showing up.`,
+    metric: { label: 'Tiny days', value: String(tiny.length) },
+    score: many ? 58 : 50,
+    action: { label: 'Open habit', to: `/habits/${h.id}` },
+  }];
+};
+
 export const RULES: Record<string, Rule> = {
-  neverMissTwice,
+  neverMissTwice, tinySaves,
   monthOverMonth, weekOverWeek, weekdays, streakAtRisk, habitPairs, moodCorrelation, timeOfDay, overloaded,
   milestone, suggestions, trend, bestHabit, streakMilestone, tuning, weekendGap, freshStart, freezeInfo, todayProgress,
 };
