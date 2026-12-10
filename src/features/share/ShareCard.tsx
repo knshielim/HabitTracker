@@ -34,37 +34,37 @@ interface Palette {
 /** Explicit colours so the exported PNG looks identical regardless of the app's theme. */
 const PALETTES: Record<Variant, Palette> = {
   brand: {
-    bg: 'linear-gradient(135deg, #4b3bd9 0%, #6f5ff5 55%, #8b7dff 100%)',
-    fg: '#ffffff',
-    muted: 'rgba(255,255,255,0.78)',
-    panel: 'rgba(255,255,255,0.13)',
-    bar: '#6ee7a0',
-    track: 'rgba(255,255,255,0.2)',
-    future: 'rgba(255,255,255,0.1)',
-    pill: 'rgba(255,255,255,0.18)',
-    pillFg: '#ffffff',
+    bg: 'linear-gradient(160deg, #2d7547 0%, #3e9461 55%, #6fb266 100%)',
+    fg: '#fff7e6',
+    muted: 'rgba(255,247,230,0.82)',
+    panel: 'rgba(255,247,230,0.14)',
+    bar: '#f6c96b',
+    track: 'rgba(255,247,230,0.22)',
+    future: 'rgba(255,247,230,0.1)',
+    pill: 'rgba(255,247,230,0.2)',
+    pillFg: '#fff7e6',
   },
   light: {
-    bg: 'linear-gradient(135deg, #ffffff 0%, #f4f2ff 100%)',
-    fg: '#161625',
-    muted: '#5c5c74',
-    panel: '#f1f0fa',
-    bar: '#5b4bea',
-    track: '#e4e3f0',
-    future: '#efeff6',
-    pill: '#efedfe',
-    pillFg: '#4838d6',
+    bg: 'linear-gradient(160deg, #fffcf6 0%, #fbf5ea 60%, #fdeccc 100%)',
+    fg: '#2a2118',
+    muted: '#5f5244',
+    panel: '#f6eedf',
+    bar: '#2d7547',
+    track: '#ede2ce',
+    future: '#f3ebdc',
+    pill: '#e6f2e2',
+    pillFg: '#225a37',
   },
   dark: {
-    bg: 'linear-gradient(135deg, #12121d 0%, #1d1b33 100%)',
-    fg: '#ededf6',
-    muted: '#a8a8c0',
-    panel: 'rgba(255,255,255,0.06)',
-    bar: '#8e83ff',
-    track: '#2c2c44',
-    future: '#22223a',
-    pill: '#26224e',
-    pillFg: '#c9c3ff',
+    bg: 'linear-gradient(160deg, #0f1714 0%, #16211c 60%, #1f3a2a 100%)',
+    fg: '#eef3e8',
+    muted: '#afc0b3',
+    panel: 'rgba(238,243,232,0.06)',
+    bar: '#8fd6a0',
+    track: '#27362f',
+    future: '#1d2a24',
+    pill: '#1f3a2a',
+    pillFg: '#b4e8bf',
   },
 };
 
@@ -100,7 +100,7 @@ function unitLabel(n: number, unit: 'day' | 'week' | 'month') {
 /** The exportable card. Fixed 600×340 so the PNG is always the same shape. */
 function CardArt({ stats, variant }: { stats: Stats; variant: Variant }) {
   const p = PALETTES[variant];
-  const font: CSSProperties = { fontFamily: '"Bricolage Grotesque Variable", "Plus Jakarta Sans Variable", system-ui, sans-serif' };
+  const font: CSSProperties = { fontFamily: '"Fraunces Variable", Georgia, serif' };
   return (
     <div
       style={{ width: CARD_W, height: CARD_H, background: p.bg, color: p.fg, fontFamily: '"Plus Jakarta Sans Variable", system-ui, sans-serif', borderRadius: 24, position: 'relative', overflow: 'hidden' }}

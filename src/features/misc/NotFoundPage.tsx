@@ -18,7 +18,7 @@ function UnsproutedIllustration({ className }: { className?: string }) {
       <path d="M78 136h84l-11 46H89z" fill="rgb(var(--primary))" />
       <rect x="70" y="124" width="100" height="18" rx="8" fill="rgb(var(--primary))" />
       <rect x="70" y="124" width="100" height="6" rx="3" fill="#fff" opacity=".2" />
-      <text x="146" y="92" fontSize="34" fontWeight="700" fill="rgb(var(--fg-subtle))" fontFamily="'Bricolage Grotesque Variable', sans-serif">
+      <text x="146" y="92" fontSize="34" fontWeight="700" fill="rgb(var(--fg-subtle))" fontFamily="'Fraunces Variable', Georgia, serif">
         ?
       </text>
       <circle cx="58" cy="70" r="4" fill="rgb(var(--primary-soft))" />

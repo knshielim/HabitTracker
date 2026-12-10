@@ -399,14 +399,14 @@ export default function DesignPage() {
           </ul>
         </DSection>
 
-        <DSection id="type" title="Typography" note="Bricolage Grotesque (display) brings personality to headings and numbers; Plus Jakarta Sans (UI) keeps body copy friendly and readable. Use tabular numerals for stats.">
+        <DSection id="type" title="Typography" note="Fraunces (display, SOFT axis up) gives headings and big numbers a warm, hand-set character; Plus Jakarta Sans (UI) keeps body copy friendly and readable. Use tabular numerals for stats.">
           <Card>
             <CardBody className="divide-y divide-border p-0">
               {TYPE_SCALE.map((t) => (
                 <div key={t.label} className="grid gap-1 px-5 py-4 md:grid-cols-[200px_1fr] md:items-baseline">
                   <code className="text-2xs text-fg-muted">
                     {t.label}
-                    <span className="block">{t.display ? 'Bricolage Grotesque' : 'Plus Jakarta Sans'}</span>
+                    <span className="block">{t.display ? 'Fraunces' : 'Plus Jakarta Sans'}</span>
                   </code>
                   <p className={cn(t.cls, t.display ? 'font-display tracking-tight' : 'font-sans', 'min-w-0 break-words')}>{t.sample}</p>
                 </div>
