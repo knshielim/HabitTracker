@@ -1,6 +1,6 @@
 # Progress — overnight build
 
-Branch: `claude/determined-wright-5ga4f7` (run 6), fast-forwarded from `…-jnirst`; it contains all earlier run branches (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
+Branch: `claude/determined-wright-i12umc` (run 7), fast-forwarded from `…-5ga4f7`; it contains all earlier run branches (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
 
 ## Phases
 - [x] P0 Recon & setup — empty repo; Vite + React 18 + TS strict, Tailwind, ESLint/Prettier, Vitest, .gitignore
@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-5ga4f7` (run 6), fast-forwarded from `…-jnir
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 14 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 16 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,8 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 16 (run 7): full `check` (233 tests) and E2E (14 checks, incl. axe) green; docs, changelog v1.5.0 and report updated.
+- Pass 15 (run 7): design review round 7 (Insights/Achievements at 1680px, onboarding at 360/768px): the onboarding sun no longer covers headings on phones. New feature **Backup nudge** (`src/lib/backup.ts` + dashboard card + last-backup line in Settings), with unit and component tests.
 - Pass 14 (run 6): Welcome back "Streaks saved" follow-up; fixed the card's × button being covered on phones (caught by the new E2E); Settings tab row fades at the edge; design review round 6; full E2E (14 checks) and check green.
 - Pass 13 (run 6): new feature **Welcome back** (dashboard card after 3+ quiet days: rest the missed days, restart with a tiny win), a coach "I fell off" intent, unit + component + E2E/axe tests, README feature tour (Welcome back, Take a break), all screenshots refreshed, v1.4.0 changelog. Lighthouse (fresh start, mobile sim): 85/100/100/100.
 - Pass 12 (run 6): design review round 5 (Calendar, Journal, Challenges on a phone): tiny-version 🌱 in month cells and ½ on the print tracker, one-row Calendar header on phones, a day-panel summary that doesn't repeat itself, a Monthly Progress latest-point pill, lazy Recharts cards on the dashboard behind skeletons, and empty-state copy moved into `en.ts`.
@@ -60,9 +62,10 @@ WILD
 - Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
 
 ## Next up (for the next run)
-1. Keisha: create `main` from `claude/determined-wright-5ga4f7` and enable Pages (see OVERNIGHT_REPORT.md)
+1. Keisha: create `main` from `claude/determined-wright-i12umc` and enable Pages (see OVERNIGHT_REPORT.md)
 2. Move the remaining inline copy (card titles, dialog labels inside pages) into `src/lib/i18n/en.ts`; page headers and empty states are done
-3. Entry bundle: `src/data/demo.ts` and `templates.ts` sit in the entry chunk via the store; consider loading demo data on demand (`loadDemo` would become async, so update tests)
+3. Entry bundle: `src/data/demo.ts` and `templates.ts` sit in the entry chunk via the store; consider loading demo data on demand (`loadDemo` would become async, so update tests). Run 7 measured `demo.ts` at ~11 KB source (~4 KB gzipped), so this is low priority
 4. ~~Welcome back follow-up after resting~~ done in run 6 ("Streaks saved" state)
-5. Design review round 7: Insights and Achievements at 1600px+, onboarding on a 360px phone
+5. ~~Design review round 7~~ done in run 7. Next: round 8 on Habit editor dialog steps at 360px and the coach panel in dark mode
 6. Lighthouse Performance varies 85–91 on the fresh-start screen; look at framer-motion's eager `features` chunk (95 KB) and whether onboarding needs it on first paint
+7. Backup nudge follow-ups: an E2E step for the nudge, and a coach intent ("is my data safe?") that answers with the last-backup line
