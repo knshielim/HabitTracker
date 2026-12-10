@@ -160,6 +160,8 @@
     border-radius: 10px;
     box-shadow: 0 0 0 6px rgb(var(--sun) / 0.28);
   }
+  /* Headings focused programmatically (route changes, dialogs) don't need a ring */
+  [tabindex='-1']:focus-visible { outline: none; box-shadow: none; }
   ::selection { background: rgb(var(--sun) / 0.4); }
 
   /* Custom scrollbars: a slim stem on a paper track */

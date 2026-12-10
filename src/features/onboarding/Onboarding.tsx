@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, BarChart3, Check, Database, Flame, Monitor, Moon, ShieldCheck, Sprout, Sun } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Hills, SeedlingsDoodle, SunDoodle } from '@/components/Doodles';
 import { HabitIcon } from '@/components/HabitIcon';
 import { Logomark } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
@@ -29,9 +30,13 @@ const VALUE_PROPS = [
 function Blobs() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="absolute -left-32 -top-32 size-[420px] rounded-full bg-primary/20 blur-3xl" />
-      <div className="absolute -right-24 top-1/3 size-[360px] rounded-full bg-success/15 blur-3xl" />
-      <div className="absolute -bottom-40 left-1/4 size-[420px] rounded-full bg-[#f59e0b]/10 blur-3xl" />
+      {/* A garden horizon: sun (or moon) and rolling hills, instead of gradient blobs */}
+      <SunDoodle className="absolute right-[8%] top-[10%] size-20 animate-sway opacity-90 dark:hidden" />
+      <svg viewBox="0 0 40 40" className="absolute right-[8%] top-[10%] hidden size-14 dark:block">
+        <path d="M26 6a15 15 0 1 0 9 22A12 12 0 0 1 26 6Z" fill="rgb(var(--sun))" />
+      </svg>
+      <Hills className="absolute inset-x-0 bottom-0 h-[18vh] w-full" />
+      <SeedlingsDoodle className="absolute bottom-[6vh] left-[6%] hidden size-24 sm:block" />
     </div>
   );
 }
