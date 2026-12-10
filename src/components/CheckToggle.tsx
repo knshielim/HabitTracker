@@ -16,7 +16,7 @@ export function CheckToggle({ checked, onToggle, label, color = 'rgb(var(--succe
       style={{ width: size, height: size }}
     >
       <svg width={size} height={size} className="absolute inset-0 -rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill={checked ? color : 'transparent'} stroke={checked ? color : 'rgb(var(--border))'} strokeWidth={2} style={{ transition: 'fill 200ms, stroke 200ms' }} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill={checked ? color : 'transparent'} stroke={checked ? color : 'rgb(var(--fg-subtle) / 0.6)'} strokeWidth={2} style={{ transition: 'fill 200ms, stroke 200ms' }} />
         {!checked && partial > 0 && (
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(1, partial))} style={{ transition: 'stroke-dashoffset 400ms var(--ease-out)' }} />
         )}
@@ -28,12 +28,18 @@ export function CheckToggle({ checked, onToggle, label, color = 'rgb(var(--succe
           <path
             d="M5 12.5 10 17.5 19 7.5"
             fill="none"
-            stroke="white"
+            stroke="rgb(var(--surface))"
             strokeWidth={3}
             strokeLinecap="round"
             strokeLinejoin="round"
             className="check-draw"
           />
+        </svg>
+      )}
+      {checked && variant === 'check' && (
+        // A little leaf sprouts from every completed check-in.
+        <svg viewBox="0 0 12 12" width={size * 0.42} height={size * 0.42} className="absolute -right-1 -top-1.5 animate-pop-in" aria-hidden>
+          <path d="M1 11C1 5 5 1 11 1c0 6-4 10-10 10Z" fill="rgb(var(--leaf))" stroke="rgb(var(--surface))" strokeWidth="1.2" />
         </svg>
       )}
     </button>
