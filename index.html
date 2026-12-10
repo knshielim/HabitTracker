@@ -6,8 +6,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#5b4bea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0b13" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#2d7547" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1714" media="(prefers-color-scheme: dark)" />
     <title>Sprig — tiny habits, real growth</title>
     <meta name="description" content="Sprig is a free, offline-first habit tracker with streaks, beautiful analytics, achievements and a private on-device coach. No account needed." />
     <meta property="og:type" content="website" />
@@ -21,10 +21,10 @@
       (function () {
         try {
           var t = localStorage.getItem('sprig-theme') || 'system';
-          var a = localStorage.getItem('sprig-accent') || 'iris';
+          var a = localStorage.getItem('sprig-accent') || 'fern';
           var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
           if (dark) document.documentElement.classList.add('dark');
-          if (a !== 'iris') document.documentElement.dataset.accent = a;
+          if (a !== 'fern' && a !== 'leaf') document.documentElement.dataset.accent = a;
         } catch (e) {}
       })();
     </script>
