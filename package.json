@@ -1,7 +1,7 @@
 {
   "name": "sprig",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Sprig — a local-first habit tracker that makes small habits feel rewarding, visual and smart.",
   "type": "module",
   "author": "Shielim Keisha Nalani (knshielim)",
