@@ -120,8 +120,8 @@ export function buildWeeklyReport(data: ProfileData, today: DateKey, opts: { ins
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sprig weekly report · ${escapeHtml(range)}</title>
 <style>
-  :root { --bg:#f6f6fb; --surface:#fff; --fg:#161625; --muted:#5c5c74; --border:#e6e6ef; --primary:#5b4bea; --soft:#efedfe; --success:#15803d; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0e0e18; --surface:#141420; --fg:#ededf6; --muted:#a8a8c0; --border:#2a2a3c; --primary:#8e83ff; --soft:#26224e; --success:#5cd68c; } }
+  :root { --bg:#fbf5ea; --surface:#fffcf6; --fg:#2a2118; --muted:#5f5244; --border:#e6d9c3; --primary:#2d7547; --soft:#e6f2e2; --success:#1f6b33; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1714; --surface:#16211c; --fg:#eef3e8; --muted:#afc0b3; --border:#2c3d35; --primary:#8fd6a0; --soft:#1f3a2a; --success:#a8e5b6; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width:760px; margin:0 auto; padding:32px 16px 48px; }
