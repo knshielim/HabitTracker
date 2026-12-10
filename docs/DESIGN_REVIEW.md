@@ -35,8 +35,19 @@ Critique after re-shoot (desktop and mobile, light and dark):
 - ⚠️ Mobile greeting wrapped the wave emoji onto its own line. **Fixed:** a smaller mobile size.
 - ⚠️ Unchecked habit rings used the border token (below 3:1 against the card). **Fixed:** they now use `fg-subtle` at 60%.
 
+## Round 3: the remaining screens
+
+Changes:
+- **Habits:** the empty area under the list is now **Your garden**, a bed where each active habit is a plant that grows from seed to bloom with its streak. It's meaningful rather than decorative, and every plant links to its habit.
+- **Achievements:** badge colours moved from Tailwind-default hues to the garden palette (fern, moss, marigold, terracotta, petal, lavender, pond, eucalyptus). Initials avatars use AA-safe garden tones.
+- **Onboarding:** the blurred gradient blobs (exactly what §2b forbids) became a garden horizon with sun or moon, hills and seedlings. A programmatically focused heading no longer shows a ring.
+- **404 and splash:** a terracotta pot and a vine that grows while the app loads.
+- **Design System:** a new *Signature* section shows the vine at four progress levels, a seed packet and every doodle; the garden tokens and the leaf radius are listed live.
+- **Today's Habits** (the dashboard's focal card): a row of leaves fills in as habits are done, and each completed check sprouts a leaf.
+
+Critique after re-shoot: every main screen now speaks the same language. Lighthouse is 88–91 for performance and 100 for accessibility, best practices and SEO, with the display font preloaded. axe is clean in light and dark on desktop and mobile.
+
 ## Still open (next rounds)
 
-- The Habits list at desktop leaves a large empty area under six habits; a "garden bed" illustration or the template suggestions could fill it.
-- Hex achievement badges keep their original jewel colours; they could pick up the garden palette (seed → sprout → bloom).
-- The Design System page could show the doodles and the vine as components.
+- The Level card on Achievements has spare height on wide screens; Pip could visit it.
+- Chart tooltips could take the seed-note style (dashed sun border).
