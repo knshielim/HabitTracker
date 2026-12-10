@@ -2,6 +2,13 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.5.0] — 2026-12-10
+### Added
+- **Backup nudge:** Sprig is local-first, so clearing site data would erase everything. Once 30+ real check-ins have never been captured by a backup (and the last backup, if any, is two weeks old), the dashboard shows a calm "Tuck your garden in safely" note with one-click JSON download and a "Remind me next week" snooze. Demo data never triggers it. Settings → Your data now says when this device last saved a backup; exports and restores both count.
+
+### Fixed
+- Onboarding on phones: the sun (and moon) no longer sits on top of the step headings; it tucks into the header gap below `sm`.
+
 ## [1.4.0] — 2026-12-10
 ### Added
 - **Welcome back:** after three or more quiet days, the dashboard greets you by name, offers to count those days (inside your backfill limit) as rest days so streaks carry on, and suggests your steadiest habit as a tiny first win. One tap logs the tiny version; "Not now" hides it for that stretch. After resting, the card says "Streaks saved" and keeps the restart tip until you close it. No new stored data: it is derived from check-ins and writes ordinary rest days, with undo.
