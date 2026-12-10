@@ -77,7 +77,7 @@ export default function OverviewPage() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <motion.div {...fade(1)}>
-            <h1 className="font-display text-[2rem] font-semibold leading-[1.1] tracking-tight sm:text-[2.6rem]">
+            <h1 className="font-display text-[1.75rem] font-semibold leading-[1.1] tracking-tight sm:text-[2.6rem]">
               {greeting()}, <span className="italic text-primary">{name}</span>! <span aria-hidden className="inline-block origin-[70%_70%] animate-[sway_2.5s_ease-in-out_2]">👋</span>
             </h1>
             <Vine progress={stats.day.due ? stats.day.done / stats.day.due : 0} className="mt-2 h-[18px] w-[190px]" />
