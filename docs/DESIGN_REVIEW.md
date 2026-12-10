@@ -47,7 +47,22 @@ Changes:
 
 Critique after re-shoot: every main screen now speaks the same language. Lighthouse is 88–91 for performance and 100 for accessibility, best practices and SEO, with the display font preloaded. axe is clean in light and dark on desktop and mobile.
 
+## Round 4: colour leftovers and the open items (run 5)
+
+Changes after reviewing desktop screenshots of Overview, Insights and Achievements:
+- **Insights charts** still used Tailwind-default habit colours (bright violet, blue, hot pink), which clashed with the cream-paper garden. The ten habit colours are now garden hues. Every `text` tone passes AA on the cream card, every dark tone passes AA on the night surface, and every bar colour keeps at least 3:1 (Marigold is the lowest at about 3.0, and its bars always carry a % label).
+- **Mood colours** (Year in pixels, journal) moved off Tailwind red/orange/yellow/lime/green to Poppy, Terracotta, Marigold, Moss and Fern.
+- **Chart tooltips** are now seed notes, with a sun-dashed border, one squared corner like a tag on a stem, and a sprout by the title.
+- **Achievements:** the Level card had spare height on wide screens. Pip now stands in it with the stage name and the level where it grows next, and the content is vertically centred.
+- **Weekly Progress:** "Great consistency!" sat next to a *down* arrow whenever this week was a touch lower than last week, which is a mixed message. Positive notes get the up arrow and everything else gets a sprout. Down arrows are gone entirely, in line with the no-guilt tone.
+- **Weekly report export:** the header gradient ended in the old violet, and in dark mode it set white text on light green. It now uses fixed fern-to-terracotta colours.
+
+Critique after re-shoot: the Insights page finally reads as part of the garden, not a borrowed analytics template. The tooltip is a small detail that people notice on first hover.
+
+- **Tier chips** moved from generic silver and purple to garden materials: copper pot, pebble, marigold and plum (7:1 or better in both themes).
+- *Checked and left as is:* the dip to 0% on the Insights trend line is real. The demo includes two honest "off days", and Recharts' `monotone` is monotone-X, so it never overshoots the data.
+
 ## Still open (next rounds)
 
-- The Level card on Achievements has spare height on wide screens; Pip could visit it.
-- Chart tooltips could take the seed-note style (dashed sun border).
+- On mobile, the Insights KPI seed packets could use the tilt/stagger rhythm from the dashboard.
+- Pip could react (a small sway) when a tiny version is logged.

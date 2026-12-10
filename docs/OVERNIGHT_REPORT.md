@@ -3,17 +3,18 @@
 Good morning, Keisha! Here's what happened while you were asleep.
 
 ## TL;DR
-- **New this run: a full Sunrise Garden restyle**, with a cream-paper palette, Fraunces headings, leaf-shaped cards, a growing vine signature, seed-packet stats, Pip's window and a moonlit dark mode. Every feature and test still works.
+- **New in run 5 (v1.3.0):** **Tiny versions** (a two-minute version per habit that still counts on hard days), garden-tuned habit and mood colours, seed-note chart tooltips, Pip on the Achievements level card, garden tier chips, and an entry bundle that's 27% smaller because framer-motion now loads lazily.
+- **Run 4: a full Sunrise Garden restyle**, with a cream-paper palette, Fraunces headings, leaf-shaped cards, a growing vine signature, seed-packet stats, Pip's window and a moonlit dark mode. Every feature and test still works.
 - **Built "Sprig"**, a complete, local-first habit tracker (React 18 + TypeScript strict + Vite + Tailwind). It recreates the reference dashboard with live data and adds calendar, insights, an offline AI coach, achievements, challenges, a journal, settings, onboarding and a design-system page.
-- **Quality:** 196 unit and component tests (91% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 91 · Accessibility 100 · Best Practices 100 · SEO 100**.
-- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus four new ones: "Never miss twice", if-then plans, **Take a break** and **Your garden** (each habit is a plant that grows with its streak) (plan holiday/sick days so streaks pause instead of breaking).
+- **Quality:** 200 unit and component tests (91% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 90 · Accessibility 100 · Best Practices 100 · SEO 100**.
+- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus five new ones: "Never miss twice", if-then plans, **Take a break** (plan holiday or sick days so streaks pause instead of breaking), **Your garden** (each habit is a plant that grows with its streak) and **Tiny versions**.
 - **Live URL (after the two manual steps below):** https://knshielim.github.io/HabitTracker/
 - **Run locally:** `npm ci && npm run dev`, then open http://localhost:5173/HabitTracker/ and choose **Load demo data**.
 
 ## ⚠️ What you need to do (about 2 minutes)
-1. **Create `main` from the newest branch.** The work happened over several scheduled runs, and each run could only push to its own session branch. Each branch builds on the one before, so **`claude/determined-wright-j28s6o` contains everything** (the older `…-q9dsn1`, `…-wltwd6` and `…-y406kk` branches are strict ancestors and can be deleted afterwards). Pick one:
-   - **On GitHub:** Branches → New branch → name it `main`, source `claude/determined-wright-j28s6o`. Then Settings → General → Default branch → `main`.
-   - **Locally:** `git fetch origin && git push origin origin/claude/determined-wright-j28s6o:refs/heads/main`, then switch the default branch as above.
+1. **Create `main` from the newest branch.** The work happened over several scheduled runs, and each run could only push to its own session branch. Each branch builds on the one before, so **`claude/determined-wright-jnirst` contains everything** (the older `…-q9dsn1`, `…-wltwd6`, `…-y406kk` and `…-j28s6o` branches are strict ancestors and can be deleted afterwards). Pick one:
+   - **On GitHub:** Branches → New branch → name it `main`, source `claude/determined-wright-jnirst`. Then Settings → General → Default branch → `main`.
+   - **Locally:** `git fetch origin && git push origin origin/claude/determined-wright-jnirst:refs/heads/main`, then switch the default branch as above.
 2. **Enable Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**. The next push to `main` (or Actions → *Deploy to GitHub Pages* → *Run workflow*) will publish the site.
 
 All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
@@ -34,9 +35,9 @@ All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 | Habit detail (flame, 7/30/90/365 rates, heatmap, trend, weekday, averages, notes, pause/archive/delete with undo) | ✅ |
 | Calendar month view + day panel, year heatmap, Year in Pixels (PNG export), print tracker | ✅ |
 | Insights hub (5 chart types, leaderboard, improved/at risk, correlations, weekly HTML report) | ✅ |
-| Offline insight engine (19 rules) + "Ask your coach" chat; optional Gemini key | ✅ |
+| Offline insight engine (20 rule groups, 22+ insight types) + "Ask your coach" chat; optional Gemini key | ✅ |
 | Achievements (32), XP and levels, level-up animation, timeline | ✅ |
-| Streak freezes, rest days, **Take a break** (multi-day), if-then cues, notes and mood, focus timer, 48 templates, undo everywhere, share card | ✅ |
+| Streak freezes, rest days, **Take a break** (multi-day), **Tiny versions**, if-then cues, notes and mood, focus timer, 48 templates, undo everywhere, share card | ✅ |
 | Challenges, weekly review, journal, routines, daily tip, sounds, print styles | ✅ |
 | Companion, Year in Pixels, difficulty auto-tuning, soundscapes, multi-profile, .ics export | ✅ |
 | Command palette, shortcuts, onboarding, themes and accents, JSON/CSV export, validated import with preview, schema migrations, error boundaries, 404, PWA | ✅ |
@@ -61,7 +62,7 @@ All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 
 ## Stats
 - **Commits:** 100+ (Conventional Commits)
-- **Tests:** 196 unit/component (Vitest + Testing Library) + 4 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow)
-- **Coverage (src/lib + store):** 91.9% statements
-- **Lighthouse (production build, mobile simulation, run 4 after the restyle):** Performance 88–91 · Accessibility 100 · Best Practices 100 · SEO 100
+- **Tests:** 200 unit/component (Vitest + Testing Library) + 4 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow)
+- **Coverage (src/lib + store):** 92.0% statements, 89.3% branches
+- **Lighthouse (production build, mobile simulation, run 5):** Performance 90 (88–91 across runs) · Accessibility 100 · Best Practices 100 · SEO 100
 - **Source:** ~16.5k lines of TypeScript/TSX
