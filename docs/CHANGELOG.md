@@ -2,6 +2,16 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.6.0] — 2026-12-10
+### Added
+- **Habits-left badge:** when Sprig is installed as an app, its icon shows how many habits are still left today and clears once they're done (Badging API). On by default, switchable under Settings → Reminders & sound; browsers without the API skip it quietly.
+- E2E: the backup nudge (appears, passes axe in both themes, downloads, stays away) and the app badge (follows check-offs and the setting).
+
+### Changed
+- Habit editor on phones: three rows of icons with "More icons…", a footer that sticks to the bottom of the dialog, and the chosen time of day named under the emoji-only picker.
+- The coach has a sprout face instead of a robot, and a small garden fills the panel until the first question.
+- framer-motion now loads its lighter `domAnimation` features: the lazy motion chunk drops from 95 KB to 52 KB (18 KB gzipped).
+
 ## [1.5.0] — 2026-12-10
 ### Added
 - **Backup nudge:** Sprig is local-first, so clearing site data would erase everything. Once 30+ real check-ins have never been captured by a backup (and the last backup, if any, is two weeks old), the dashboard shows a calm "Tuck your garden in safely" note with one-click JSON download and a "Remind me next week" snooze. Demo data never triggers it. The coach answers "Is my data backed up?" the same way. Settings → Your data now says when this device last saved a backup; exports and restores both count.
