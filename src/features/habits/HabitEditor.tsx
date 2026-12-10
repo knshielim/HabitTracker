@@ -37,7 +37,7 @@ const STEPS: { title: string; fields: FieldPath<EditorValues>[] }[] = [
   { title: 'Basics', fields: ['name', 'emoji', 'color', 'category'] },
   { title: 'Goal', fields: ['type', 'target', 'unit', 'step'] },
   { title: 'Schedule', fields: ['scheduleKind', 'days', 'n', 'timeOfDay', 'startDate', 'endMode', 'endDate', 'challengeDays'] },
-  { title: 'Motivation', fields: ['why', 'cue', 'reminders'] },
+  { title: 'Motivation', fields: ['why', 'cue', 'tinyVersion', 'reminders'] },
 ];
 
 export default function HabitEditor() {
@@ -278,6 +278,9 @@ export default function HabitEditor() {
                           </button>
                         ))}
                       </div>
+                      <Field label="The tiny version" hint="Your two-minute version for low-energy days. Logging it still counts toward your streak." error={errors.tinyVersion?.message}>
+                        {(p) => <Input {...p} {...register('tinyVersion')} placeholder="e.g. Read one page" maxLength={120} />}
+                      </Field>
                       <Controller
                         control={control}
                         name="reminders"
