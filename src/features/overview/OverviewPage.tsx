@@ -5,9 +5,10 @@ import { motion } from 'framer-motion';
 import { Card, CardHeader } from '@/components/ui/card';
 import { Tooltip } from '@/components/ui/tooltip';
 import { YearHeatmap } from '@/components/YearHeatmap';
+import { Vine } from '@/components/Vine';
 import { tipForDate } from '@/data/quotes';
 import { useToday } from '@/hooks/useToday';
-import { addDays, greeting, startOfMonthKey } from '@/lib/date';
+import { addDays, formatDate, greeting, startOfMonthKey } from '@/lib/date';
 import { dayRatio, globalStreak, rangeRatio } from '@/lib/habits/stats';
 import { t } from '@/lib/i18n/en';
 import { generateInsights } from '@/lib/insights/engine';
@@ -55,28 +56,16 @@ export default function OverviewPage() {
 
   return (
     <div className="space-y-5 lg:space-y-6">
-      <motion.header {...fade(0)} className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="min-w-0">
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-[1.9rem]">
-            {greeting()}, {name}! <span aria-hidden className="inline-block origin-[70%_70%] animate-[sway_2.5s_ease-in-out_2]">👋</span>
-          </h1>
-          <p className="mt-1 text-sm text-fg-muted">{t.header.subtitle}</p>
-          <p className="mt-2 flex max-w-2xl items-start gap-1.5 text-xs text-fg-muted">
-            <span aria-hidden>💡</span>
-            <span>
-              <span className="font-semibold text-fg">Today’s focus:</span> {tip.text}
-              {tip.author && <span className="text-fg-subtle"> — {tip.author}</span>}
-            </span>
-          </p>
-        </div>
+      <motion.header {...fade(0)} className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-fg-muted">{formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <div className="flex items-center gap-2">
           <Tooltip content={`Best: ${stats.streak.best} days. A day counts when you complete at least one habit.`}>
-            <span className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-sm font-semibold shadow-xs" tabIndex={0}>
+            <span className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 text-sm font-semibold shadow-xs" tabIndex={0}>
               <Flame className="size-4 text-warning" aria-hidden /> <span className="sm:hidden">{stats.streak.current}<span className="sr-only"> day streak</span></span><span className="hidden sm:inline">{t.header.streakPill(stats.streak.current)}</span>
             </span>
           </Tooltip>
           <DateNavigator date={date} today={today} backfillDays={backfill} onChange={setDate} />
-          <button onClick={() => useUI.getState().set({ share: true })} className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-surface text-fg-muted shadow-xs hover:text-primary" aria-label="Share your progress">
+          <button onClick={() => useUI.getState().set({ share: true })} className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-surface text-fg-muted shadow-xs transition-colors hover:text-primary" aria-label="Share your progress">
             <Share2 className="size-4" />
           </button>
         </div>
@@ -84,9 +73,31 @@ export default function OverviewPage() {
 
       <BreakBanner data={data} today={today} />
 
-      <motion.div {...fade(1)}>
-        <StatCards done={stats.day.done} due={stats.day.due} streak={stats.streak.current} best={stats.streak.best} rate={stats.month.rate} total={stats.total} active={stats.active} />
-      </motion.div>
+      {/* Garden hero: greeting + seed packets on the left, Pip's window on the right */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-5">
+          <motion.div {...fade(1)}>
+            <h1 className="font-display text-[2rem] font-semibold leading-[1.1] tracking-tight sm:text-[2.6rem]">
+              {greeting()}, <span className="italic text-primary">{name}</span>! <span aria-hidden className="inline-block origin-[70%_70%] animate-[sway_2.5s_ease-in-out_2]">👋</span>
+            </h1>
+            <Vine progress={stats.day.due ? stats.day.done / stats.day.due : 0} className="mt-2 h-[18px] w-[190px]" />
+            <p className="mt-2 text-sm text-fg-muted">{t.header.subtitle}</p>
+            <p className="mt-3 inline-flex max-w-2xl items-start gap-2 rounded-2xl rounded-tl-sm border border-dashed border-sun/70 bg-sun-soft/60 px-3.5 py-2 text-xs text-fg-muted">
+              <span aria-hidden>🌱</span>
+              <span>
+                <span className="font-semibold text-fg">Today’s focus:</span> {tip.text}
+                {tip.author && <span className="text-fg-subtle"> — {tip.author}</span>}
+              </span>
+            </p>
+          </motion.div>
+          <motion.div {...fade(2)}>
+            <StatCards done={stats.day.done} due={stats.day.due} streak={stats.streak.current} best={stats.streak.best} rate={stats.month.rate} total={stats.total} active={stats.active} />
+          </motion.div>
+        </div>
+        <motion.div {...fade(3)} className="hidden lg:block">
+          <CompanionCard data={data} today={today} />
+        </motion.div>
+      </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-3">
         <motion.div {...fade(2)} className="lg:row-span-2 2xl:row-span-1">
@@ -114,7 +125,7 @@ export default function OverviewPage() {
       </motion.div>
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-        <motion.div {...fade(8)} className="xl:col-span-2">
+        <motion.div {...fade(8)} className="xl:col-span-3">
           <Card className="h-full">
             <CardHeader title="Your year at a glance" subtitle="Each square is a day — darker means more habits completed." action={<Link to="/calendar" className="text-sm font-semibold text-primary hover:underline">Open calendar</Link>} />
             <div className="p-5">
@@ -122,7 +133,7 @@ export default function OverviewPage() {
             </div>
           </Card>
         </motion.div>
-        <motion.div {...fade(9)}>
+        <motion.div {...fade(9)} className="lg:hidden">
           <CompanionCard data={data} today={today} />
         </motion.div>
       </div>
