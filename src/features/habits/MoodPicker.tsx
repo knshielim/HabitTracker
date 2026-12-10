@@ -2,11 +2,11 @@ import type { Mood } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 export const MOODS: { value: Mood; emoji: string; label: string; color: string }[] = [
-  { value: 1, emoji: '😞', label: 'Rough', color: '#ef4444' },
-  { value: 2, emoji: '😕', label: 'Meh', color: '#f97316' },
-  { value: 3, emoji: '😐', label: 'Okay', color: '#eab308' },
-  { value: 4, emoji: '🙂', label: 'Good', color: '#84cc16' },
-  { value: 5, emoji: '😄', label: 'Great', color: '#22c55e' },
+  { value: 1, emoji: '😞', label: 'Rough', color: '#c9524a' },
+  { value: 2, emoji: '😕', label: 'Meh', color: '#d26a3a' },
+  { value: 3, emoji: '😐', label: 'Okay', color: '#d6a72c' },
+  { value: 4, emoji: '🙂', label: 'Good', color: '#7f9e2f' },
+  { value: 5, emoji: '😄', label: 'Great', color: '#3a9558' },
 ];
 
 export function MoodPicker({ value, onChange, size = 'md' }: { value?: Mood; onChange: (m: Mood | undefined) => void; size?: 'sm' | 'md' }) {
