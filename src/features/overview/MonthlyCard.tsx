@@ -78,7 +78,7 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
             }} />
             <Area isAnimationActive={animate} type="monotone" dataKey="rate" stroke="rgb(var(--primary))" strokeWidth={2.5} fill="url(#mo-fill)" dot={series.length <= 31 ? { r: 2.5, fill: 'rgb(var(--surface))', stroke: 'rgb(var(--primary))', strokeWidth: 2 } : false} activeDot={{ r: 5, className: 'cursor-pointer' }} />
             {last && valid.length > 0 && (
-              <ReferenceDot x={last.label} y={last.rate} r={5} fill="rgb(var(--primary))" stroke="rgb(var(--surface))" strokeWidth={2} label={{ value: `${last.rate}%`, position: 'top', offset: 10, className: 'fill-primary text-xs font-bold' }} />
+              <ReferenceDot x={last.label} y={last.rate} r={5} fill="rgb(var(--primary))" stroke="rgb(var(--surface))" strokeWidth={2} label={<LatestBadge value={last.rate} below={series.length > 1 && series[series.length - 2].rate > last.rate && last.rate >= 20} />} />
             )}
           </AreaChart>
         </ResponsiveContainer>
@@ -91,5 +91,25 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
         )}
       </figure>
     </Card>
+  );
+}
+
+/** A small pill by the latest point, with a surface fill so the line never runs through the number. */
+function LatestBadge({ value, below, viewBox }: { value: number; below?: boolean; viewBox?: { x?: number; y?: number } }) {
+  const x = viewBox?.x ?? 0;
+  const y = viewBox?.y ?? 0;
+  const text = `${value}%`;
+  const w = text.length * 7 + 14;
+  // Sit to the left of the dot so the pill never clips the plot's right edge, and on the
+  // side of the dot away from the incoming line (below it after a dip, above otherwise).
+  const left = x - w + 6;
+  const top = below ? y + 10 : y - 30;
+  return (
+    <g aria-hidden>
+      <rect x={left} y={top} width={w} height={20} rx={10} fill="rgb(var(--surface))" stroke="rgb(var(--primary))" strokeWidth={1.5} />
+      <text x={left + w / 2} y={top + 14} textAnchor="middle" className="fill-primary text-xs font-bold">
+        {text}
+      </text>
+    </g>
   );
 }
