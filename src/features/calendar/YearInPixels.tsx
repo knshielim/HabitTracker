@@ -31,7 +31,9 @@ interface Pixel {
 }
 
 const MONTH_INITIALS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
-const MONTH_NAMES = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(new Date(2024, i, 1, 12)));
+const MONTH_NAMES = Array.from({ length: 12 }, (_, i) =>
+  new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(new Date(2024, i, 1, 12)),
+);
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export function YearInPixels({ habits, checkIns, dayLogs, today, weekStart, userName }: Props) {
@@ -67,7 +69,12 @@ export function YearInPixels({ habits, checkIns, dayLogs, today, weekStart, user
             filled++;
             moodCounts.set(info.value, (moodCounts.get(info.value) ?? 0) + 1);
           }
-          row.push({ key: date, date, bg: info?.color, title: `${label}: ${info ? `${info.emoji} ${info.label}` : 'no mood logged'}` });
+          row.push({
+            key: date,
+            date,
+            bg: info?.color,
+            title: `${label}: ${info ? `${info.emoji} ${info.label}` : 'no mood logged'}`,
+          });
         } else {
           const r = dayRatio(habits, checkIns, date, weekStart);
           const lvl = heatLevel(r.rate, r.due);
@@ -75,7 +82,12 @@ export function YearInPixels({ habits, checkIns, dayLogs, today, weekStart, user
             levelCounts[lvl]++;
             filled++;
           }
-          row.push({ key: date, date, bg: r.due > 0 ? HEAT_COLORS[lvl] : undefined, title: `${label}: ${ratioText(r.done, r.due, r.rate)}` });
+          row.push({
+            key: date,
+            date,
+            bg: r.due > 0 ? HEAT_COLORS[lvl] : undefined,
+            title: `${label}: ${ratioText(r.done, r.due, r.rate)}`,
+          });
         }
       }
       rows.push(row);
@@ -94,14 +106,24 @@ export function YearInPixels({ habits, checkIns, dayLogs, today, weekStart, user
     setExporting(true);
     try {
       const { toPng } = await import('html-to-image');
-      const bg = getComputedStyle(node).backgroundColor || getComputedStyle(document.body).backgroundColor;
+      const bg =
+        getComputedStyle(node).backgroundColor || getComputedStyle(document.body).backgroundColor;
       const dataUrl = await toPng(node, { pixelRatio: 2, backgroundColor: bg, cacheBust: true });
       const blob = await (await fetch(dataUrl)).blob();
       downloadFile(`sprig-year-in-pixels-${year}-${mode}.png`, blob, 'image/png');
-      toast({ title: 'Image saved', description: 'Your year in pixels is ready to share.', emoji: '🖼️', tone: 'success' });
+      toast({
+        title: 'Image saved',
+        description: 'Your year in pixels is ready to share.',
+        emoji: '🖼️',
+        tone: 'success',
+      });
     } catch (err) {
       console.error(err);
-      toast({ title: "Couldn't create the image", description: 'Please try again — or take a screenshot instead.', tone: 'danger' });
+      toast({
+        title: "Couldn't create the image",
+        description: 'Please try again — or take a screenshot instead.',
+        tone: 'danger',
+      });
     } finally {
       setExporting(false);
     }
@@ -111,11 +133,27 @@ export function YearInPixels({ habits, checkIns, dayLogs, today, weekStart, user
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon-sm" onClick={() => setYear((y) => y - 1)} aria-label="Previous year">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={() => setYear((y) => y - 1)}
+            aria-label="Previous year"
+          >
             <ChevronLeft aria-hidden />
           </Button>
-          <h2 className="min-w-[4rem] text-center font-display text-lg font-semibold tabular-nums text-fg" aria-live="polite">{year}</h2>
-          <Button variant="ghost" size="icon-sm" onClick={() => setYear((y) => y + 1)} disabled={year >= thisYear} aria-label="Next year">
+          <h2
+            className="min-w-[4rem] text-center font-display text-lg font-semibold tabular-nums text-fg"
+            aria-live="polite"
+          >
+            {year}
+          </h2>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={() => setYear((y) => y + 1)}
+            disabled={year >= thisYear}
+            aria-label="Next year"
+          >
             <ChevronRight aria-hidden />
           </Button>
         </div>
@@ -131,7 +169,11 @@ export function YearInPixels({ habits, checkIns, dayLogs, today, weekStart, user
             ]}
           />
           <Button variant="secondary" size="sm" onClick={exportImage} disabled={exporting}>
-            {exporting ? <Loader2 className="animate-spin" aria-hidden /> : <Download aria-hidden />}
+            {exporting ? (
+              <Loader2 className="animate-spin" aria-hidden />
+            ) : (
+              <Download aria-hidden />
+            )}
             {exporting ? 'Exporting…' : 'Export as image'}
           </Button>
         </div>
@@ -143,13 +185,20 @@ export function YearInPixels({ habits, checkIns, dayLogs, today, weekStart, user
             <p className="font-display text-lg font-semibold text-fg">{year} in pixels</p>
             <p className="text-xs text-fg-muted">
               {userName ? `${userName} · ` : ''}
-              {mode === 'mood' ? 'One square per day, coloured by mood' : 'One square per day, coloured by habits completed'}
+              {mode === 'mood'
+                ? 'One square per day, coloured by mood'
+                : 'One square per day, coloured by habits completed'}
             </p>
           </div>
           <Logomark size={28} />
         </div>
 
-        <div role="img" aria-label={summary} className="grid gap-[3px] text-fg-subtle" style={{ gridTemplateColumns: '1.25rem repeat(12, minmax(0, 1fr))' }}>
+        <div
+          role="img"
+          aria-label={summary}
+          className="grid gap-[3px] text-fg-subtle"
+          style={{ gridTemplateColumns: '1.25rem repeat(12, minmax(0, 1fr))' }}
+        >
           <span aria-hidden />
           {MONTH_NAMES.map((n, i) => (
             <span key={n} className="pb-1 text-center text-2xs font-semibold" aria-hidden>
@@ -171,7 +220,10 @@ export function YearInPixels({ habits, checkIns, dayLogs, today, weekStart, user
 function PixelRow({ day, row }: { day: number; row: Pixel[] }) {
   return (
     <>
-      <span className="flex items-center justify-end pr-1 text-[9px] tabular-nums leading-none" aria-hidden>
+      <span
+        className="flex items-center justify-end pr-1 text-[9px] tabular-nums leading-none"
+        aria-hidden
+      >
         {day === 1 || day % 5 === 0 ? day : ''}
       </span>
       {row.map((p) =>
@@ -179,7 +231,10 @@ function PixelRow({ day, row }: { day: number; row: Pixel[] }) {
           <span
             key={p.key}
             title={p.title}
-            className={cn('aspect-square rounded-[3px]', p.future ? 'border border-dashed border-border' : !p.bg && 'bg-surface-3')}
+            className={cn(
+              'aspect-square rounded-[3px]',
+              p.future ? 'border border-dashed border-border' : !p.bg && 'bg-surface-3',
+            )}
             style={p.bg ? { background: p.bg } : undefined}
           />
         ) : (
@@ -190,10 +245,21 @@ function PixelRow({ day, row }: { day: number; row: Pixel[] }) {
   );
 }
 
-function Legend({ mode, moodCounts, levelCounts }: { mode: Mode; moodCounts: Map<number, number>; levelCounts: number[] }) {
+function Legend({
+  mode,
+  moodCounts,
+  levelCounts,
+}: {
+  mode: Mode;
+  moodCounts: Map<number, number>;
+  levelCounts: number[];
+}) {
   if (mode === 'mood') {
     return (
-      <ul className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1.5 text-xs text-fg-muted" aria-label="Mood legend">
+      <ul
+        className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1.5 text-xs text-fg-muted"
+        aria-label="Mood legend"
+      >
         {MOODS.map((m) => (
           <li key={m.value} className="flex items-center gap-1.5">
             <span className="size-3 rounded-[3px]" style={{ background: m.color }} aria-hidden />
@@ -211,14 +277,19 @@ function Legend({ mode, moodCounts, levelCounts }: { mode: Mode; moodCounts: Map
   }
   return (
     <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-fg-muted">
-      <div className="flex items-center gap-1" aria-label="Legend: darker squares mean more habits completed">
+      <div
+        className="flex items-center gap-1"
+        aria-label="Legend: darker squares mean more habits completed"
+      >
         <span aria-hidden>Less</span>
         {HEAT_COLORS.map((bg, i) => (
           <span key={i} className="size-3 rounded-[3px]" style={{ background: bg }} aria-hidden />
         ))}
         <span aria-hidden>More</span>
       </div>
-      <span className="tabular-nums">{levelCounts[5]} perfect day{levelCounts[5] === 1 ? '' : 's'}</span>
+      <span className="tabular-nums">
+        {levelCounts[5]} perfect day{levelCounts[5] === 1 ? '' : 's'}
+      </span>
     </div>
   );
 }

@@ -30,8 +30,15 @@ export default function PrintPage() {
   const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(raw) ? `${raw}-01` : `${today.slice(0, 7)}-01`;
   const monthLabel = formatDate(month, { month: 'long', year: 'numeric' });
   const n = daysInMonth(month);
-  const days = useMemo(() => Array.from({ length: n }, (_, i) => `${month.slice(0, 8)}${String(i + 1).padStart(2, '0')}`), [month, n]);
-  const rows = useMemo(() => habits.filter((h) => h.status === 'active').sort((a, b) => a.order - b.order), [habits]);
+  const days = useMemo(
+    () =>
+      Array.from({ length: n }, (_, i) => `${month.slice(0, 8)}${String(i + 1).padStart(2, '0')}`),
+    [month, n],
+  );
+  const rows = useMemo(
+    () => habits.filter((h) => h.status === 'active').sort((a, b) => a.order - b.order),
+    [habits],
+  );
 
   useEffect(() => {
     const prev = document.title;
@@ -39,7 +46,8 @@ export default function PrintPage() {
     return () => void (document.title = prev);
   }, [monthLabel]);
 
-  const go = (delta: number) => setParams({ month: shiftMonth(month, delta).slice(0, 7) }, { replace: true });
+  const go = (delta: number) =>
+    setParams({ month: shiftMonth(month, delta).slice(0, 7) }, { replace: true });
 
   return (
     <div className="min-h-dvh bg-white text-black [color-scheme:light]">
@@ -51,18 +59,34 @@ export default function PrintPage() {
               <ArrowLeft className="size-4" aria-hidden /> Back to app
             </button>
             <div className="flex items-center gap-1">
-              <button type="button" onClick={() => go(-1)} className={iconBtn} aria-label="Previous month">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                className={iconBtn}
+                aria-label="Previous month"
+              >
                 <ChevronLeft className="size-4" aria-hidden />
               </button>
-              <span className="min-w-[8.5rem] text-center text-sm font-semibold" aria-live="polite">{monthLabel}</span>
-              <button type="button" onClick={() => go(1)} className={iconBtn} aria-label="Next month">
+              <span className="min-w-[8.5rem] text-center text-sm font-semibold" aria-live="polite">
+                {monthLabel}
+              </span>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                className={iconBtn}
+                aria-label="Next month"
+              >
                 <ChevronRight className="size-4" aria-hidden />
               </button>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <p className="hidden text-xs text-neutral-600 md:block">Tip: landscape works best.</p>
-            <button type="button" onClick={() => window.print()} className={`${btn} border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-700`}>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className={`${btn} border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-700`}
+            >
               <Printer className="size-4" aria-hidden /> Print
             </button>
           </div>
@@ -72,17 +96,24 @@ export default function PrintPage() {
           <div className="flex items-center gap-3">
             <Logomark size={36} />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">Sprig · Monthly habit tracker</p>
-              <h1 className="font-display text-3xl font-bold leading-tight text-black">{monthLabel}</h1>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
+                Sprig · Monthly habit tracker
+              </p>
+              <h1 className="font-display text-3xl font-bold leading-tight text-black">
+                {monthLabel}
+              </h1>
             </div>
           </div>
           <div className="text-right text-sm text-neutral-700">
             {profile.name && (
               <p>
-                <span className="text-neutral-500">Name:</span> <span className="font-semibold text-black">{profile.name}</span>
+                <span className="text-neutral-500">Name:</span>{' '}
+                <span className="font-semibold text-black">{profile.name}</span>
               </p>
             )}
-            <p className="text-xs text-neutral-500">Printed {formatDate(today, { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+            <p className="text-xs text-neutral-500">
+              Printed {formatDate(today, { day: 'numeric', month: 'short', year: 'numeric' })}
+            </p>
           </div>
         </header>
 
@@ -93,7 +124,10 @@ export default function PrintPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="print-table w-full min-w-[900px] table-fixed border-collapse text-[11px]">
-              <caption className="sr-only">Habit check-ins for {monthLabel}: ✓ done, ½ tiny version, ○ rest day, empty box to fill in, grey not scheduled</caption>
+              <caption className="sr-only">
+                Habit check-ins for {monthLabel}: ✓ done, ½ tiny version, ○ rest day, empty box to
+                fill in, grey not scheduled
+              </caption>
               <colgroup>
                 <col className="w-[170px]" />
                 {days.map((d) => (
@@ -102,13 +136,24 @@ export default function PrintPage() {
               </colgroup>
               <thead>
                 <tr>
-                  <th scope="col" className="border border-neutral-400 bg-neutral-100 px-2 py-1 text-left font-semibold">Habit</th>
+                  <th
+                    scope="col"
+                    className="border border-neutral-400 bg-neutral-100 px-2 py-1 text-left font-semibold"
+                  >
+                    Habit
+                  </th>
                   {days.map((d) => {
                     const wd = weekday(d);
                     const weekend = wd === 0 || wd === 6;
                     return (
-                      <th key={d} scope="col" className={`border border-neutral-400 px-0 py-0.5 text-center font-semibold ${weekend ? 'bg-neutral-200' : 'bg-neutral-100'}`}>
-                        <span className="block text-[9px] font-normal text-neutral-600">{WEEKDAY_INITIALS[wd]}</span>
+                      <th
+                        key={d}
+                        scope="col"
+                        className={`border border-neutral-400 px-0 py-0.5 text-center font-semibold ${weekend ? 'bg-neutral-200' : 'bg-neutral-100'}`}
+                      >
+                        <span className="block text-[9px] font-normal text-neutral-600">
+                          {WEEKDAY_INITIALS[wd]}
+                        </span>
                         {Number(d.slice(8))}
                       </th>
                     );
@@ -118,11 +163,16 @@ export default function PrintPage() {
               <tbody>
                 {rows.map((h) => (
                   <tr key={h.id}>
-                    <th scope="row" className="border border-neutral-400 px-2 py-1.5 text-left align-middle font-normal">
+                    <th
+                      scope="row"
+                      className="border border-neutral-400 px-2 py-1.5 text-left align-middle font-normal"
+                    >
                       <span className="block truncate font-semibold">
                         <span aria-hidden>{h.emoji}</span> {h.name}
                       </span>
-                      <span className="block truncate text-[9px] text-neutral-600">{scheduleLabel(h)}</span>
+                      <span className="block truncate text-[9px] text-neutral-600">
+                        {scheduleLabel(h)}
+                      </span>
                     </th>
                     {days.map((d) => {
                       const ci = getCheckIn(checkIns, h.id, d);
@@ -131,11 +181,27 @@ export default function PrintPage() {
                       const scheduled = isScheduled(h, d);
                       const small = done && !!ci?.tiny;
                       const mark = small ? '½' : done ? '✓' : rest ? '○' : '';
-                      const label = small ? 'tiny version' : done ? 'done' : rest ? 'rest day' : scheduled ? 'open' : 'not scheduled';
+                      const label = small
+                        ? 'tiny version'
+                        : done
+                          ? 'done'
+                          : rest
+                            ? 'rest day'
+                            : scheduled
+                              ? 'open'
+                              : 'not scheduled';
                       return (
-                        <td key={d} className={`h-7 border border-neutral-400 p-0 text-center align-middle ${!scheduled && !done && !rest ? 'bg-neutral-100' : ''}`}>
+                        <td
+                          key={d}
+                          className={`h-7 border border-neutral-400 p-0 text-center align-middle ${!scheduled && !done && !rest ? 'bg-neutral-100' : ''}`}
+                        >
                           <span className="sr-only">{`${h.name}, ${Number(d.slice(8))}: ${label}`}</span>
-                          <span aria-hidden className={`text-sm font-bold leading-none ${done ? 'text-black' : 'text-neutral-500'}`}>{mark}</span>
+                          <span
+                            aria-hidden
+                            className={`text-sm font-bold leading-none ${done ? 'text-black' : 'text-neutral-500'}`}
+                          >
+                            {mark}
+                          </span>
                         </td>
                       );
                     })}
@@ -152,7 +218,10 @@ export default function PrintPage() {
                 ))}
               </tbody>
             </table>
-            <p className="mt-2 text-[10px] text-neutral-600">✓ done · ½ tiny version · ○ rest day · empty box: ready for your tick · grey: not scheduled</p>
+            <p className="mt-2 text-[10px] text-neutral-600">
+              ✓ done · ½ tiny version · ○ rest day · empty box: ready for your tick · grey: not
+              scheduled
+            </p>
           </div>
         )}
 
@@ -160,7 +229,9 @@ export default function PrintPage() {
           <NotesBox title="Notes" className="sm:col-span-2 print:col-span-2" lines={5} />
           <NotesBox title="Next month I'll try…" lines={5} />
         </section>
-        <p className="mt-4 text-center text-[10px] text-neutral-500">Small steps, every day. Missed one? Fresh start tomorrow. 🌱</p>
+        <p className="mt-4 text-center text-[10px] text-neutral-500">
+          Small steps, every day. Missed one? Fresh start tomorrow. 🌱
+        </p>
       </div>
     </div>
   );
@@ -171,10 +242,20 @@ const btn =
 const iconBtn =
   'grid size-9 place-items-center rounded-md border border-neutral-300 bg-white text-black hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black';
 
-function NotesBox({ title, lines, className }: { title: string; lines: number; className?: string }) {
+function NotesBox({
+  title,
+  lines,
+  className,
+}: {
+  title: string;
+  lines: number;
+  className?: string;
+}) {
   return (
     <div className={`rounded border border-neutral-400 p-3 ${className ?? ''}`}>
-      <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-neutral-700">{title}</h2>
+      <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-neutral-700">
+        {title}
+      </h2>
       {Array.from({ length: lines }, (_, i) => (
         <div key={i} className="h-7 border-b border-neutral-300" />
       ))}

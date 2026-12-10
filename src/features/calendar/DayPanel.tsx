@@ -26,7 +26,11 @@ export function DayPanel({ date, today, onOpenChange }: Props) {
   return (
     <Dialog open={!!date} onOpenChange={onOpenChange}>
       {date && (
-        <SheetContent side="right" title={friendlyDay(date, today)} description={longDayLabel(date)}>
+        <SheetContent
+          side="right"
+          title={friendlyDay(date, today)}
+          description={longDayLabel(date)}
+        >
           <DayPanelBody key={date} date={date} today={today} />
         </SheetContent>
       )}
@@ -54,7 +58,8 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
     () => () => {
       const stored = selectNote(date);
       const draft = latest.current.trim();
-      if (draft !== stored.trim()) useStore.getState().setDayLog(date, { note: draft || undefined });
+      if (draft !== stored.trim())
+        useStore.getState().setDayLog(date, { note: draft || undefined });
     },
     [date],
   );
@@ -65,7 +70,10 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
   const readOnly = future || tooOld;
 
   const dayHabits = useMemo(
-    () => habits.filter((h) => h.status === 'active' && isScheduled(h, date)).sort((a, b) => a.order - b.order),
+    () =>
+      habits
+        .filter((h) => h.status === 'active' && isScheduled(h, date))
+        .sort((a, b) => a.order - b.order),
     [habits, date],
   );
   const r = dayRatio(habits, checkIns, date, weekStart);
@@ -74,37 +82,69 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
     const trimmed = note.trim();
     if (trimmed === savedNote.trim()) return;
     useStore.getState().setDayLog(date, { note: trimmed || undefined });
-    if (announce) toast({ title: trimmed ? 'Note saved' : 'Note cleared', emoji: '📝', tone: 'success' });
+    if (announce)
+      toast({ title: trimmed ? 'Note saved' : 'Note cleared', emoji: '📝', tone: 'success' });
   };
 
   const setMood = (mood: Mood | undefined) => useStore.getState().setDayLog(date, { mood });
 
   return (
     <div className="space-y-6 px-5 py-5">
-      <section aria-label="Day summary" className="flex items-center gap-4 rounded-lg bg-surface-2 p-4">
-        <ProgressRing value={future ? 0 : r.rate} size={56} stroke={6} label={`${r.rate}% complete`}>
-          <span className="text-xs font-bold tabular-nums text-fg">{future ? '–' : `${r.rate}%`}</span>
+      <section
+        aria-label="Day summary"
+        className="flex items-center gap-4 rounded-lg bg-surface-2 p-4"
+      >
+        <ProgressRing
+          value={future ? 0 : r.rate}
+          size={56}
+          stroke={6}
+          label={`${r.rate}% complete`}
+        >
+          <span className="text-xs font-bold tabular-nums text-fg">
+            {future ? '–' : `${r.rate}%`}
+          </span>
         </ProgressRing>
         <div className="min-w-0">
           <p className="font-semibold text-fg">
-            {future ? 'Still ahead of you' : r.due === 0 ? 'A free day' : r.done === r.due ? 'Perfect day 🎉' : `${r.done} of ${r.due} done`}
+            {future
+              ? 'Still ahead of you'
+              : r.due === 0
+                ? 'A free day'
+                : r.done === r.due
+                  ? 'Perfect day 🎉'
+                  : `${r.done} of ${r.due} done`}
           </p>
           <p className="text-sm text-fg-muted">
-            {future ? `${dayHabits.length} habit${dayHabits.length === 1 ? '' : 's'} planned` : ratioText(r.done, r.due, r.rate)}
+            {future
+              ? `${dayHabits.length} habit${dayHabits.length === 1 ? '' : 's'} planned`
+              : r.due === 0
+                ? ratioText(r.done, r.due, r.rate)
+                : r.done === r.due
+                  ? 'Every habit got its water. Lovely.'
+                  : date === today
+                    ? `${r.due - r.done} to go — a tiny version counts too.`
+                    : `${r.rate}% of what was planned. Every bit counted.`}
           </p>
         </div>
       </section>
 
       {readOnly && (
-        <p className="flex gap-2 rounded-md bg-info-soft px-3 py-2.5 text-xs text-info-strong" role="note">
+        <p
+          className="flex gap-2 rounded-md bg-info-soft px-3 py-2.5 text-xs text-info-strong"
+          role="note"
+        >
           <Info className="mt-px size-4 shrink-0" aria-hidden />
           <span>
             {future ? (
               "This day hasn't arrived yet — you can check in once it does."
             ) : (
               <>
-                You can log up to {backfillDays} day{backfillDays === 1 ? '' : 's'} back, so this day is view-only. You can change the limit in{' '}
-                <Link to="/settings" className="font-semibold underline underline-offset-2">Settings</Link>.
+                You can log up to {backfillDays} day{backfillDays === 1 ? '' : 's'} back, so this
+                day is view-only. You can change the limit in{' '}
+                <Link to="/settings" className="font-semibold underline underline-offset-2">
+                  Settings
+                </Link>
+                .
               </>
             )}
           </span>
@@ -112,7 +152,9 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
       )}
 
       <section aria-labelledby={`${noteId}-habits`}>
-        <h3 id={`${noteId}-habits`} className="mb-2 text-sm font-semibold text-fg">Habits</h3>
+        <h3 id={`${noteId}-habits`} className="mb-2 text-sm font-semibold text-fg">
+          Habits
+        </h3>
         {dayHabits.length === 0 ? (
           <p className="rounded-md border border-dashed border-border px-3 py-4 text-center text-sm text-fg-muted">
             Nothing scheduled — enjoy the breather 🌿
@@ -120,14 +162,24 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
         ) : (
           <div className="-mx-2">
             {dayHabits.map((h) => (
-              <HabitCheckRow key={h.id} habit={h} date={date} today={today} checkIns={checkIns} weekStart={weekStart} readOnly={readOnly} />
+              <HabitCheckRow
+                key={h.id}
+                habit={h}
+                date={date}
+                today={today}
+                checkIns={checkIns}
+                weekStart={weekStart}
+                readOnly={readOnly}
+              />
             ))}
           </div>
         )}
       </section>
 
       <section aria-labelledby={`${noteId}-mood`}>
-        <h3 id={`${noteId}-mood`} className="mb-2 text-sm font-semibold text-fg">How did the day feel?</h3>
+        <h3 id={`${noteId}-mood`} className="mb-2 text-sm font-semibold text-fg">
+          How did the day feel?
+        </h3>
         {future ? (
           <p className="text-sm text-fg-muted">You can add a mood once the day arrives.</p>
         ) : (
@@ -136,12 +188,18 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
       </section>
 
       <section>
-        <label htmlFor={noteId} className="mb-2 block text-sm font-semibold text-fg">Day note</label>
+        <label htmlFor={noteId} className="mb-2 block text-sm font-semibold text-fg">
+          Day note
+        </label>
         <Textarea
           id={noteId}
           value={note}
           disabled={future}
-          placeholder={future ? 'Notes open up on the day itself.' : 'A win, a lesson, anything worth remembering…'}
+          placeholder={
+            future
+              ? 'Notes open up on the day itself.'
+              : 'A win, a lesson, anything worth remembering…'
+          }
           onChange={(e) => setNote(e.target.value)}
           onBlur={(e) => {
             if (e.relatedTarget !== saveBtn.current) saveNote(false);
@@ -150,7 +208,13 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
         />
         <div className="mt-2 flex items-center justify-between gap-2">
           <p className="text-xs text-fg-subtle">Saved automatically when you leave the box.</p>
-          <Button ref={saveBtn} size="sm" variant="soft" onClick={() => saveNote(true)} disabled={future || note.trim() === savedNote.trim()}>
+          <Button
+            ref={saveBtn}
+            size="sm"
+            variant="soft"
+            onClick={() => saveNote(true)}
+            disabled={future || note.trim() === savedNote.trim()}
+          >
             <Save aria-hidden /> Save note
           </Button>
         </div>
