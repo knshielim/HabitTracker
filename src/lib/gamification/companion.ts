@@ -32,10 +32,12 @@ export function companionWilt(map: CheckInMap, today: DateKey): { wilt: number; 
   return { wilt, daysAway: away };
 }
 
-export function companionMood(wilt: number, todayRate: number): string {
+/** A one-line mood for the companion. `tinyToday` = tiny versions logged today. */
+export function companionMood(wilt: number, todayRate: number, tinyToday = 0): string {
   if (wilt >= 0.6) return 'is feeling a little droopy — one check-in will perk it right up.';
   if (wilt > 0) return 'misses you. A small win today would help it stretch.';
   if (todayRate >= 100) return 'is absolutely glowing. Perfect day!';
+  if (tinyToday > 0) return 'loves a small step. Tiny roots still hold the soil.';
   if (todayRate >= 50) return 'is soaking up the sunshine.';
   return 'is ready to grow with you today.';
 }

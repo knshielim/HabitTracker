@@ -20,7 +20,8 @@ export function CompanionCard({ data, today }: { data: ProfileData; today: DateK
     const stage = companionStage(lv.level);
     const { wilt } = companionWilt(data.checkIns, today);
     const r = dayRatio(data.habits, data.checkIns, today, data.profile.settings.weekStart);
-    return { lv, stage, wilt, mood: companionMood(wilt, r.rate) };
+    const tinyToday = Object.values(data.checkIns).filter((c) => c.date === today && c.tiny && c.completed).length;
+    return { lv, stage, wilt, mood: companionMood(wilt, r.rate, tinyToday) };
   }, [data, today]);
   const name = data.profile.companionName || 'Pip';
   const nextStageLevel = [2, 3, 6, 10, 15][stage];
