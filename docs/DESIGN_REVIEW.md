@@ -87,3 +87,10 @@ Shot at 390×844 with a tiny version logged today.
 
 - **Onboarding on a 360px phone:** the sun (and the dark-mode moon) was pinned to the top right, which on narrow screens landed right on the step headings ("call you?", "feel like yours") and the subtitle on the habit picker. On phones it now sits small, centred in the gap between the logo and the step dots; from `sm` up it keeps its place in the sky. Checked at 360 and 768px, light and dark.
 - *Checked and left as is:* Insights at 1680px keeps a clear left-to-right reading order (KPI packets → trend → breakdowns → cards) with no stretched charts. Achievements at 1680px gives the gallery four columns beside the "Recently unlocked" timeline; the level card and Pip read as one focal point in dark mode.
+
+## Round 8 (run 8): Habit editor on a 360px phone, coach panel in dark mode
+
+- **Habit editor, step 1 at 360px:** all 48 icons filled the screen, so Colour, Category and the Next button were below the fold and a new user had to scroll to find out how to move on. Phones now show three rows of icons plus "More icons…" (the chosen icon always stays visible), and the footer sticks to the bottom of the dialog on every step.
+- **Habit editor, Schedule step:** the time-of-day picker is emoji-only on phones (🌅 ☀️ 🌙 🕐), which is a guessing game. The chosen option is now named underneath.
+- **Coach panel:** the generic robot avatar was the only off-brand icon left; the coach now has the sprout doodle as its face. With only the greeting showing, the panel was a large empty column; a sprout and hills now sit in that space until the first question is asked (they leave once the conversation starts).
+- *Checked and left as is:* the coach in dark mode keeps AA contrast on bubbles, chips and the privacy line; the desktop sheet keeps the dashboard readable behind it.
