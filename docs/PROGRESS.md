@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-5ga4f7` (run 6), fast-forwarded from `…-jnir
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 13 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 14 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,7 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 14 (run 6): Welcome back "Streaks saved" follow-up; fixed the card's × button being covered on phones (caught by the new E2E); Settings tab row fades at the edge; design review round 6; full E2E (14 checks) and check green.
 - Pass 13 (run 6): new feature **Welcome back** (dashboard card after 3+ quiet days: rest the missed days, restart with a tiny win), a coach "I fell off" intent, unit + component + E2E/axe tests, README feature tour (Welcome back, Take a break), all screenshots refreshed, v1.4.0 changelog. Lighthouse (fresh start, mobile sim): 85/100/100/100.
 - Pass 12 (run 6): design review round 5 (Calendar, Journal, Challenges on a phone): tiny-version 🌱 in month cells and ½ on the print tracker, one-row Calendar header on phones, a day-panel summary that doesn't repeat itself, a Monthly Progress latest-point pill, lazy Recharts cards on the dashboard behind skeletons, and empty-state copy moved into `en.ts`.
 - Pass 11 (run 5): tiny versions on all 48 templates, a coach intent for low-energy days, Pip reacting to tiny versions, page headers moved to i18n, an E2E tiny-version step, the Achievements Pip/hills overlap fixed in dark mode, the mobile Insights tile no longer truncating, and every screenshot refreshed.
@@ -63,5 +64,5 @@ WILD
 2. Move the remaining inline copy (card titles, dialog labels inside pages) into `src/lib/i18n/en.ts`; page headers and empty states are done
 3. Entry bundle: `src/data/demo.ts` and `templates.ts` sit in the entry chunk via the store; consider loading demo data on demand (`loadDemo` would become async, so update tests)
 4. ~~Welcome back follow-up after resting~~ done in run 6 ("Streaks saved" state)
-5. Design review round 6: Settings and Habit detail on mobile dark; Insights at 1600px+
+5. Design review round 7: Insights and Achievements at 1600px+, onboarding on a 360px phone
 6. Lighthouse Performance varies 85–91 on the fresh-start screen; look at framer-motion's eager `features` chunk (95 KB) and whether onboarding needs it on first paint
