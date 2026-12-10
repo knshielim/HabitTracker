@@ -2,6 +2,21 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.4.0] — 2026-12-10
+### Added
+- **Welcome back:** after three or more quiet days, the dashboard greets you by name, offers to count those days (inside your backfill limit) as rest days so streaks carry on, and suggests your steadiest habit as a tiny first win. One tap logs the tiny version; "Not now" hides it for that stretch. No new stored data: it is derived from check-ins and writes ordinary rest days, with undo.
+- The coach answers "I fell off / I've been away / how do I restart?" with the same welcome back and restart suggestion.
+- Tiny versions show up in the Calendar: a 🌱 beside the mood in month cells (and in each cell's label), and a ½ mark with a legend on the printable tracker.
+- Take a break and Welcome back screenshots in the README feature tour.
+- E2E: Welcome back appears after a quiet stretch, passes axe, and rests the missed days.
+
+### Changed
+- The dashboard's Weekly and Monthly chart cards load Recharts lazily behind skeletons, so the checklist, stats and Pip paint first.
+- Monthly Progress labels its latest point with a pill that sits on the side away from the incoming line.
+- The Calendar day panel's summary no longer repeats itself; it says how many are left today (and that a tiny version counts).
+- On phones the Calendar header reads "Print tracker", so both actions fit on one row.
+- Empty states on every page read their copy from `src/lib/i18n/en.ts`.
+
 ## [1.3.0] — 2026-12-10
 ### Added
 - **Tiny versions:** each habit can have a two-minute version for low-energy days ("Read one page"). Log it from the row menu and it still counts toward the streak; it shows with a seedling, the detail page counts the days it saved, and a new insight rule celebrates tiny saves (or gently suggests a smaller target when the tiny version becomes the norm). Never-miss-twice nudges name the tiny version.
