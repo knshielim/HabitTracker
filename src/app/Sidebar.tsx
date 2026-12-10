@@ -1,6 +1,6 @@
-import { Zap } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { Logo } from '@/components/Logo';
+import { Hills, SproutDoodle } from '@/components/Doodles';
 import { t } from '@/lib/i18n/en';
 import { cn } from '@/lib/utils';
 import { DESIGN_NAV, NAV } from './nav';
@@ -18,13 +18,13 @@ export function NavList({ onNavigate }: { onNavigate?: () => void }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-fg-muted transition-all duration-fast hover:bg-surface-2 hover:text-fg',
-              isActive && 'bg-primary-soft text-primary hover:bg-primary-soft hover:text-primary',
+              'group relative flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-medium text-fg-muted transition-all duration-fast hover:bg-surface-2 hover:text-fg',
+              isActive && 'rounded-leaf bg-primary text-primary-fg shadow-[0_2px_0_rgb(var(--primary-strong))] hover:bg-primary hover:text-primary-fg',
               item === DESIGN_NAV && 'mt-1',
             )
           }
         >
-          <item.icon className="size-[18px] shrink-0" strokeWidth={1.8} aria-hidden />
+          <item.icon className="size-[18px] shrink-0 transition-transform duration-base ease-spring group-hover:-rotate-6 group-hover:scale-110" strokeWidth={1.8} aria-hidden />
           {item.label}
         </NavLink>
       ))}
@@ -34,15 +34,11 @@ export function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
 export function MottoCard() {
   return (
-    <div className="relative overflow-hidden rounded-lg border border-border bg-gradient-to-br from-primary-soft to-surface p-4">
-      <div className="mb-2 inline-grid size-8 place-items-center rounded-md bg-primary text-primary-fg">
-        <Zap className="size-4" aria-hidden />
-      </div>
-      <p className="font-display text-sm font-semibold">{t.sidebar.motto}</p>
-      <p className="mt-1 text-xs leading-relaxed text-fg-muted">{t.sidebar.mottoSub}</p>
-      <svg viewBox="0 0 80 80" className="absolute -right-4 -top-4 size-20 text-primary opacity-10" aria-hidden>
-        <circle cx="40" cy="40" r="40" fill="currentColor" />
-      </svg>
+    <div className="relative overflow-hidden rounded-leaf border border-border bg-sun-soft/70 p-4 pb-12">
+      <SproutDoodle className="absolute -top-1 right-1 size-12 rotate-6" />
+      <p className="relative pr-10 font-display text-base font-semibold leading-snug">{t.sidebar.motto}</p>
+      <p className="relative mt-1 text-xs leading-relaxed text-fg-muted">{t.sidebar.mottoSub}</p>
+      <Hills className="absolute inset-x-0 bottom-0 h-10 w-full" />
     </div>
   );
 }
@@ -50,7 +46,7 @@ export function MottoCard() {
 export function Sidebar() {
   const setUI = useUI((s) => s.set);
   return (
-    <aside className="no-print fixed inset-y-0 left-0 z-nav hidden w-[260px] flex-col border-r border-border bg-surface px-4 pb-4 pt-6 lg:flex">
+    <aside className="no-print fixed inset-y-0 left-0 z-nav hidden w-[260px] flex-col overflow-y-auto border-r border-dashed border-border bg-surface/80 px-4 pb-4 pt-6 backdrop-blur-sm lg:flex">
       <div className="mb-8 px-2">
         <Logo />
       </div>

@@ -56,10 +56,16 @@ export function BottomTabs() {
             key={item.to}
             to={item.to}
             end={item.to === '/'}
-            className={({ isActive }) => cn('flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-fg-muted', isActive && 'text-primary')}
+            className={({ isActive }) => cn('group flex flex-col items-center gap-0.5 py-1.5 text-[11px] font-medium text-fg-muted', isActive && 'font-bold text-primary')}
           >
-            <item.icon className="size-5" strokeWidth={1.8} aria-hidden />
-            {item.label}
+            {({ isActive }) => (
+              <>
+                <span className={cn('grid h-7 w-12 place-items-center rounded-full transition-all duration-base ease-spring', isActive && 'rounded-leaf bg-primary text-primary-fg')}>
+                  <item.icon className="size-5" strokeWidth={1.8} aria-hidden />
+                </span>
+                {item.label}
+              </>
+            )}
           </NavLink>
         ))}
         <button onClick={() => set({ drawer: true })} className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-fg-muted">
