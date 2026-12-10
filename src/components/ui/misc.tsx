@@ -50,7 +50,7 @@ export function CountUp({ value, suffix = '', className, duration = 0.8 }: { val
   );
 }
 
-const AVATAR_BG = ['#7c6cf2', '#22c55e', '#f97316', '#0ea5e9', '#ec4899', '#14b8a6'];
+const AVATAR_BG = ['#2d7547', '#b4532a', '#1f5f80', '#a3365f', '#5b4fa8', '#0f6e66'];
 export function Avatar({ name, avatar, size = 36, className }: { name: string; avatar: string; size?: number; className?: string }) {
   const isEmoji = avatar && avatar !== 'initials';
   const bg = AVATAR_BG[(name.charCodeAt(0) || 0) % AVATAR_BG.length];

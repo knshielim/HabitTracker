@@ -586,7 +586,7 @@ export default function DesignPage() {
               <CardHeader title="HexBadge" as="h3" />
               <CardBody className="flex flex-wrap items-end gap-4">
                 <HexBadge emoji="🔥" color="#f97316" />
-                <HexBadge emoji="🌱" color="#22c55e" />
+                <HexBadge emoji="🌱" color="#5aa565" />
                 <HexBadge emoji="🏆" color="#f59e0b" size={80} />
                 <HexBadge emoji="📚" color="#7c6cf2" size={48} />
                 <HexBadge emoji="🧘" color="#14b8a6" locked progress={0.6} />
