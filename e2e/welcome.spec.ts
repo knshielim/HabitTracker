@@ -37,8 +37,11 @@ for (const scheme of ['light', 'dark'] as const) {
 
     await card.getByRole('button', { name: 'Count them as rest' }).click();
     await expect(page.getByText(/4 days marked as rest/)).toBeVisible();
-    // Once the quiet days are rest days, the stretch is gone, and so is the card.
-    await expect(card).toBeHidden();
+    // The quiet days are rest days now: the card confirms and keeps the restart tip until closed.
+    const saved = page.getByRole('region', { name: /Streaks saved/ });
+    await expect(saved).toBeVisible();
+    await saved.getByRole('button', { name: 'Close the welcome back note' }).click();
+    await expect(saved).toBeHidden();
     await expect(page.getByRole('region', { name: 'Break in progress' })).toHaveCount(0);
   });
 }
