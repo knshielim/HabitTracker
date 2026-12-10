@@ -107,6 +107,8 @@ export interface Settings {
   reminders: boolean;
   reviewDay: number;
   soundscape: 'off' | 'brown' | 'pink' | 'white';
+  /** Show today's habits-left count on the installed app's icon. Missing means on. */
+  appBadge?: boolean;
   ai: AiSettings;
 }
 

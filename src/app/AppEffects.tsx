@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useToday } from '@/hooks/useToday';
+import { badgeSupported, habitsLeft, syncAppBadge } from '@/lib/appBadge';
 import { getCheckIn, isDue, isSuccess } from '@/lib/habits/schedule';
 import { startOfWeekKey, weekday } from '@/lib/date';
 import { t } from '@/lib/i18n/en';
@@ -61,6 +62,23 @@ export function AppEffects() {
     const id = window.setInterval(tick, 20_000);
     tick();
     return () => window.clearInterval(id);
+  }, [hydrated, today]);
+
+  // Installed app: the icon badge counts habits still left today and clears once they're done.
+  useEffect(() => {
+    if (!hydrated || !badgeSupported()) return;
+    let last = '';
+    const sync = () => {
+      const d = selectActive(useStore.getState());
+      const enabled = d.profile.onboarded && d.profile.settings.appBadge !== false;
+      const left = habitsLeft(d.habits, d.checkIns, today, d.profile.settings.weekStart);
+      const key = `${enabled}|${left}`;
+      if (key === last) return;
+      last = key;
+      void syncAppBadge(left, enabled);
+    };
+    sync();
+    return useStore.subscribe(sync);
   }, [hydrated, today]);
 
   return null;

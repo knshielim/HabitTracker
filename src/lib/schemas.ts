@@ -62,6 +62,7 @@ export const settingsSchema = z.object({
   reminders: z.boolean(),
   reviewDay: z.number().int().min(0).max(6),
   soundscape: z.enum(['off', 'brown', 'pink', 'white']),
+  appBadge: z.boolean().optional(),
   ai: z.object({ enabled: z.boolean(), provider: z.literal('gemini'), apiKey: z.string(), model: z.string(), shareNotes: z.boolean() }),
 });
 
