@@ -19,10 +19,10 @@ interface DemoHabit extends Omit<Habit, 'createdAt' | 'updatedAt' | 'startDate' 
 
 const HABITS: DemoHabit[] = [
   { id: 'demo-water', name: 'Drink water', emoji: '💧', color: 'sky', category: 'health', type: 'count', target: 8, unit: 'glasses', step: 1, schedule: { kind: 'daily' }, timeOfDay: 'anytime', why: 'Hydration keeps my energy and focus up during long study days.', cue: 'Whenever I sit down at my desk', status: 'active', p: 0.82, startOffset: 92, hour: 9, hotStreak: 9, todayDone: 8 },
-  { id: 'demo-exercise', name: 'Exercise', emoji: '🏋️', color: 'orange', category: 'fitness', type: 'duration', target: 20, unit: 'min', step: 5, schedule: { kind: 'daily' }, timeOfDay: 'morning', why: 'Strong body, clear mind — and better sleep.', status: 'active', p: 0.7, wd: { 0: 0.6, 6: 0.7, 1: 1.2 }, startOffset: 92, hour: 7, hotStreak: 7, todayDone: 22 },
-  { id: 'demo-read', name: 'Read', emoji: '📚', color: 'violet', category: 'learning', type: 'boolean', schedule: { kind: 'daily' }, timeOfDay: 'evening', why: 'Books make me a sharper, calmer thinker.', cue: 'When I get into bed', status: 'active', p: 0.8, startOffset: 92, hour: 21, hotStreak: 12, todayDone: true },
-  { id: 'demo-meditate', name: 'Meditate', emoji: '🧘', color: 'teal', category: 'mindfulness', type: 'duration', target: 10, unit: 'min', step: 5, schedule: { kind: 'daily' }, timeOfDay: 'morning', why: 'Ten quiet minutes make the whole day kinder.', cue: 'After I pour my morning coffee', status: 'active', p: 0.6, wd: { 1: 1.1, 5: 0.8 }, startOffset: 75, hour: 7, hotStreak: 5, todayDone: 0 },
-  { id: 'demo-journal', name: 'Journal', emoji: '📓', color: 'pink', category: 'mindfulness', type: 'boolean', schedule: { kind: 'daily' }, timeOfDay: 'evening', why: 'Writing untangles my thoughts.', status: 'active', p: 0.55, wd: { 5: 0.6, 6: 0.7 }, startOffset: 60, hour: 22, hotStreak: 4, todayDone: false },
+  { id: 'demo-exercise', tinyVersion: 'Ten squats by the kettle', name: 'Exercise', emoji: '🏋️', color: 'orange', category: 'fitness', type: 'duration', target: 20, unit: 'min', step: 5, schedule: { kind: 'daily' }, timeOfDay: 'morning', why: 'Strong body, clear mind — and better sleep.', status: 'active', p: 0.7, wd: { 0: 0.6, 6: 0.7, 1: 1.2 }, startOffset: 92, hour: 7, hotStreak: 7, todayDone: 22 },
+  { id: 'demo-read', tinyVersion: 'Read one page', name: 'Read', emoji: '📚', color: 'violet', category: 'learning', type: 'boolean', schedule: { kind: 'daily' }, timeOfDay: 'evening', why: 'Books make me a sharper, calmer thinker.', cue: 'When I get into bed', status: 'active', p: 0.8, startOffset: 92, hour: 21, hotStreak: 12, todayDone: true },
+  { id: 'demo-meditate', tinyVersion: 'Three slow breaths', name: 'Meditate', emoji: '🧘', color: 'teal', category: 'mindfulness', type: 'duration', target: 10, unit: 'min', step: 5, schedule: { kind: 'daily' }, timeOfDay: 'morning', why: 'Ten quiet minutes make the whole day kinder.', cue: 'After I pour my morning coffee', status: 'active', p: 0.6, wd: { 1: 1.1, 5: 0.8 }, startOffset: 75, hour: 7, hotStreak: 5, todayDone: 0 },
+  { id: 'demo-journal', tinyVersion: 'Write one sentence', name: 'Journal', emoji: '📓', color: 'pink', category: 'mindfulness', type: 'boolean', schedule: { kind: 'daily' }, timeOfDay: 'evening', why: 'Writing untangles my thoughts.', status: 'active', p: 0.55, wd: { 5: 0.6, 6: 0.7 }, startOffset: 60, hour: 22, hotStreak: 4, todayDone: false },
   { id: 'demo-spanish', name: 'Practise Spanish', emoji: '🗣️', color: 'blue', category: 'learning', type: 'duration', target: 15, unit: 'min', step: 5, schedule: { kind: 'timesPerWeek', n: 4 }, timeOfDay: 'afternoon', why: 'Order tapas in Spanish on my grad trip.', status: 'active', p: 0.55, wd: { 0: 0.5 }, startOffset: 70, hour: 14 },
   { id: 'demo-nophone', name: 'No phone in bed', emoji: '📵', color: 'red', category: 'mindfulness', type: 'quit', schedule: { kind: 'daily' }, timeOfDay: 'evening', why: 'Better sleep, less doomscrolling.', status: 'paused', p: 0.5, startOffset: 50, hour: 23 },
 ];
@@ -85,6 +85,12 @@ export function generateDemoData(today: string, name = 'Keisha', seed = 42): Pro
   }
   // A freeze that once saved the Read streak.
   const frozenDay = addDays(today, -40);
+  // A few low-energy days where the tiny version kept the streak alive (already-completed
+  // days only, so streaks and rates are unchanged).
+  for (const [hid, ago] of [['demo-exercise', 4], ['demo-journal', 6], ['demo-exercise', 11]] as const) {
+    const c = checkIns[ciKey(hid, addDays(today, -ago))];
+    if (c?.completed) put({ ...c, tiny: true, value: hid === 'demo-exercise' ? 5 : c.value });
+  }
   put({ id: `ci-demo-read-${frozenDay}`, habitId: 'demo-read', date: frozenDay, value: 0, completed: false, frozen: true, createdAt: now });
   data.checkIns = checkIns;
 
