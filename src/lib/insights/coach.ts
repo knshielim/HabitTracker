@@ -4,13 +4,14 @@ import { evaluateAchievements, nextAchievements } from '../gamification/achievem
 import { computeXp, levelFromXp, levelTitle } from '../gamification/xp';
 import { dayRatio, habitRatio, habitWeekdayRates, rangeRatio, globalStreak, averageValue } from '../habits/stats';
 import { currentBreak } from '../habits/breaks';
+import { getCheckIn, isDue, isSuccess } from '../habits/schedule';
 import { computeStreak } from '../habits/streaks';
 import type { DateKey, Habit, ProfileData } from '../types';
 import { generateInsights } from './engine';
 
 export type CoachIntent =
   | 'greeting' | 'help' | 'best-habit' | 'worst-habit' | 'last-week' | 'this-week' | 'today' | 'month'
-  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'thanks' | 'unknown';
+  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'thanks' | 'unknown';
 
 export interface CoachReply {
   intent: CoachIntent;
@@ -25,6 +26,7 @@ const PATTERNS: [CoachIntent, RegExp][] = [
   ['thanks', /\b(thanks|thank you|cheers|ty)\b/],
   ['help', /\b(help|what can you|how do you work|commands?)\b/],
   ['break', /\b(break|holiday|vacation|travel\w*|trip|going away|sick|unwell|ill)\b/],
+  ['tiny', /\b(tiny|small(er)? version|too tired|tired|low[- ]energy|no energy|exhausted|bare minimum|minimum)\b/],
   ['skip-pattern', /\b(skip|miss|forget|fail|struggle)\w*\b/],
   ['best-habit', /\b(best|strongest|top|most consistent|favou?rite)\b/],
   ['worst-habit', /\b(worst|weakest|lowest|least|struggling|behind)\b/],
@@ -87,7 +89,7 @@ export function askCoach(question: string, data: ProfileData, today: DateKey): C
     case 'help':
       return {
         intent,
-        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m going on holiday — what happens to my streaks?”',
+        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m too tired today, what’s the tiny version?”\n• “I’m going on holiday — what happens to my streaks?”',
         followUps: follow,
       };
     case 'break': {
@@ -177,6 +179,18 @@ export function askCoach(question: string, data: ProfileData, today: DateKey): C
       const s = computeStreak(h, data.checkIns, today, ws);
       const avgV = h.type === 'count' || h.type === 'duration' ? averageValue(h, data.checkIns, addDays(today, -30), today) : 0;
       return { intent, habitId: h.id, text: `${h.emoji} **${h.name}** — ${pctText(r.rate)} over 30 days, streak ${s.current} (best ${s.best})${avgV ? `, averaging ${avgV} ${h.type === 'duration' ? 'min' : h.unit ?? ''}` : ''}.`, followUps: [`When do I skip ${h.name.toLowerCase()}?`] };
+    }
+    case 'tiny': {
+      const lower = (t: string) => t.replace(/[.!]+$/, '').toLowerCase();
+      if (habit) {
+        return habit.tinyVersion
+          ? { intent, habitId: habit.id, text: `${habit.emoji} The tiny version of **${habit.name}** is “${lower(habit.tinyVersion)}”. Do just that and log it from the row's ⋯ menu. It still counts. 🌱`, followUps: follow }
+          : { intent, habitId: habit.id, text: `${habit.emoji} **${habit.name}** doesn't have a tiny version yet. Pick something that takes under two minutes and add it in the habit's editor. You can also log "Did a tiny version" from the row's ⋯ menu today.`, followUps: follow };
+      }
+      const open = active.filter((h) => h.type !== 'quit' && isDue(h, data.checkIns, today, ws) && !isSuccess(h, getCheckIn(data.checkIns, h.id, today)));
+      if (!open.length) return { intent, text: 'Everything due today is already done, so rest easy. 🌙', followUps: follow };
+      const list = open.slice(0, 4).map((h) => `${h.emoji} ${h.name}: ${h.tinyVersion ? lower(h.tinyVersion) : 'any two-minute step'}`).join('\n');
+      return { intent, text: `Low-energy day? Shrink it, don't skip it. Here's the tiny version of what's left:\n\n${list}\n\nLog one from its ⋯ menu and your streak stays safe.`, followUps: follow };
     }
     default:
       return { intent: 'unknown', text: "I'm not sure about that one yet. I'm a small, offline coach — try asking about your best habit, last week, streaks or when you tend to skip.", followUps: follow };

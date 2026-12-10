@@ -191,3 +191,21 @@ describe('tiny versions', () => {
     expect(generateInsights({ data, today: TODAY }).find((i) => i.rule === 'never-miss-twice')?.message).toContain('(read one page)');
   });
 });
+
+describe('coach: tiny versions', () => {
+  it('detects low-energy questions', () => {
+    expect(detectIntent("I'm too tired today")).toBe('tiny');
+    expect(detectIntent("what's the tiny version of reading?")).toBe('tiny');
+  });
+  it('names a habit’s tiny version, or lists them for what is left today', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', startDate: '2024-06-01', tinyVersion: 'Read one page.' });
+    const b = makeHabit({ id: 'b', name: 'Walk', startDate: '2024-06-01' });
+    const data = withHabits([a, b], {});
+    expect(askCoach('tiny version of read', data, TODAY).text).toContain('“read one page”');
+    const list = askCoach('too tired today', data, TODAY).text;
+    expect(list).toContain('Read: read one page');
+    expect(list).toContain('Walk: any two-minute step');
+    const done = withHabits([a, b], mapOf(ci('a', TODAY), ci('b', TODAY)));
+    expect(askCoach('too tired', done, TODAY).text).toContain('already done');
+  });
+});
