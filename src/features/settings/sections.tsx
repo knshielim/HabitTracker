@@ -8,6 +8,7 @@ import { Field, Input, Select } from '@/components/ui/input';
 import { Avatar } from '@/components/ui/misc';
 import { ProgressBar } from '@/components/ui/progress';
 import { Segmented } from '@/components/ui/segmented';
+import { badgeSupported } from '@/lib/appBadge';
 import { sounds } from '@/lib/feedback';
 import { toast } from '@/lib/toast';
 import type { Settings, ThemePref } from '@/lib/types';
@@ -239,6 +240,13 @@ export function RemindersSection() {
           </p>
         )}
       </ToggleRow>
+      <Divider />
+      <ToggleRow
+        label="Habits-left badge"
+        description={badgeSupported() ? 'When Sprig is installed, its app icon shows how many habits are left today and clears once you’re done.' : 'When Sprig is installed as an app, its icon can show how many habits are left today. This browser doesn’t support icon badges yet.'}
+        checked={s.appBadge !== false}
+        onCheckedChange={(appBadge) => updateSettings({ appBadge })}
+      />
       <Divider />
       <ToggleRow label="Check-off sounds" description="A soft chime when you complete a habit." checked={s.sounds} onCheckedChange={(sounds) => updateSettings({ sounds })}>
         <Button variant="secondary" size="sm" className="mt-2" onClick={() => sounds.check()}>
