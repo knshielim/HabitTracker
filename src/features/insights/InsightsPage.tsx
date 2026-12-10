@@ -1,7 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { CalendarCheck, CheckCircle2, Download, Flame, Link2, Plus, Sparkles, Target, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
+import { Download, Flame, Link2, Plus, Sparkles, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { EmptyState } from '@/components/EmptyState';
+import { FlameBloomDoodle, SproutDoodle, SunDoodle, WateringCanDoodle } from '@/components/Doodles';
+import { SeedPacket } from '@/components/SeedPacket';
 import { HabitIcon } from '@/components/HabitIcon';
 import { ChartIllustration } from '@/components/Illustrations';
 import { InsightCard } from '@/components/InsightCard';
@@ -207,27 +209,13 @@ function InsightGrid({ items }: { items: Insight[] }) {
 }
 
 /* ---------------- KPIs ---------------- */
-function Kpi({ icon, color, label, value, sub }: { icon: ReactNode; color: string; label: string; value: ReactNode; sub?: ReactNode }) {
-  return (
-    <Card className="flex flex-col items-start gap-2 p-4 sm:flex-row sm:items-center sm:gap-3">
-      <IconChip color={color} className="hidden sm:inline-grid">{icon}</IconChip>
-      <IconChip color={color} size="sm" className="sm:hidden">{icon}</IconChip>
-      <div className="min-w-0">
-        <div className="text-xs font-medium leading-tight text-fg-muted sm:truncate">{label}</div>
-        <div className="font-display text-xl font-bold leading-tight text-fg sm:text-2xl">{value}</div>
-        {sub && <div className="text-xs leading-snug text-fg-subtle sm:truncate">{sub}</div>}
-      </div>
-    </Card>
-  );
-}
-
 function Kpis({ view, rangeLong }: { view: InsightsView; rangeLong: string }) {
   return (
     <section aria-label="Key stats" className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-      <Kpi icon={<Target />} color="rgb(var(--primary))" label="Completion rate" value={<CountUp value={view.rate} suffix="%" />} sub={`${view.done}/${view.due} in ${rangeLong}`} />
-      <Kpi icon={<CheckCircle2 />} color="rgb(var(--success))" label="Total check-ins" value={<CountUp value={view.checkIns} />} sub={rangeLong} />
-      <Kpi icon={<Flame />} color="rgb(var(--warning))" label="Show-up streak" value={plural(view.showUp.current, 'day')} sub={`Best: ${plural(view.showUp.best, 'day')}`} />
-      <Kpi icon={<CalendarCheck />} color="rgb(var(--info))" label="Best weekday" value={view.bestWeekday?.long ?? '—'} sub={view.bestWeekday ? `${view.bestWeekday.rate}% completion` : 'Not enough data yet'} />
+      <SeedPacket doodle={<SunDoodle />} tone="sun" label="Completion rate" value={<CountUp value={view.rate} suffix="%" />} sub={`${view.done}/${view.due} in ${rangeLong}`} />
+      <SeedPacket doodle={<SproutDoodle />} tone="leaf" label="Total check-ins" value={<CountUp value={view.checkIns} />} sub={rangeLong} />
+      <SeedPacket doodle={<FlameBloomDoodle />} tone="flame" tilt="rotate-6" label="Show-up streak" value={plural(view.showUp.current, 'day')} sub={`Best: ${plural(view.showUp.best, 'day')}`} />
+      <SeedPacket doodle={<WateringCanDoodle />} tone="pond" label="Best weekday" value={<span className="block truncate text-[1.4rem] sm:text-[1.9rem]">{view.bestWeekday?.long ?? '—'}</span>} sub={view.bestWeekday ? `${view.bestWeekday.rate}% completion` : 'Not enough data yet'} />
     </section>
   );
 }
