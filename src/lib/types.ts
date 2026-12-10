@@ -81,7 +81,7 @@ export type HabitColor =
   | 'lime';
 
 export type ThemePref = 'light' | 'dark' | 'system';
-export type Accent = 'iris' | 'leaf' | 'ocean' | 'sunset' | 'rose' | 'teal';
+export type Accent = 'fern' | 'iris' | 'leaf' | 'ocean' | 'sunset' | 'rose' | 'teal';
 
 export interface AiSettings {
   enabled: boolean;

@@ -35,9 +35,9 @@ describe('Onboarding', () => {
     // Preferences apply live.
     await screen.findByRole('heading', { name: /make it feel like yours/i });
     await user.click(screen.getByRole('radio', { name: 'Sunday' }));
-    await user.click(screen.getByRole('radio', { name: /leaf/i }));
+    await user.click(screen.getByRole('radio', { name: /pond/i }));
     expect(active().profile.settings.weekStart).toBe(0);
-    expect(active().profile.settings.accent).toBe('leaf');
+    expect(active().profile.settings.accent).toBe('ocean');
     await user.click(screen.getByRole('button', { name: /continue/i }));
 
     await screen.findByRole('heading', { name: /pick a few starting habits/i });

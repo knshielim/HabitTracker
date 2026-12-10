@@ -81,7 +81,7 @@ function TokenPanels() {
   // Force the light palette (the app may be in dark mode) by inlining the :root tokens.
   const lightVars = useMemo(() => {
     void tick;
-    return { ...readRuleVars(':root'), ...(accent !== 'iris' ? readRuleVars(`[data-accent='${accent}']`) : {}) } as CSSProperties;
+    return { ...readRuleVars(':root'), ...(accent !== 'fern' && accent !== 'leaf' ? readRuleVars(`[data-accent='${accent}']`) : {}) } as CSSProperties;
   }, [accent, tick]);
 
   useEffect(() => {
@@ -94,7 +94,7 @@ function TokenPanels() {
     <div
       ref={mode === 'light' ? setLightEl : setDarkEl}
       className={cn('rounded-lg border border-border bg-bg p-4 text-fg sm:p-5', mode === 'dark' && 'dark')}
-      data-accent={mode === 'dark' && accent !== 'iris' ? accent : undefined}
+      data-accent={mode === 'dark' && accent !== 'fern' && accent !== 'leaf' ? accent : undefined}
       style={mode === 'light' ? { ...lightVars, colorScheme: 'light' } : { colorScheme: 'dark' }}
     >
       <p className="mb-4 flex items-center gap-2 text-sm font-semibold">
@@ -358,7 +358,7 @@ export default function DesignPage() {
                   </span>
                   <span className="block px-3 py-2">
                     <span className="block text-sm font-semibold">
-                      {a.label} {a.id === 'iris' && <span className="text-2xs font-medium text-fg-muted">(default)</span>}
+                      {a.label} {a.id === 'fern' && <span className="text-2xs font-medium text-fg-muted">(default)</span>}
                     </span>
                     <code className="text-2xs text-fg-muted">
                       {a.swatch} / {a.dark}

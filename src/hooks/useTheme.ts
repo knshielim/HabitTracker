@@ -20,7 +20,7 @@ export function useApplyTheme() {
   useEffect(() => {
     const el = document.documentElement;
     el.classList.toggle('dark', dark);
-    if (accent === 'iris') delete el.dataset.accent;
+    if (accent === 'fern' || accent === 'leaf') delete el.dataset.accent;
     else el.dataset.accent = accent;
     try {
       localStorage.setItem('sprig-theme', theme);
