@@ -152,7 +152,7 @@ export default function HabitsPage() {
 
   return (
     <div>
-      <PageHeader title="Habits" subtitle={`${counts.active} active${counts.paused ? ` · ${counts.paused} paused` : ''}${counts.archived ? ` · ${counts.archived} archived` : ''}`} actions={<Button onClick={() => openEditor()}><Plus /> {t.actions.newHabit}</Button>} />
+      <PageHeader title={t.pages.habits.title} subtitle={t.pages.habits.subtitle(counts)} actions={<Button onClick={() => openEditor()}><Plus /> {t.actions.newHabit}</Button>} />
 
       {params.get('focus') && (
         <Card className="mb-5 flex flex-col gap-3 border-primary/30 bg-primary-soft p-4 sm:flex-row sm:items-center">

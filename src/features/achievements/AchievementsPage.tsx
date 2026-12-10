@@ -28,6 +28,7 @@ import { formatDate, toKey } from '@/lib/date';
 import { confetti, sounds } from '@/lib/feedback';
 import { cn } from '@/lib/utils';
 import { useData } from '@/store/store';
+import { t } from '@/lib/i18n/en';
 
 type Filter = 'all' | 'unlocked' | 'progress' | 'locked';
 
@@ -137,9 +138,9 @@ export default function AchievementsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Rewards"
-        title="Achievements"
-        subtitle="Every badge here is a small story of you showing up."
+        eyebrow={t.pages.achievements.eyebrow}
+        title={t.pages.achievements.title}
+        subtitle={t.pages.achievements.subtitle}
       />
 
       <div className="grid gap-4 xl:grid-cols-3">

@@ -23,6 +23,7 @@ import { selectActive, useData, useStore } from '@/store/store';
 import { useUI } from '@/store/ui';
 import { CHALLENGE_LENGTHS, challengeName, challengeProgress } from './challengeProgress';
 import { PathLegend, ProgressPath } from './ProgressPath';
+import { t } from '@/lib/i18n/en';
 
 export default function ChallengesPage() {
   const data = useData();
@@ -47,9 +48,9 @@ export default function ChallengesPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Commit"
-        title="Challenges"
-        subtitle="Pick a habit and a length, then walk the trail one day at a time."
+        eyebrow={t.pages.challenges.eyebrow}
+        title={t.pages.challenges.title}
+        subtitle={t.pages.challenges.subtitle}
         actions={
           <Button onClick={() => setStartOpen(true)} disabled={!available.length}>
             <Plus aria-hidden /> Start a challenge

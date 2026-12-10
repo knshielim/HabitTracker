@@ -29,6 +29,7 @@ import {
   type TimelineKind,
   type TimelineRow,
 } from './timeline';
+import { t } from '@/lib/i18n/en';
 
 export const VIRTUALIZE_AFTER = 200;
 
@@ -68,9 +69,9 @@ export default function JournalPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Reflect"
-        title="Journal"
-        subtitle="Your notes, check-in thoughts and weekly reviews, all in one gentle timeline."
+        eyebrow={t.pages.journal.eyebrow}
+        title={t.pages.journal.title}
+        subtitle={t.pages.journal.subtitle}
         actions={
           <>
             <Button variant="secondary" onClick={() => useUI.getState().set({ review: true })}>

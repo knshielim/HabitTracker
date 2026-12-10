@@ -14,6 +14,7 @@ import { MonthView } from './MonthView';
 import { YearInPixels } from './YearInPixels';
 import { YearView } from './YearView';
 import { useUI } from '@/store/ui';
+import { t } from '@/lib/i18n/en';
 
 type View = 'month' | 'year' | 'pixels';
 const VIEWS: View[] = ['month', 'year', 'pixels'];
@@ -46,8 +47,8 @@ export default function CalendarPage() {
   return (
     <div>
       <PageHeader
-        title="Calendar"
-        subtitle="See your progress day by day, fill in past days and spot your patterns."
+        title={t.pages.calendar.title}
+        subtitle={t.pages.calendar.subtitle}
         actions={
           <>
             <Button variant="secondary" onClick={() => useUI.getState().set({ breakDialog: true })}>
