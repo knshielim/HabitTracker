@@ -5,6 +5,7 @@ import type { ProfileData } from '@/lib/types';
 import { downloadFile } from '@/lib/utils';
 import { migrate, SCHEMA_VERSION, type PersistedRoot } from '@/store/migrations';
 import { todayKey } from '@/lib/date';
+import { markBackedUp } from '@/lib/backup';
 
 export function buildExport(root: PersistedRoot, opts: { stripKeys?: boolean } = { stripKeys: true }) {
   const clone: PersistedRoot = JSON.parse(JSON.stringify({ activeProfileId: root.activeProfileId, profiles: root.profiles }));
@@ -14,6 +15,7 @@ export function buildExport(root: PersistedRoot, opts: { stripKeys?: boolean } =
 
 export function exportJSON(root: PersistedRoot) {
   downloadFile(`sprig-backup-${todayKey()}.json`, JSON.stringify(buildExport(root), null, 2));
+  markBackedUp();
 }
 
 const csvCell = (v: unknown) => {
