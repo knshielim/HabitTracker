@@ -67,6 +67,8 @@ describe('companion', () => {
   it('describes its mood', () => {
     expect(companionMood(1, 0)).toMatch(/droopy/);
     expect(companionMood(0.35, 0)).toMatch(/misses/);
+    expect(companionMood(0, 60, 1)).toMatch(/small step/);
+    expect(companionMood(0, 100, 1)).toMatch(/glowing/);
     expect(companionMood(0, 100)).toMatch(/glowing/);
     expect(companionMood(0, 60)).toMatch(/sunshine/);
     expect(companionMood(0, 0)).toMatch(/ready/);

@@ -65,4 +65,4 @@ Critique after re-shoot: the Insights page finally reads as part of the garden, 
 ## Still open (next rounds)
 
 - On mobile, the Insights KPI seed packets could use the tilt/stagger rhythm from the dashboard.
-- Pip could react (a small sway) when a tiny version is logged.
+- ~~Pip could react when a tiny version is logged.~~ Done in run 5: Pip's line changes to "loves a small step".
