@@ -30,20 +30,20 @@ test('onboarding → demo → every page → habit CRUD → export', async ({ pa
   await page.getByLabel('Habit name').fill('Stretch daily');
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /^next/i }).click();
   await page.getByRole('button', { name: /create habit/i }).click();
-  await expect(page.getByRole('link', { name: 'Stretch daily' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Stretch daily', exact: true })).toBeVisible();
 
   // Edit it
   await page.getByRole('button', { name: 'Actions for Stretch daily' }).click();
   await page.getByRole('menuitem', { name: 'Edit' }).click();
   await page.getByLabel('Habit name').fill('Stretch every morning');
   await page.getByRole('button', { name: /save now/i }).click();
-  await expect(page.getByRole('link', { name: 'Stretch every morning' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Stretch every morning', exact: true })).toBeVisible();
 
   // Delete it (with undo available)
   await page.getByRole('button', { name: 'Actions for Stretch every morning' }).click();
   await page.getByRole('menuitem', { name: /delete/i }).click();
   await page.getByRole('button', { name: 'Delete habit' }).click();
-  await expect(page.getByRole('link', { name: 'Stretch every morning' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Stretch every morning/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Undo' }).first()).toBeVisible();
 
   // Check off a habit on the dashboard
