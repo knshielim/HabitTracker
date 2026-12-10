@@ -52,6 +52,12 @@ test('onboarding → demo → every page → habit CRUD → export', async ({ pa
   await box.click();
   await expect(page.getByRole('checkbox', { name: /uncheck meditate/i }).first()).toBeChecked();
 
+  // Low-energy day: log the tiny version of Journal from its row menu
+  await page.getByRole('button', { name: 'More actions for Journal' }).first().click();
+  await page.getByRole('menuitem', { name: /tiny version: write one sentence/i }).click();
+  await expect(page.getByRole('checkbox', { name: /uncheck journal/i }).first()).toBeChecked();
+  await expect(page.getByText('Tiny version done 🌱').first()).toBeVisible();
+
   // Export
   await page.goto('./#/settings');
   const download = page.waitForEvent('download');
