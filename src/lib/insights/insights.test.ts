@@ -209,3 +209,25 @@ describe('coach: tiny versions', () => {
     expect(askCoach('too tired', done, TODAY).text).toContain('already done');
   });
 });
+
+describe('coach: coming back', () => {
+  it('detects restart questions', () => {
+    expect(detectIntent('I fell off, how do I restart?')).toBe('comeback');
+    expect(detectIntent("I've been away for a while")).toBe('comeback');
+    expect(detectIntent('lost my streak')).toBe('comeback');
+    expect(detectIntent('going away next week')).toBe('break');
+  });
+  it('welcomes you back after a quiet stretch and names an easy first habit', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', startDate: '2024-05-01', tinyVersion: 'Read one page.' });
+    const data = withHabits([a], mapOf(...doneOn('a', rangeKeys('2024-05-20', '2024-06-05'))));
+    const text = askCoach('I fell off', data, TODAY).text;
+    expect(text).toContain('away 4 days');
+    expect(text).toContain('Count them as rest');
+    expect(text).toContain('“read one page”');
+  });
+  it('still encourages a restart without a long gap', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', startDate: '2024-05-01' });
+    const data = withHabits([a], mapOf(...doneOn('a', ['2024-06-08'])));
+    expect(askCoach('how do I start again?', data, TODAY).text).toContain('just do one thing today');
+  });
+});
