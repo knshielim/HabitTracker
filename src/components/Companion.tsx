@@ -6,8 +6,8 @@ import type { CompanionStage } from '@/lib/gamification/companion';
  * with XP and droops (never dies) with inactivity. `wilt` is 0–1.
  */
 export function Companion({ stage, wilt = 0, size = 160, className, label }: { stage: CompanionStage; wilt?: number; size?: number; className?: string; label?: string }) {
-  const leaf = `color-mix(in srgb, #34c77b ${100 - wilt * 45}%, #a3a37a)`;
-  const leafLight = `color-mix(in srgb, #6ee7a0 ${100 - wilt * 45}%, #c9c39a)`;
+  const leaf = `color-mix(in srgb, #56A163 ${100 - wilt * 45}%, #a3a37a)`;
+  const leafLight = `color-mix(in srgb, #9BD69A ${100 - wilt * 45}%, #c9c39a)`;
   const droop = wilt * 28; // degrees
   const stemH = [6, 22, 34, 46, 56, 62][stage];
   const top = 112 - stemH;
@@ -55,8 +55,8 @@ export function Companion({ stage, wilt = 0, size = 160, className, label }: { s
         )}
       </g>
       {/* pot */}
-      <path d="M50 112h60l-7 36H57z" fill="rgb(var(--primary))" />
-      <rect x="45" y="104" width="70" height="13" rx="6" fill="rgb(var(--primary))" />
+      <path d="M50 112h60l-7 36H57z" fill="rgb(var(--clay))" />
+      <rect x="45" y="104" width="70" height="13" rx="6" fill="rgb(var(--clay))" />
       <rect x="45" y="104" width="70" height="5" rx="2.5" fill="#fff" opacity=".18" />
       {/* face */}
       <g fill="#fff">
