@@ -1,5 +1,17 @@
 import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, BarChart3, Check, Database, Flame, Monitor, Moon, ShieldCheck, Sprout, Sun } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BarChart3,
+  Check,
+  Database,
+  Flame,
+  Monitor,
+  Moon,
+  ShieldCheck,
+  Sprout,
+  Sun,
+} from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Hills, SeedlingsDoodle, SunDoodle } from '@/components/Doodles';
 import { HabitIcon } from '@/components/HabitIcon';
@@ -22,17 +34,33 @@ const MAX_HABITS = 6;
 const POPULAR = TEMPLATES.filter((t) => t.popular);
 
 const VALUE_PROPS = [
-  { icon: ShieldCheck, title: 'Private & offline', body: 'No account, no servers. Your data never leaves this device.' },
-  { icon: Flame, title: 'Streaks without guilt', body: 'Rest days and streak freezes keep a bad day from erasing your progress.' },
-  { icon: BarChart3, title: 'Smart insights', body: 'Spot your best days and times, and get gentle tips that actually help.' },
+  {
+    icon: ShieldCheck,
+    title: 'Private & offline',
+    body: 'No account, no servers. Your data never leaves this device.',
+  },
+  {
+    icon: Flame,
+    title: 'Streaks without guilt',
+    body: 'Rest days and streak freezes keep a bad day from erasing your progress.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Smart insights',
+    body: 'Spot your best days and times, and get gentle tips that actually help.',
+  },
 ];
 
 function Blobs() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       {/* A garden horizon: sun (or moon) and rolling hills, instead of gradient blobs */}
-      <SunDoodle className="absolute right-[8%] top-[10%] size-20 animate-sway opacity-90 dark:hidden" />
-      <svg viewBox="0 0 40 40" className="absolute right-[8%] top-[10%] hidden size-14 dark:block">
+      {/* On phones the sun tucks into the header gap so it never sits on a heading */}
+      <SunDoodle className="absolute left-1/2 top-2 size-11 -translate-x-1/2 animate-sway opacity-90 dark:hidden sm:left-auto sm:right-[8%] sm:top-[10%] sm:size-20 sm:translate-x-0" />
+      <svg
+        viewBox="0 0 40 40"
+        className="absolute left-1/2 top-3 hidden size-8 -translate-x-1/2 dark:block sm:left-auto sm:right-[8%] sm:top-[10%] sm:size-14 sm:translate-x-0"
+      >
         <path d="M26 6a15 15 0 1 0 9 22A12 12 0 0 1 26 6Z" fill="rgb(var(--sun))" />
       </svg>
       <Hills className="absolute inset-x-0 bottom-0 h-[18vh] w-full" />
@@ -41,10 +69,22 @@ function Blobs() {
   );
 }
 
-function StepHeading({ children, sub, headingRef }: { children: ReactNode; sub?: ReactNode; headingRef: React.RefObject<HTMLHeadingElement> }) {
+function StepHeading({
+  children,
+  sub,
+  headingRef,
+}: {
+  children: ReactNode;
+  sub?: ReactNode;
+  headingRef: React.RefObject<HTMLHeadingElement>;
+}) {
   return (
     <div className="mb-6 text-center">
-      <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold tracking-tight outline-none sm:text-3xl">
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="font-display text-2xl font-bold tracking-tight outline-none sm:text-3xl"
+      >
         {children}
       </h1>
       {sub && <p className="mx-auto mt-2 max-w-md text-sm text-fg-muted sm:text-base">{sub}</p>}
@@ -86,9 +126,23 @@ export default function Onboarding() {
 
   const finish = (demo: boolean) => {
     const finalName = name.trim() || 'Friend';
-    completeOnboarding({ name: finalName, avatar, weekStart: settings.weekStart, accent: settings.accent, templateIds: demo ? undefined : picked, demo });
+    completeOnboarding({
+      name: finalName,
+      avatar,
+      weekStart: settings.weekStart,
+      accent: settings.accent,
+      templateIds: demo ? undefined : picked,
+      demo,
+    });
     void confetti('big');
-    toast({ title: `Welcome to Sprig, ${finalName}!`, emoji: '🌱', description: demo ? 'Demo data loaded — explore every screen.' : 'Your garden is planted. Check off your first habit today.', tone: 'celebrate' });
+    toast({
+      title: `Welcome to Sprig, ${finalName}!`,
+      emoji: '🌱',
+      description: demo
+        ? 'Demo data loaded — explore every screen.'
+        : 'Your garden is planted. Check off your first habit today.',
+      tone: 'celebrate',
+    });
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -101,7 +155,13 @@ export default function Onboarding() {
   };
 
   const toggle = (id: string) =>
-    setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= MAX_HABITS ? cur : [...cur, id]));
+    setPicked((cur) =>
+      cur.includes(id)
+        ? cur.filter((x) => x !== id)
+        : cur.length >= MAX_HABITS
+          ? cur
+          : [...cur, id],
+    );
 
   const variants = reduce
     ? { enter: { opacity: 0 }, center: { opacity: 1 }, exit: { opacity: 0 } }
@@ -120,14 +180,27 @@ export default function Onboarding() {
             <Logomark size={28} />
             <span className="font-display text-lg font-bold tracking-tight">sprig</span>
           </span>
-          <ol className="flex items-center gap-2" aria-label={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`}>
+          <ol
+            className="flex items-center gap-2"
+            aria-label={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`}
+          >
             {STEPS.map((s, i) => (
               <li key={s} aria-current={i === step ? 'step' : undefined}>
                 <span className="sr-only">
                   {s}
                   {i < step ? ' (done)' : ''}
                 </span>
-                <span aria-hidden className={cn('block h-2 rounded-full transition-all duration-base', i === step ? 'w-6 bg-primary' : i < step ? 'w-2 bg-primary/60' : 'w-2 bg-surface-3')} />
+                <span
+                  aria-hidden
+                  className={cn(
+                    'block h-2 rounded-full transition-all duration-base',
+                    i === step
+                      ? 'w-6 bg-primary'
+                      : i < step
+                        ? 'w-2 bg-primary/60'
+                        : 'w-2 bg-surface-3',
+                  )}
+                />
               </li>
             ))}
           </ol>
@@ -135,10 +208,23 @@ export default function Onboarding() {
 
         <main className="flex flex-1 flex-col justify-center py-8">
           <AnimatePresence mode="wait" custom={dir} initial={false}>
-            <motion.div key={step} custom={dir} variants={variants} initial="enter" animate="center" exit="exit" transition={{ duration: reduce ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.div
+              key={step}
+              custom={dir}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: reduce ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
               {step === 0 && (
                 <div className="text-center">
-                  <motion.div className="mx-auto mb-6 w-fit" initial={reduce ? false : { scale: 0.6, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 16 }}>
+                  <motion.div
+                    className="mx-auto mb-6 w-fit"
+                    initial={reduce ? false : { scale: 0.6, rotate: -8 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+                  >
                     <Logomark size={96} className="drop-shadow-xl" />
                   </motion.div>
                   <StepHeading headingRef={headingRef} sub="Tiny habits. Real growth.">
@@ -147,7 +233,10 @@ export default function Onboarding() {
                   <ul className="grid gap-3 text-left sm:grid-cols-3">
                     {VALUE_PROPS.map((v) => (
                       <li key={v.title} className="card p-4">
-                        <span className="mb-3 grid size-9 place-items-center rounded-lg bg-primary-soft text-primary" aria-hidden>
+                        <span
+                          className="mb-3 grid size-9 place-items-center rounded-lg bg-primary-soft text-primary"
+                          aria-hidden
+                        >
                           <v.icon className="size-[18px]" />
                         </span>
                         <p className="text-sm font-semibold">{v.title}</p>
@@ -160,15 +249,30 @@ export default function Onboarding() {
 
               {step === 1 && (
                 <div>
-                  <StepHeading headingRef={headingRef} sub="Just a first name or nickname — it stays on this device.">
+                  <StepHeading
+                    headingRef={headingRef}
+                    sub="Just a first name or nickname — it stays on this device."
+                  >
                     What should we call you?
                   </StepHeading>
                   <div className="card mx-auto max-w-md space-y-5 p-5">
                     <div className="flex justify-center">
                       <Avatar name={name || 'Friend'} avatar={avatar} size={72} />
                     </div>
-                    <Field label="Your name" hint="Optional — we’ll call you “Friend” if you skip it.">
-                      {(p) => <Input {...p} value={name} maxLength={40} placeholder="Friend" autoComplete="given-name" onChange={(e) => setName(e.target.value)} />}
+                    <Field
+                      label="Your name"
+                      hint="Optional — we’ll call you “Friend” if you skip it."
+                    >
+                      {(p) => (
+                        <Input
+                          {...p}
+                          value={name}
+                          maxLength={40}
+                          placeholder="Friend"
+                          autoComplete="given-name"
+                          onChange={(e) => setName(e.target.value)}
+                        />
+                      )}
                     </Field>
                     <div className="space-y-2">
                       <p className="text-sm font-medium">Pick an avatar</p>
@@ -180,7 +284,10 @@ export default function Onboarding() {
 
               {step === 2 && (
                 <div>
-                  <StepHeading headingRef={headingRef} sub="You can change all of this later in Settings.">
+                  <StepHeading
+                    headingRef={headingRef}
+                    sub="You can change all of this later in Settings."
+                  >
                     Make it feel like yours
                   </StepHeading>
                   <div className="card mx-auto max-w-lg space-y-6 p-5">
@@ -198,7 +305,10 @@ export default function Onboarding() {
                     </div>
                     <div className="space-y-2">
                       <p className="text-sm font-medium">Accent colour</p>
-                      <AccentPicker value={settings.accent} onChange={(accent) => updateSettings({ accent })} />
+                      <AccentPicker
+                        value={settings.accent}
+                        onChange={(accent) => updateSettings({ accent })}
+                      />
                     </div>
                     <div className="space-y-2">
                       <p className="text-sm font-medium">Theme</p>
@@ -219,7 +329,10 @@ export default function Onboarding() {
 
               {step === 3 && (
                 <div>
-                  <StepHeading headingRef={headingRef} sub={`Start small — pick up to ${MAX_HABITS}. You can add, edit or remove habits any time.`}>
+                  <StepHeading
+                    headingRef={headingRef}
+                    sub={`Start small — pick up to ${MAX_HABITS}. You can add, edit or remove habits any time.`}
+                  >
                     Pick a few starting habits
                   </StepHeading>
                   <ul className="grid gap-2.5 sm:grid-cols-2" aria-label="Habit templates">
@@ -236,8 +349,11 @@ export default function Onboarding() {
                             onClick={() => toggle(t.id)}
                             className={cn(
                               'flex w-full items-center gap-3 rounded-lg border bg-surface p-3 text-left shadow-xs transition-all',
-                              on ? 'border-primary ring-2 ring-primary/20' : 'border-border hover:-translate-y-0.5 hover:shadow-lift',
-                              full && 'cursor-not-allowed opacity-50 hover:translate-y-0 hover:shadow-xs',
+                              on
+                                ? 'border-primary ring-2 ring-primary/20'
+                                : 'border-border hover:-translate-y-0.5 hover:shadow-lift',
+                              full &&
+                                'cursor-not-allowed opacity-50 hover:translate-y-0 hover:shadow-xs',
                             )}
                           >
                             <HabitIcon emoji={t.emoji} color={t.color} />
@@ -248,7 +364,13 @@ export default function Onboarding() {
                                 {t.target ? ` · ${t.target} ${t.unit ?? ''}` : ''}
                               </span>
                             </span>
-                            <span className={cn('grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors', on ? 'border-primary bg-primary text-primary-fg' : 'border-border')} aria-hidden>
+                            <span
+                              className={cn(
+                                'grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors',
+                                on ? 'border-primary bg-primary text-primary-fg' : 'border-border',
+                              )}
+                              aria-hidden
+                            >
                               {on && <Check className="size-3.5" strokeWidth={3} />}
                             </span>
                           </button>
@@ -264,7 +386,10 @@ export default function Onboarding() {
 
               {step === 4 && (
                 <div>
-                  <StepHeading headingRef={headingRef} sub="Two ways to begin. Either way, you can change your mind later.">
+                  <StepHeading
+                    headingRef={headingRef}
+                    sub="Two ways to begin. Either way, you can change your mind later."
+                  >
                     {name.trim() ? `You’re all set, ${name.trim()}!` : 'You’re all set!'}
                   </StepHeading>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -273,13 +398,23 @@ export default function Onboarding() {
                       onClick={() => finish(true)}
                       className="card group flex flex-col items-start gap-3 p-5 text-left transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-lift"
                     >
-                      <span className="grid size-11 place-items-center rounded-xl bg-primary-soft text-primary" aria-hidden>
+                      <span
+                        className="grid size-11 place-items-center rounded-xl bg-primary-soft text-primary"
+                        aria-hidden
+                      >
                         <Database className="size-5" />
                       </span>
                       <span className="font-display text-lg font-semibold">Load demo data</span>
-                      <span className="text-sm text-fg-muted">90 days of realistic history so every screen comes alive — you can reset it any time in Settings.</span>
+                      <span className="text-sm text-fg-muted">
+                        90 days of realistic history so every screen comes alive — you can reset it
+                        any time in Settings.
+                      </span>
                       <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                        Explore Sprig <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                        Explore Sprig{' '}
+                        <ArrowRight
+                          className="size-4 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden
+                        />
                       </span>
                     </button>
                     <button
@@ -287,7 +422,10 @@ export default function Onboarding() {
                       onClick={() => finish(false)}
                       className="card group flex flex-col items-start gap-3 p-5 text-left transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-lift"
                     >
-                      <span className="grid size-11 place-items-center rounded-xl bg-success-soft text-success-strong" aria-hidden>
+                      <span
+                        className="grid size-11 place-items-center rounded-xl bg-success-soft text-success-strong"
+                        aria-hidden
+                      >
                         <Sprout className="size-5" />
                       </span>
                       <span className="font-display text-lg font-semibold">Start fresh</span>
@@ -297,7 +435,11 @@ export default function Onboarding() {
                           : 'Begin with a clean slate and add your own habits.'}
                       </span>
                       <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                        Plant my garden <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                        Plant my garden{' '}
+                        <ArrowRight
+                          className="size-4 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden
+                        />
                       </span>
                     </button>
                   </div>
@@ -317,7 +459,12 @@ export default function Onboarding() {
           )}
           {step < STEPS.length - 1 && (
             <Button size="lg" onClick={next}>
-              {step === 0 ? 'Get started' : step === 3 && !picked.length ? 'Skip for now' : 'Continue'} <ArrowRight aria-hidden />
+              {step === 0
+                ? 'Get started'
+                : step === 3 && !picked.length
+                  ? 'Skip for now'
+                  : 'Continue'}{' '}
+              <ArrowRight aria-hidden />
             </Button>
           )}
         </footer>
