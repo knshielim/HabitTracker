@@ -53,6 +53,7 @@ export function habitFromTemplate(t: HabitTemplate, order: number, startDate = t
     timeOfDay: t.timeOfDay,
     reminders: [],
     why: t.why,
+    tinyVersion: t.tinyVersion,
     startDate,
     order,
     status: 'active',
