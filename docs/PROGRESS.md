@@ -1,6 +1,6 @@
 # Progress — overnight build
 
-Branch: `claude/determined-wright-jnirst` (run 5), fast-forwarded from `…-j28s6o`; it contains all earlier run branches (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
+Branch: `claude/determined-wright-5ga4f7` (run 6), fast-forwarded from `…-jnirst`; it contains all earlier run branches (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
 
 ## Phases
 - [x] P0 Recon & setup — empty repo; Vite + React 18 + TS strict, Tailwind, ESLint/Prettier, Vitest, .gitignore
@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-jnirst` (run 5), fast-forwarded from `…-j28s
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 11 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 13 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,8 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 13 (run 6): new feature **Welcome back** (dashboard card after 3+ quiet days: rest the missed days, restart with a tiny win), a coach "I fell off" intent, unit + component + E2E/axe tests, README feature tour (Welcome back, Take a break), all screenshots refreshed, v1.4.0 changelog. Lighthouse (fresh start, mobile sim): 85/100/100/100.
+- Pass 12 (run 6): design review round 5 (Calendar, Journal, Challenges on a phone): tiny-version 🌱 in month cells and ½ on the print tracker, one-row Calendar header on phones, a day-panel summary that doesn't repeat itself, a Monthly Progress latest-point pill, lazy Recharts cards on the dashboard behind skeletons, and empty-state copy moved into `en.ts`.
 - Pass 11 (run 5): tiny versions on all 48 templates, a coach intent for low-energy days, Pip reacting to tiny versions, page headers moved to i18n, an E2E tiny-version step, the Achievements Pip/hills overlap fixed in dark mode, the mobile Insights tile no longer truncating, and every screenshot refreshed.
 - Pass 10 (run 5): new feature **Tiny versions**: a two-minute version per habit that still counts, with a row-menu action, editor field, detail-page count, a `tiny-saves` insight rule, demo data and CSV. Also v1.3.0 changelog.
 - Pass 9 (run 5): design review round 4 (DESIGN_REVIEW.md), covering garden-hue habit and mood colours, seed-note chart tooltips, Pip on the Achievements level card, no more down arrows on the weekly note, and a fixed report header in dark mode. **Perf:** framer-motion features are lazy-loaded via LazyMotion, so the entry chunk drops from 113 to 82 KB gzipped.
@@ -57,9 +59,9 @@ WILD
 - Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
 
 ## Next up (for the next run)
-1. Keisha: create `main` from `claude/determined-wright-jnirst` and enable Pages (see OVERNIGHT_REPORT.md)
-2. Design review round 5: walk Calendar, Journal and Challenges on mobile dark; check the day side panel with a tiny check-in (show the seedling there too)
-3. Show tiny check-ins in the Calendar day panel, month cells and print tracker (a small 🌱 marker)
-4. Add a Take-a-break screenshot (dialog + calendar palms) to the README feature tour
-5. Move the remaining inline copy (card titles and empty states inside pages) into `src/lib/i18n/en.ts`; page headers are done
-6. Split the Recharts chunk further (framer-motion is now lazy)
+1. Keisha: create `main` from `claude/determined-wright-5ga4f7` and enable Pages (see OVERNIGHT_REPORT.md)
+2. Move the remaining inline copy (card titles, dialog labels inside pages) into `src/lib/i18n/en.ts`; page headers and empty states are done
+3. Entry bundle: `src/data/demo.ts` and `templates.ts` sit in the entry chunk via the store; consider loading demo data on demand (`loadDemo` would become async, so update tests)
+4. Welcome back: after "Count them as rest", consider a short follow-up line with the restart suggestion (today the card closes and a toast confirms)
+5. Design review round 6: Settings and Habit detail on mobile dark; Insights at 1600px+
+6. Lighthouse Performance varies 85–91 on the fresh-start screen; look at framer-motion's eager `features` chunk (95 KB) and whether onboarding needs it on first paint
