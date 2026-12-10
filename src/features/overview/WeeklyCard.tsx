@@ -1,4 +1,4 @@
-import { Sprout, TrendingDown, TrendingUp } from 'lucide-react';
+import { Sprout, TrendingUp } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from 'recharts';
@@ -28,7 +28,8 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
   const prevAvg = avgOf(prev);
   const hasData = series.some((d) => !d.future && d.due > 0);
   const hadPrev = prev.some((d) => d.due > 0);
-  const up = hasData && avg >= prevAvg;
+  // The icon follows the note: positive notes get the up-arrow, everything else a sprout (no down-arrows: a dip is a fresh start).
+  const up = hasData && (avg >= 80 || (hadPrev && avg > prevAvg));
   const note = weeklyNote({ hasData, hadPrev, avg, prevAvg });
   const summary = series.map((d) => `${d.label} ${d.future ? 'upcoming' : `${d.rate}%`}`).join(', ');
 
@@ -78,7 +79,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
           <p className="num text-2xl font-semibold">{avg}%</p>
         </div>
         <p className={cn('inline-flex items-center gap-1 text-xs font-semibold', up ? 'text-success-strong' : 'text-fg-muted')}>
-          {up ? <TrendingUp className="size-4" aria-hidden /> : hasData ? <TrendingDown className="size-4" aria-hidden /> : <Sprout className="size-4" aria-hidden />} {note}
+          {up ? <TrendingUp className="size-4" aria-hidden /> : <Sprout className="size-4" aria-hidden />} {note}
         </p>
       </div>
     </Card>
