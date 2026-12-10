@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { Vine } from '@/components/Vine';
 import { Logomark } from '@/components/Logo';
 import { useApplyTheme } from '@/hooks/useTheme';
 import { selectActive, useStore } from '@/store/store';
@@ -57,8 +58,9 @@ function Splash() {
   return (
     <div className="grid min-h-dvh place-items-center" aria-busy="true" aria-label="Loading Sprig">
       <div className="flex flex-col items-center gap-4">
-        <Logomark size={56} className="animate-pulse" />
-        <p className="text-sm text-fg-muted">Watering your habits…</p>
+        <Logomark size={56} className="animate-sway" />
+        <Vine className="h-[16px] w-[120px]" />
+        <p className="font-display text-base text-fg-muted">Watering your habits…</p>
       </div>
     </div>
   );
