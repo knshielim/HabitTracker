@@ -58,7 +58,10 @@ export default function CalendarPage() {
               variant="secondary"
               onClick={() => navigate(`/print?month=${month.slice(0, 7)}`)}
             >
-              <Printer aria-hidden /> Print <span className="max-sm:hidden">monthly</span> tracker
+              <Printer aria-hidden />
+              <span>
+                Print <span className="max-sm:hidden">monthly </span>tracker
+              </span>
             </Button>
           </>
         }
