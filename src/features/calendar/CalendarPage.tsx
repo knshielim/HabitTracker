@@ -54,8 +54,11 @@ export default function CalendarPage() {
             <Button variant="secondary" onClick={() => useUI.getState().set({ breakDialog: true })}>
               <Palmtree aria-hidden /> Take a break
             </Button>
-            <Button variant="secondary" onClick={() => navigate(`/print?month=${month.slice(0, 7)}`)}>
-              <Printer aria-hidden /> Print monthly tracker
+            <Button
+              variant="secondary"
+              onClick={() => navigate(`/print?month=${month.slice(0, 7)}`)}
+            >
+              <Printer aria-hidden /> Print <span className="max-sm:hidden">monthly</span> tracker
             </Button>
           </>
         }
@@ -102,10 +105,23 @@ export default function CalendarPage() {
             />
           </TabsContent>
           <TabsContent value="year" className="focus-visible:outline-none">
-            <YearView habits={habits} checkIns={checkIns} today={today} weekStart={weekStart} onSelectDay={openDay} />
+            <YearView
+              habits={habits}
+              checkIns={checkIns}
+              today={today}
+              weekStart={weekStart}
+              onSelectDay={openDay}
+            />
           </TabsContent>
           <TabsContent value="pixels" className="focus-visible:outline-none">
-            <YearInPixels habits={habits} checkIns={checkIns} dayLogs={dayLogs} today={today} weekStart={weekStart} userName={profile.name} />
+            <YearInPixels
+              habits={habits}
+              checkIns={checkIns}
+              dayLogs={dayLogs}
+              today={today}
+              weekStart={weekStart}
+              userName={profile.name}
+            />
           </TabsContent>
         </Tabs>
       )}

@@ -52,11 +52,15 @@ describe('CalendarPage', () => {
   it('marks days with a tiny version in the cell label', () => {
     seed();
     const today = todayKey();
-    const habit = selectActive(useStore.getState()).habits.find((h) => h.status === 'active' && h.type !== 'quit')!;
+    const habit = selectActive(useStore.getState()).habits.find(
+      (h) => h.status === 'active' && h.type !== 'quit',
+    )!;
     useStore.getState().logTiny(habit.id, today);
     renderAt('/calendar');
     const grid = screen.getByRole('group', { name: /Days of/ });
-    expect(within(grid).getByRole('button', { name: /\(today\).*1 tiny version/ })).toBeInTheDocument();
+    expect(
+      within(grid).getByRole('button', { name: /\(today\).*1 tiny version/ }),
+    ).toBeInTheDocument();
   });
 
   it('switches to the year views', () => {
@@ -90,9 +94,13 @@ describe('PrintPage', () => {
   it('prints a half mark for tiny versions', () => {
     seed();
     const today = todayKey();
-    const habit = selectActive(useStore.getState()).habits.find((h) => h.status === 'active' && h.type !== 'quit')!;
+    const habit = selectActive(useStore.getState()).habits.find(
+      (h) => h.status === 'active' && h.type !== 'quit',
+    )!;
     useStore.getState().logTiny(habit.id, today);
     renderAt(`/print?month=${today.slice(0, 7)}`);
-    expect(screen.getByText(`${habit.name}, ${Number(today.slice(8))}: tiny version`)).toBeInTheDocument();
+    expect(
+      screen.getByText(`${habit.name}, ${Number(today.slice(8))}: tiny version`),
+    ).toBeInTheDocument();
   });
 });

@@ -66,3 +66,12 @@ Critique after re-shoot: the Insights page finally reads as part of the garden, 
 
 - ~~Mobile Insights seed packets.~~ Checked in run 5: they already share the dashboard's tilt; the completion subtitle no longer truncates.
 - ~~Pip could react when a tiny version is logged.~~ Done in run 5: Pip's line changes to "loves a small step".
+
+## Round 5 (run 6): Calendar, Journal and Challenges on a phone, dark and light
+
+Shot at 390×844 with a tiny version logged today.
+
+- **Calendar header:** "Take a break" and "Print monthly tracker" each took a full line on phones, pushing the month below the fold. The print button reads "Print tracker" under `sm`, so both share one row.
+- **Day panel summary** said the same thing twice ("3 of 6 done" / "3 of 6 habits (50%)"). The second line now adds something: how many are left today and a reminder that a tiny version counts; perfect days and past days get their own warm line.
+- **Tiny versions** now show up everywhere the day is shown: a 🌱 beside the mood in month cells (desktop; on phones it's in the cell's label to keep the 7-column grid calm), the day panel row ("Tiny version done 🌱"), and a ½ mark on the printed tracker with a matching legend.
+- *Checked and left as is:* Journal on mobile reads well, with clear month groups and tags that hold AA in dark mode. Challenges' trail keeps the habit's own colour, which is intended (it ties the path to the habit).
