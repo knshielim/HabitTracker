@@ -26,6 +26,9 @@ import { editorSchema, fromHabit, toHabitInput, toSchedule, type EditorValues } 
 
 const EMOJIS = ['✨', '💧', '🏃', '🏋️', '🧘', '📚', '📝', '🎯', '💻', '🎸', '🎨', '🌱', '🍎', '🥦', '🛌', '☀️', '🌙', '🦷', '💊', '🚶', '🚴', '🏊', '🤸', '🧠', '🗣️', '📵', '🚭', '🍬', '☕', '💰', '🐷', '📈', '🧹', '🍳', '📞', '💬', '❤️', '🙏', '🌳', '🎧', '✍️', '🧴', '🐶', '🪴', '⏰', '📖', '🎮', '🚫'];
 
+/** How many icons a phone shows before “More icons” (three rows at 360px). */
+const PHONE_ICONS = 17;
+
 const TYPES: { value: HabitType; label: string; desc: string; emoji: string }[] = [
   { value: 'boolean', label: 'Yes / No', desc: 'Did it or didn’t', emoji: '✅' },
   { value: 'count', label: 'Count', desc: 'e.g. 8 glasses', emoji: '🔢' },
@@ -49,6 +52,8 @@ export default function HabitEditor() {
   const template = editor.templateId ? TEMPLATES.find((t) => t.id === editor.templateId) : undefined;
   const defaults = useMemo(() => fromHabit(editing ?? template ?? {}, today), [editing, template, today]);
   const [step, setStep] = useState(0);
+  // Phones show the first rows of icons; the rest are a tap away so Colour and Next stay in reach.
+  const [allIcons, setAllIcons] = useState(false);
   const [dir, setDir] = useState(1);
   const form = useForm<EditorValues>({ resolver: zodResolver(editorSchema), defaultValues: defaults, mode: 'onTouched' });
   const { register, control, handleSubmit, trigger, setValue, formState } = form;
@@ -127,11 +132,16 @@ export default function HabitEditor() {
                       <fieldset>
                         <legend className="mb-2 text-sm font-medium">Icon</legend>
                         <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Emoji">
-                          {EMOJIS.map((e) => (
-                            <button key={e} type="button" role="radio" aria-checked={v.emoji === e} aria-label={e} onClick={() => setValue('emoji', e, { shouldDirty: true })} className={cn('grid size-9 place-items-center rounded-md text-lg transition hover:bg-surface-2', v.emoji === e && 'bg-primary-soft ring-2 ring-primary')}>
+                          {EMOJIS.map((e, i) => (
+                            <button key={e} type="button" role="radio" aria-checked={v.emoji === e} aria-label={e} onClick={() => setValue('emoji', e, { shouldDirty: true })} className={cn('grid size-9 place-items-center rounded-md text-lg transition hover:bg-surface-2', v.emoji === e && 'bg-primary-soft ring-2 ring-primary', i >= PHONE_ICONS && !allIcons && v.emoji !== e && 'max-sm:hidden')}>
                               {e}
                             </button>
                           ))}
+                          {!allIcons && (
+                            <button type="button" onClick={() => setAllIcons(true)} className="h-9 rounded-md border border-border px-2.5 text-xs font-medium text-fg-muted transition hover:bg-surface-2 hover:text-fg sm:hidden">
+                              More icons…
+                            </button>
+                          )}
                           <label className="flex h-9 items-center gap-1 rounded-md border border-dashed border-border px-2 text-xs text-fg-muted">
                             Other
                             <input aria-label="Custom emoji" maxLength={4} className="w-10 bg-transparent text-center text-lg outline-none" onChange={(e) => e.target.value && setValue('emoji', e.target.value)} />
@@ -237,6 +247,10 @@ export default function HabitEditor() {
                       <fieldset>
                         <legend className="mb-2 text-sm font-medium">Time of day</legend>
                         <Controller control={control} name="timeOfDay" render={({ field }) => <Segmented label="Time of day" value={field.value} onChange={field.onChange} options={TIME_KEYS.map((k) => ({ value: k, label: <><span aria-hidden>{TIMES_OF_DAY[k].emoji}</span><span className="hidden sm:inline">{TIMES_OF_DAY[k].label}</span></>, title: TIMES_OF_DAY[k].label }))} />} />
+                        {/* Phones show emoji-only options, so name the chosen one underneath. */}
+                        <p className="mt-1.5 text-xs text-fg-muted sm:hidden" aria-hidden>
+                          {TIMES_OF_DAY[v.timeOfDay ?? 'anytime'].label}
+                        </p>
                       </fieldset>
                       <div className="grid gap-4 sm:grid-cols-2">
                         <Field label="Start date" error={errors.startDate?.message}>
@@ -308,7 +322,7 @@ export default function HabitEditor() {
               </AnimatePresence>
             </div>
 
-            <div className="mt-6 flex items-center justify-between gap-2 border-t border-border pt-4">
+            <div className="sticky bottom-0 z-10 -mx-6 -mb-6 mt-6 flex items-center justify-between gap-2 border-t border-border bg-surface px-6 pb-6 pt-4 md:static md:mx-0 md:mb-0 md:bg-transparent md:px-0 md:pb-0">
               <Button variant="ghost" onClick={step === 0 ? close : back}>
                 {step === 0 ? 'Cancel' : <><ChevronLeft /> Back</>}
               </Button>
