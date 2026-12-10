@@ -2,6 +2,20 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.3.0] — 2026-12-10
+### Added
+- **Tiny versions:** each habit can have a two-minute version for low-energy days ("Read one page"). Log it from the row menu and it still counts toward the streak; it shows with a seedling, the detail page counts the days it saved, and a new insight rule celebrates tiny saves (or gently suggests a smaller target when the tiny version becomes the norm). Never-miss-twice nudges name the tiny version.
+- Pip visits the Level card on Achievements and shows when it grows next.
+
+### Changed
+- Chart tooltips are garden "seed notes" (sun-dashed border, sprout by the title).
+- Habit and mood colours are retuned to garden hues (Lavender, Fern, Terracotta, Pond, Petal, Eucalyptus, Marigold, Poppy, Forget-me-not, Moss). Ids are unchanged, so stored data is untouched. The weekly report reuses the same palette.
+- framer-motion's animation features load lazily, which cuts the entry chunk from 113 KB to 82 KB gzipped.
+
+### Fixed
+- The weekly note no longer pairs "Great consistency!" with a down arrow; dips get a sprout, never a down arrow.
+- The weekly report header stayed white-on-light-green in dark mode; it now uses fixed AA colours.
+
 ## [1.2.0] — 2026-12-10
 ### Changed
 - **Sunrise Garden restyle:** cream-paper palette with fern green, marigold and terracotta; a designed moonlit dark mode; Fraunces display type; leaf-shaped cards; pill buttons; custom focus rings and scrollbars.
