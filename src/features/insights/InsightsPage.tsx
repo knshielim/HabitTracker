@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import { Download, Flame, Link2, Plus, Sparkles, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { EmptyState } from '@/components/EmptyState';

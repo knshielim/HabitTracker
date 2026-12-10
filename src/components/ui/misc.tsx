@@ -1,4 +1,4 @@
-import { animate, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { initials } from '@/lib/defaults';
 import { cn } from '@/lib/utils';
@@ -34,13 +34,20 @@ export function CountUp({ value, suffix = '', className, duration = 0.8 }: { val
       prev.current = value;
       return;
     }
-    const ctrl = animate(prev.current, value, {
-      duration,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => (el.textContent = `${Math.round(v).toLocaleString()}${suffix}`),
-    });
+    // A tiny rAF tween (ease-out quint) instead of framer's animate(), so the
+    // animation engine can stay lazily loaded.
+    const from = prev.current;
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / (duration * 1000));
+      const v = from + (value - from) * (1 - Math.pow(1 - t, 5));
+      el.textContent = `${Math.round(v).toLocaleString()}${suffix}`;
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
     prev.current = value;
-    return () => ctrl.stop();
+    return () => cancelAnimationFrame(raf);
   }, [value, suffix, reduce, duration]);
   return (
     <span ref={ref} className={cn('tabular', className)}>
