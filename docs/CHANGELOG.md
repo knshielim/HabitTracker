@@ -11,7 +11,10 @@ All notable changes to Sprig. Format based on [Keep a Changelog](https://keepach
 
 ### Added
 - **The vine:** a hand-drawn signature under every page title that grows a leaf as today's habits get done.
-- Completed check-ins sprout a little leaf.
+- Completed check-ins sprout a little leaf, and Today's Habits shows a row of leaves that fill in.
+- **Your garden** on the Habits page: every active habit is a plant that grows from seed to bloom with its streak.
+- A *Signature* section on the Design System page (the vine, a seed packet and the doodles).
+- Garden-palette achievement badges, a garden onboarding horizon, a 404 illustration and a vine splash screen.
 - `docs/DESIGN_DIRECTION.md` and `docs/DESIGN_REVIEW.md`.
 
 ### Fixed

@@ -5,8 +5,8 @@ Good morning, Keisha! Here's what happened while you were asleep.
 ## TL;DR
 - **New this run: a full Sunrise Garden restyle**, with a cream-paper palette, Fraunces headings, leaf-shaped cards, a growing vine signature, seed-packet stats, Pip's window and a moonlit dark mode. Every feature and test still works.
 - **Built "Sprig"**, a complete, local-first habit tracker (React 18 + TypeScript strict + Vite + Tailwind). It recreates the reference dashboard with live data and adds calendar, insights, an offline AI coach, achievements, challenges, a journal, settings, onboarding and a design-system page.
-- **Quality:** 195 unit and component tests (91% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 91 · Accessibility 100 · Best Practices 100 · SEO 100**.
-- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus three new ones: "Never miss twice", if-then plans and **Take a break** (plan holiday/sick days so streaks pause instead of breaking).
+- **Quality:** 196 unit and component tests (91% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 91 · Accessibility 100 · Best Practices 100 · SEO 100**.
+- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus four new ones: "Never miss twice", if-then plans, **Take a break** and **Your garden** (each habit is a plant that grows with its streak) (plan holiday/sick days so streaks pause instead of breaking).
 - **Live URL (after the two manual steps below):** https://knshielim.github.io/HabitTracker/
 - **Run locally:** `npm ci && npm run dev`, then open http://localhost:5173/HabitTracker/ and choose **Load demo data**.
 
@@ -61,7 +61,7 @@ All 70+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 
 ## Stats
 - **Commits:** 100+ (Conventional Commits)
-- **Tests:** 195 unit/component (Vitest + Testing Library) + 4 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow)
-- **Coverage (src/lib + store):** 91.5% statements/lines
-- **Lighthouse (production build, mobile simulation):** Performance 91 · Accessibility 100 · Best Practices 100 · SEO 100
+- **Tests:** 196 unit/component (Vitest + Testing Library) + 4 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow)
+- **Coverage (src/lib + store):** 91.9% statements
+- **Lighthouse (production build, mobile simulation, run 4 after the restyle):** Performance 88–91 · Accessibility 100 · Best Practices 100 · SEO 100
 - **Source:** ~16.5k lines of TypeScript/TSX

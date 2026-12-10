@@ -26,7 +26,7 @@ A beautiful, private, offline-first habit tracker with streaks, analytics, achie
 
 ## 🌱 Design: Sunrise Garden
 
-Sprig is designed to look like a cosy allotment at 7 am rather than another SaaS dashboard: cream paper, bark-brown ink, fern green, and marigold and terracotta accents. The display face is **Fraunces**, cards are cut like **leaves**, and stats sit on **seed packets** with hand-drawn doodles. The signature element is **the vine**, which underlines every page and grows a leaf as you complete today's habits. Dark mode is a **moonlit greenhouse** with its own palette, not an inverted day. See [`docs/DESIGN_DIRECTION.md`](docs/DESIGN_DIRECTION.md), [`docs/BRAND.md`](docs/BRAND.md) and the live design system at `/#/design`.
+Sprig is designed to look like a cosy allotment at 7 am rather than another SaaS dashboard: cream paper, bark-brown ink, fern green, and marigold and terracotta accents. The display face is **Fraunces**, cards are cut like **leaves**, and stats sit on **seed packets** with hand-drawn doodles. The signature element is **the vine**, which underlines every page and grows a leaf as you complete today's habits. Dark mode is a **moonlit greenhouse** with its own palette, not an inverted day. On the Habits page, **Your garden** shows every habit as a plant that grows from seed to bloom with its streak. See [`docs/DESIGN_DIRECTION.md`](docs/DESIGN_DIRECTION.md), [`docs/BRAND.md`](docs/BRAND.md) and the live design system at `/#/design`.
 
 <img src="docs/screenshots/overview-desktop-dark.png" alt="Sprig dashboard in dark mode — the moonlit greenhouse" width="900" />
 

@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-j28s6o`, the newest; it contains all earlier r
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 7 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 8 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,7 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 8 (run 4): design review round 3, covering the **Your garden** bed on Habits (new feature), garden-palette badges and AA avatars, an onboarding horizon instead of blobs, a garden 404 and vine splash, a Signature section on /design, the leaf progress row on Today's Habits and the Fraunces preload (Lighthouse 88–91/100/100/100). check + E2E + axe green, coverage 91.9%.
 - Pass 7 (run 4): **Sunrise Garden restyle** (§2b). Three directions explored; cream-paper/fern palette with a moonlit dark mode; Fraunces display; leaf-shaped cards and pill buttons; the vine signature on every page title (it grows with today's progress); seed-packet stat tiles + Insights KPIs; asymmetric hero with Pip's sunrise window; stem bars that sprout leaves; sunny insight note; check-ins sprout a leaf; new leaf-tile logomark, icons and OG image; accent migration v3. Fixed calendar contrast (axe) and unchecked-ring 3:1.
 - Pass 6 (run 3): fresh-start walkthrough — fixed 830px-wide dashboard on phones (year heatmap grid track) and added an E2E no-overflow guard; honest weekly note ("never 'Up 0 pts'") and monthly empty state; React Router v7 flags (console clean); Challenges empty state gets "Create a habit". Scripted keyboard walkthrough: all 251 focusable elements across 9 pages show a visible focus change. New feature: **Take a break** (bulk rest days, banner, back-early, coach intent).
 - Pass 5 (run 2): if-then cues, PWA install shortcuts, dashboard 1280px layout tweak.
@@ -54,7 +55,7 @@ WILD
 
 ## Next up (for the next run)
 1. Keisha: create `main` from `claude/determined-wright-j28s6o` and enable Pages (see OVERNIGHT_REPORT.md)
-2. Design review round 3 (see the open items in DESIGN_REVIEW.md): fill the empty area under the Habits list, give achievement badges the garden palette, and show the doodles and vine on `/#/design`
+2. Design review round 4: the open items in DESIGN_REVIEW.md (Achievements level card height, seed-note chart tooltips)
 3. Add a Take-a-break screenshot (dialog + calendar palms) to the README feature tour
 4. Move remaining inline page copy into `src/lib/i18n/en.ts`
 5. Split the Recharts chunk further / lazy-load framer-motion on non-animated pages
