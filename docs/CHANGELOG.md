@@ -5,16 +5,23 @@ All notable changes to Sprig. Format based on [Keep a Changelog](https://keepach
 ## [1.3.0] — 2026-12-10
 ### Added
 - **Tiny versions:** each habit can have a two-minute version for low-energy days ("Read one page"). Log it from the row menu and it still counts toward the streak; it shows with a seedling, the detail page counts the days it saved, and a new insight rule celebrates tiny saves (or gently suggests a smaller target when the tiny version becomes the norm). Never-miss-twice nudges name the tiny version.
+- Every template suggests a tiny version, shown on its card and copied into the new habit.
+- The coach answers low-energy questions ("I'm too tired today") with the tiny version of each habit still open today.
+- Pip notices tiny versions: "loves a small step. Tiny roots still hold the soil."
 - Pip visits the Level card on Achievements and shows when it grows next.
+- The E2E smoke test logs a tiny version from the dashboard.
 
 ### Changed
 - Chart tooltips are garden "seed notes" (sun-dashed border, sprout by the title).
 - Habit and mood colours are retuned to garden hues (Lavender, Fern, Terracotta, Pond, Petal, Eucalyptus, Marigold, Poppy, Forget-me-not, Moss). Ids are unchanged, so stored data is untouched. The weekly report reuses the same palette.
+- Page headers read their copy from `src/lib/i18n/en.ts`.
+- Achievement tier chips use garden materials (copper, pebble, marigold, plum).
 - framer-motion's animation features load lazily, which cuts the entry chunk from 113 KB to 82 KB gzipped.
 
 ### Fixed
 - The weekly note no longer pairs "Great consistency!" with a down arrow; dips get a sprout, never a down arrow.
 - The weekly report header stayed white-on-light-green in dark mode; it now uses fixed AA colours.
+- The Insights completion tile no longer truncates its subtitle on phones.
 
 ## [1.2.0] — 2026-12-10
 ### Changed

@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-jnirst` (run 5), fast-forwarded from `…-j28s
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 10 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 11 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,7 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 11 (run 5): tiny versions on all 48 templates, a coach intent for low-energy days, Pip reacting to tiny versions, page headers moved to i18n, an E2E tiny-version step, the Achievements Pip/hills overlap fixed in dark mode, the mobile Insights tile no longer truncating, and every screenshot refreshed.
 - Pass 10 (run 5): new feature **Tiny versions**: a two-minute version per habit that still counts, with a row-menu action, editor field, detail-page count, a `tiny-saves` insight rule, demo data and CSV. Also v1.3.0 changelog.
 - Pass 9 (run 5): design review round 4 (DESIGN_REVIEW.md), covering garden-hue habit and mood colours, seed-note chart tooltips, Pip on the Achievements level card, no more down arrows on the weekly note, and a fixed report header in dark mode. **Perf:** framer-motion features are lazy-loaded via LazyMotion, so the entry chunk drops from 113 to 82 KB gzipped.
 - Pass 8 (run 4): design review round 3, covering the **Your garden** bed on Habits (new feature), garden-palette badges and AA avatars, an onboarding horizon instead of blobs, a garden 404 and vine splash, a Signature section on /design, the leaf progress row on Today's Habits and the Fraunces preload (Lighthouse 88–91/100/100/100). check + E2E + axe green, coverage 91.9%.
@@ -57,8 +58,8 @@ WILD
 
 ## Next up (for the next run)
 1. Keisha: create `main` from `claude/determined-wright-jnirst` and enable Pages (see OVERNIGHT_REPORT.md)
-2. Design review round 5: the open items in DESIGN_REVIEW.md (mobile Insights packets, Pip reacting to tiny versions)
-3. A coach intent for tiny versions ("what's my tiny version for reading?") and a tiny-version field on templates
+2. Design review round 5: walk Calendar, Journal and Challenges on mobile dark; check the day side panel with a tiny check-in (show the seedling there too)
+3. Show tiny check-ins in the Calendar day panel, month cells and print tracker (a small 🌱 marker)
 4. Add a Take-a-break screenshot (dialog + calendar palms) to the README feature tour
-5. Move remaining inline page copy into `src/lib/i18n/en.ts`
+5. Move the remaining inline copy (card titles and empty states inside pages) into `src/lib/i18n/en.ts`; page headers are done
 6. Split the Recharts chunk further (framer-motion is now lazy)
