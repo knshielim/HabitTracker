@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n/en';
 import { Pencil, Plus, Trash2, Zap } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -88,7 +89,7 @@ export function RoutinesTab() {
         <Button onClick={openNew} className="shrink-0"><Plus /> New routine</Button>
       </div>
       {data.routines.length === 0 ? (
-        <Card><EmptyState illustration={<PlantIllustration />} title="No routines yet" body="Try a “Morning routine” with water, stretching and planning your day." action={<Button onClick={openNew}><Plus /> Create a routine</Button>} /></Card>
+        <Card><EmptyState illustration={<PlantIllustration />} title={t.empty.routinesTitle} body={t.empty.routinesBody} action={<Button onClick={openNew}><Plus /> Create a routine</Button>} /></Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.routines.map((r) => {

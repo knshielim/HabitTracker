@@ -88,11 +88,11 @@ export default function JournalPage() {
         <Card>
           <EmptyState
             illustration={<JournalIllustration />}
-            title="Your journal is a blank page"
-            body="Jot down a thought, add notes to check-ins, or try a weekly review. Future you will love reading this."
+            title={t.empty.journalBlankTitle}
+            body={t.empty.journalBlankBody}
             action={
               <Button onClick={openNew}>
-                <Plus aria-hidden /> Write your first entry
+                <Plus aria-hidden /> {t.empty.journalBlankAction}
               </Button>
             }
           />
@@ -137,8 +137,8 @@ export default function JournalPage() {
               <EmptyState
                 compact
                 illustration={<SearchIllustration />}
-                title="No matching entries"
-                body="Try another word or switch the filter back to All."
+                title={t.empty.journalNoMatchTitle}
+                body={t.empty.journalNoMatchBody}
               />
             </Card>
           ) : items.length > VIRTUALIZE_AFTER ? (
