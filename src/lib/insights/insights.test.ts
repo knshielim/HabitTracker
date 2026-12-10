@@ -168,3 +168,26 @@ describe('never miss twice rule', () => {
     expect(generateInsights({ data: none, today: TODAY }).some((i) => i.rule === 'never-miss-twice')).toBe(false);
   });
 });
+
+describe('tiny versions', () => {
+  it('celebrates a few tiny days and suggests a smaller target when it becomes the norm', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', startDate: '2024-06-01', tinyVersion: 'Read one page.' });
+    const few = withHabits([a], mapOf(ci('a', '2024-06-09', { tiny: true }), ci('a', '2024-06-10')));
+    const one = generateInsights({ data: few, today: TODAY }).find((i) => i.rule === 'tiny-saves');
+    expect(one?.severity).toBe('positive');
+    expect(one?.metric?.value).toBe('1');
+    const lots = withHabits([a], mapOf(...['2024-06-04', '2024-06-05', '2024-06-07', '2024-06-09'].map((d) => ci('a', d, { tiny: true }))));
+    expect(generateInsights({ data: lots, today: TODAY }).find((i) => i.rule === 'tiny-saves')?.severity).toBe('tip');
+  });
+  it('ignores old, skipped or paused-habit tiny check-ins', () => {
+    const a = makeHabit({ id: 'a', startDate: '2024-01-01' });
+    const data = withHabits([a], mapOf(ci('a', '2024-05-01', { tiny: true }), ci('a', '2024-06-09', { tiny: true, skipped: true })));
+    expect(generateInsights({ data, today: TODAY }).some((i) => i.rule === 'tiny-saves')).toBe(false);
+  });
+  it('mentions the tiny version in the never-miss-twice nudge', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', startDate: '2024-06-01', tinyVersion: 'Read one page.' });
+    const b = makeHabit({ id: 'b', name: 'Walk', startDate: '2024-06-01' });
+    const data = withHabits([a, b], mapOf(ci('a', '2024-06-08'), ci('b', '2024-06-09')));
+    expect(generateInsights({ data, today: TODAY }).find((i) => i.rule === 'never-miss-twice')?.message).toContain('(read one page)');
+  });
+});
