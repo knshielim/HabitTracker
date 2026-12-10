@@ -1,10 +1,11 @@
 import { readLastBackup } from '@/lib/backup';
 import { useReducedMotion } from 'framer-motion';
-import { Bot, SendHorizontal, ShieldCheck, Sparkles } from 'lucide-react';
+import { SendHorizontal, ShieldCheck, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Dialog, SheetContent } from '@/components/ui/dialog';
+import { Hills, SproutDoodle } from '@/components/Doodles';
 import { Input } from '@/components/ui/input';
 import { useToday } from '@/hooks/useToday';
 import { PROVIDERS } from '@/lib/ai';
@@ -125,13 +126,11 @@ export default function CoachPanel() {
         }
       >
         <div className="flex h-full flex-col">
-          <div role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with your coach" className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <div role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with your coach" className="relative flex-1 space-y-3 overflow-y-auto px-4 py-4">
             {messages.map((m) => (
               <div key={m.id} className={cn('flex gap-2', m.role === 'user' ? 'justify-end' : 'justify-start')}>
                 {m.role === 'coach' && (
-                  <span className="mt-0.5 inline-grid size-7 shrink-0 place-items-center rounded-full bg-primary-soft text-primary" aria-hidden>
-                    <Bot className="size-4" />
-                  </span>
+                  <CoachAvatar className="mt-0.5" />
                 )}
                 <div
                   className={cn(
@@ -147,9 +146,7 @@ export default function CoachPanel() {
             ))}
             {busy && (
               <div className="flex items-center gap-2" role="status">
-                <span className="inline-grid size-7 place-items-center rounded-full bg-primary-soft text-primary" aria-hidden>
-                  <Bot className="size-4" />
-                </span>
+                <CoachAvatar />
                 <span className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-surface-2 px-3.5 py-3" aria-hidden>
                   {[0, 150, 300].map((d) => (
                     <span key={d} className="size-1.5 animate-bounce rounded-full bg-fg-subtle motion-reduce:animate-none" style={{ animationDelay: `${d}ms` }} />
@@ -159,6 +156,13 @@ export default function CoachPanel() {
               </div>
             )}
             <div ref={endRef} />
+            {messages.length <= 1 && !busy && (
+              // A quiet garden fills the empty space until the conversation gets going.
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center" aria-hidden>
+                <SproutDoodle className="size-14 opacity-70" />
+                <Hills className="-mt-3 h-16 w-full" fade />
+              </div>
+            )}
           </div>
 
           <div className="border-t border-border px-4 pb-4 pt-3">
@@ -203,5 +207,14 @@ export default function CoachPanel() {
         </div>
       </SheetContent>
     </Dialog>
+  );
+}
+
+/** The coach's face: a sprout in a soft leaf-green circle, the same doodle that grows across the app. */
+function CoachAvatar({ className }: { className?: string }) {
+  return (
+    <span className={cn('inline-grid size-7 shrink-0 place-items-center rounded-full bg-primary-soft', className)} aria-hidden>
+      <SproutDoodle className="size-5" />
+    </span>
   );
 }
