@@ -18,7 +18,7 @@ export function CardHeader({ title, subtitle, action, className, icon, as: As = 
       <div className="flex min-w-0 items-center gap-2.5">
         {icon}
         <div className="min-w-0">
-          <As className="truncate text-base font-semibold text-fg">{title}</As>
+          <As className="truncate text-[1.15rem] font-semibold leading-tight text-fg">{title}</As>
           {subtitle && <p className="mt-0.5 text-xs text-fg-muted">{subtitle}</p>}
         </div>
       </div>
