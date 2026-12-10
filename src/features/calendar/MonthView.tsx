@@ -5,6 +5,7 @@ import { ProgressRing } from '@/components/ui/progress';
 import { MOODS } from '@/features/habits/MoodPicker';
 import { addDays, endOfMonthKey, formatDate, startOfWeekKey, weekdayNames } from '@/lib/date';
 import { dayResting } from '@/lib/habits/breaks';
+import { getCheckIn } from '@/lib/habits/schedule';
 import { dayRatio, type Ratio } from '@/lib/habits/stats';
 import type { CheckInMap, DateKey, DayLog, Habit } from '@/lib/types';
 import { cn, pct } from '@/lib/utils';
@@ -27,9 +28,20 @@ interface DayInfo extends Ratio {
   future: boolean;
   /** Every scheduled habit is a rest day (e.g. part of a planned break). */
   resting: boolean;
+  /** Habits done as their tiny version that day. */
+  tiny: number;
 }
 
-export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, today, weekStart, onSelectDay }: Props) {
+export function MonthView({
+  month,
+  onMonthChange,
+  habits,
+  checkIns,
+  dayLogs,
+  today,
+  weekStart,
+  onSelectDay,
+}: Props) {
   const monthEnd = endOfMonthKey(month);
   const days = useMemo<DayInfo[]>(() => {
     const start = startOfWeekKey(month, weekStart);
@@ -38,7 +50,20 @@ export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, tod
     for (let d = start; d <= end; d = addDays(d, 1)) {
       const future = d > today;
       const r = future ? { done: 0, due: 0, rate: 0 } : dayRatio(habits, checkIns, d, weekStart);
-      out.push({ date: d, inMonth: d >= month && d <= monthEnd, future, resting: dayResting(habits, checkIns, d) === true, ...r });
+      const tiny = future
+        ? 0
+        : habits.reduce((n, h) => {
+            const ci = getCheckIn(checkIns, h.id, d);
+            return ci?.tiny && ci.completed ? n + 1 : n;
+          }, 0);
+      out.push({
+        date: d,
+        inMonth: d >= month && d <= monthEnd,
+        future,
+        resting: dayResting(habits, checkIns, d) === true,
+        tiny,
+        ...r,
+      });
     }
     return out;
   }, [month, monthEnd, habits, checkIns, today, weekStart]);
@@ -68,7 +93,8 @@ export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, tod
 
   // Roving focus between day buttons.
   const [focusDate, setFocusDate] = useState<DateKey | null>(null);
-  const tabbable = focusDate && days.some((d) => d.date === focusDate) ? focusDate : isCurrent ? today : month;
+  const tabbable =
+    focusDate && days.some((d) => d.date === focusDate) ? focusDate : isCurrent ? today : month;
   const onKeyDown = useCallback(
     (e: KeyboardEvent<HTMLDivElement>) => {
       const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
@@ -78,7 +104,9 @@ export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, tod
       if (next < days[0].date || next > days[days.length - 1].date) {
         onMonthChange(shiftMonth(month, delta > 0 ? 1 : -1));
         setFocusDate(next);
-        requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-cal-day="${next}"]`)?.focus());
+        requestAnimationFrame(() =>
+          document.querySelector<HTMLButtonElement>(`[data-cal-day="${next}"]`)?.focus(),
+        );
         return;
       }
       setFocusDate(next);
@@ -94,36 +122,72 @@ export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, tod
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon-sm" onClick={() => onMonthChange(shiftMonth(month, -1))} aria-label="Previous month">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={() => onMonthChange(shiftMonth(month, -1))}
+            aria-label="Previous month"
+          >
             <ChevronLeft aria-hidden />
           </Button>
-          <h2 className="min-w-[9.5rem] text-center font-display text-lg font-semibold text-fg" aria-live="polite">{label}</h2>
-          <Button variant="ghost" size="icon-sm" onClick={() => onMonthChange(shiftMonth(month, 1))} aria-label="Next month">
+          <h2
+            className="min-w-[9.5rem] text-center font-display text-lg font-semibold text-fg"
+            aria-live="polite"
+          >
+            {label}
+          </h2>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={() => onMonthChange(shiftMonth(month, 1))}
+            aria-label="Next month"
+          >
             <ChevronRight aria-hidden />
           </Button>
         </div>
-        <Button variant="secondary" size="sm" onClick={() => onMonthChange(`${today.slice(0, 7)}-01`)} disabled={isCurrent}>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => onMonthChange(`${today.slice(0, 7)}-01`)}
+          disabled={isCurrent}
+        >
           <CalendarCheck aria-hidden /> Today
         </Button>
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="list" aria-label="Month summary">
-        <Stat icon={<Target aria-hidden />} label="Completion" value={summary.started ? `${summary.rate}%` : '–'} />
+        <Stat
+          icon={<Target aria-hidden />}
+          label="Completion"
+          value={summary.started ? `${summary.rate}%` : '–'}
+        />
         <Stat icon={<Sparkles aria-hidden />} label="Perfect days" value={summary.perfect} />
-        <Stat icon={<Flame aria-hidden />} label="Best streak" value={`${summary.best} day${summary.best === 1 ? '' : 's'}`} />
+        <Stat
+          icon={<Flame aria-hidden />}
+          label="Best streak"
+          value={`${summary.best} day${summary.best === 1 ? '' : 's'}`}
+        />
         <Stat icon={<span aria-hidden>🙂</span>} label="Moods logged" value={summary.moods} />
       </div>
 
       <div className="card p-2 sm:p-3">
         <div className="mb-1 grid grid-cols-7 gap-1 sm:gap-2" aria-hidden>
           {shortNames.map((n, i) => (
-            <div key={n} className="py-1 text-center text-2xs font-semibold uppercase tracking-wide text-fg-subtle">
+            <div
+              key={n}
+              className="py-1 text-center text-2xs font-semibold uppercase tracking-wide text-fg-subtle"
+            >
               <span className="sm:hidden">{narrowNames[i]}</span>
               <span className="hidden sm:inline">{n}</span>
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-1 sm:gap-2" role="group" aria-label={`Days of ${label}`} onKeyDown={onKeyDown}>
+        <div
+          className="grid grid-cols-7 gap-1 sm:gap-2"
+          role="group"
+          aria-label={`Days of ${label}`}
+          onKeyDown={onKeyDown}
+        >
           {days.map((d) => (
             <DayCell
               key={d.date}
@@ -137,17 +201,26 @@ export function MonthView({ month, onMonthChange, habits, checkIns, dayLogs, tod
           ))}
         </div>
       </div>
-      <p className="text-xs text-fg-subtle">Tip: pick any day to check in, add a mood or jot a note. Arrow keys move between days.</p>
+      <p className="text-xs text-fg-subtle">
+        Tip: pick any day to check in, add a mood or jot a note. Arrow keys move between days.
+      </p>
     </div>
   );
 }
 
 function Stat({ icon, label, value }: { icon: ReactNode; label: string; value: ReactNode }) {
   return (
-    <div role="listitem" className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 shadow-xs">
-      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary-soft text-primary [&_svg]:size-4">{icon}</span>
+    <div
+      role="listitem"
+      className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 shadow-xs"
+    >
+      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary-soft text-primary [&_svg]:size-4">
+        {icon}
+      </span>
       <div className="min-w-0">
-        <p className="truncate text-2xs font-medium uppercase tracking-wide text-fg-subtle">{label}</p>
+        <p className="truncate text-2xs font-medium uppercase tracking-wide text-fg-subtle">
+          {label}
+        </p>
         <p className="font-display text-lg font-semibold tabular-nums text-fg">{value}</p>
       </div>
     </div>
@@ -169,13 +242,17 @@ const DayCell = memo(function DayCell({
   onSelect: (d: DateKey) => void;
   onFocusDay: (d: DateKey) => void;
 }) {
-  const { date, inMonth, future, done, due, rate, resting } = info;
+  const { date, inMonth, future, done, due, rate, resting, tiny } = info;
   const isToday = date === today;
   const perfect = !future && due > 0 && done === due;
   const m = mood ? MOODS.find((x) => x.value === mood) : undefined;
   const ringColor = perfect ? 'rgb(var(--success))' : undefined;
-  const parts = [shortDayLabel(date) + (isToday ? ' (today)' : ''), resting ? 'rest day' : future ? 'upcoming' : ratioText(done, due, rate)];
+  const parts = [
+    shortDayLabel(date) + (isToday ? ' (today)' : ''),
+    resting ? 'rest day' : future ? 'upcoming' : ratioText(done, due, rate),
+  ];
   if (perfect) parts.push('perfect day');
+  if (tiny > 0) parts.push(`${tiny} tiny version${tiny === 1 ? '' : 's'}`);
   if (m) parts.push(`mood ${m.label}`);
   const showRing = !future && due > 0;
 
@@ -201,25 +278,58 @@ const DayCell = memo(function DayCell({
       )}
     >
       <span className="flex items-start justify-between gap-0.5 leading-none">
-        <span className={cn('text-2xs font-semibold tabular-nums sm:text-sm', isToday ? 'text-primary' : inMonth && !future ? 'text-fg' : 'text-fg-subtle font-medium')}>{Number(date.slice(8))}</span>
-        {m && (
-          <span className="text-[10px] leading-none sm:text-sm" aria-hidden>
-            {m.emoji}
-          </span>
-        )}
+        <span
+          className={cn(
+            'text-2xs font-semibold tabular-nums sm:text-sm',
+            isToday
+              ? 'text-primary'
+              : inMonth && !future
+                ? 'text-fg'
+                : 'font-medium text-fg-subtle',
+          )}
+        >
+          {Number(date.slice(8))}
+        </span>
+        <span className="flex items-center gap-0.5 leading-none" aria-hidden>
+          {tiny > 0 && <span className="hidden text-[10px] sm:inline sm:text-xs">🌱</span>}
+          {m && <span className="text-[10px] sm:text-sm">{m.emoji}</span>}
+        </span>
       </span>
       <span className="mt-auto flex justify-center pt-1" aria-hidden>
         {resting && !showRing ? (
-          <span className="grid h-[22px] place-items-center text-sm sm:h-[46px] sm:text-xl">🌴</span>
+          <span className="grid h-[22px] place-items-center text-sm sm:h-[46px] sm:text-xl">
+            🌴
+          </span>
         ) : showRing ? (
           <>
-            <ProgressRing value={rate} size={22} stroke={3} color={ringColor} className="sm:hidden" />
-            <ProgressRing value={rate} size={46} stroke={5} color={ringColor} className="hidden sm:inline-grid">
-              <span className={cn('text-2xs font-bold tabular-nums', perfect ? 'text-success-strong' : 'text-fg-muted')}>{rate}%</span>
+            <ProgressRing
+              value={rate}
+              size={22}
+              stroke={3}
+              color={ringColor}
+              className="sm:hidden"
+            />
+            <ProgressRing
+              value={rate}
+              size={46}
+              stroke={5}
+              color={ringColor}
+              className="hidden sm:inline-grid"
+            >
+              <span
+                className={cn(
+                  'text-2xs font-bold tabular-nums',
+                  perfect ? 'text-success-strong' : 'text-fg-muted',
+                )}
+              >
+                {rate}%
+              </span>
             </ProgressRing>
           </>
         ) : (
-          <span className="grid h-[22px] place-items-center text-2xs text-fg-subtle sm:h-[46px]">{future ? '' : '·'}</span>
+          <span className="grid h-[22px] place-items-center text-2xs text-fg-subtle sm:h-[46px]">
+            {future ? '' : '·'}
+          </span>
         )}
       </span>
     </button>

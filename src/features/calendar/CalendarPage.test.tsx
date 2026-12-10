@@ -49,6 +49,16 @@ describe('CalendarPage', () => {
     expect(selectActive(useStore.getState()).dayLogs[today]?.mood).toBe(5);
   });
 
+  it('marks days with a tiny version in the cell label', () => {
+    seed();
+    const today = todayKey();
+    const habit = selectActive(useStore.getState()).habits.find((h) => h.status === 'active' && h.type !== 'quit')!;
+    useStore.getState().logTiny(habit.id, today);
+    renderAt('/calendar');
+    const grid = screen.getByRole('group', { name: /Days of/ });
+    expect(within(grid).getByRole('button', { name: /\(today\).*1 tiny version/ })).toBeInTheDocument();
+  });
+
   it('switches to the year views', () => {
     seed();
     renderAt('/calendar?view=year');
@@ -75,5 +85,14 @@ describe('PrintPage', () => {
     expect(within(table).getAllByRole('columnheader')).toHaveLength(30); // Habit + 29 days (leap year)
     expect(within(table).getByRole('rowheader', { name: /Read/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Print/ })).toBeInTheDocument();
+  });
+
+  it('prints a half mark for tiny versions', () => {
+    seed();
+    const today = todayKey();
+    const habit = selectActive(useStore.getState()).habits.find((h) => h.status === 'active' && h.type !== 'quit')!;
+    useStore.getState().logTiny(habit.id, today);
+    renderAt(`/print?month=${today.slice(0, 7)}`);
+    expect(screen.getByText(`${habit.name}, ${Number(today.slice(8))}: tiny version`)).toBeInTheDocument();
   });
 });
