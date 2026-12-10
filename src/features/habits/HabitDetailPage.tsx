@@ -53,7 +53,7 @@ export default function HabitDetailPage() {
       return { label: formatDate(s), ...r };
     });
     const notes = Object.values(m).filter((c) => c.habitId === habit.id && (c.note || c.mood)).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 20);
-    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, tuning: tuningSuggestion(habit, m, today) };
+    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, tinyDays: Object.values(m).filter((x) => x.habitId === habit.id && x.tiny && x.completed).length, tuning: tuningSuggestion(habit, m, today) };
   }, [habit, data.checkIns, today, ws]);
 
   if (!habit || !stats) {
@@ -84,6 +84,13 @@ export default function HabitDetailPage() {
               {habit.endDate && ` · until ${formatDate(habit.endDate, { month: 'short', day: 'numeric', year: 'numeric' })}`}
             </p>
             {habit.cue && <p className="mt-2 text-sm text-fg-muted"><span aria-hidden>↪ </span><span className="font-medium text-fg">Plan:</span> {formatPlan(habit.cue, habit.name)}</p>}
+            {(habit.tinyVersion || stats.tinyDays > 0) && (
+              <p className="mt-1 text-sm text-fg-muted">
+                <span aria-hidden>🌱 </span>
+                <span className="font-medium text-fg">Tiny version:</span> {habit.tinyVersion ?? 'any small step'}
+                {stats.tinyDays > 0 && ` · saved the day ${stats.tinyDays} ${stats.tinyDays === 1 ? 'time' : 'times'}`}
+              </p>
+            )}
             {habit.why && <p className="mt-3 max-w-2xl border-l-2 pl-3 text-sm italic text-fg-muted" style={{ borderColor: c.fg }}>“{habit.why}”</p>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
