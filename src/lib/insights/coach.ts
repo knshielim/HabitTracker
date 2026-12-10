@@ -4,6 +4,7 @@ import { evaluateAchievements, nextAchievements } from '../gamification/achievem
 import { computeXp, levelFromXp, levelTitle } from '../gamification/xp';
 import { dayRatio, habitRatio, habitWeekdayRates, rangeRatio, globalStreak, averageValue } from '../habits/stats';
 import { currentBreak } from '../habits/breaks';
+import { awayStretch, restartHabit } from '../habits/comeback';
 import { getCheckIn, isDue, isSuccess } from '../habits/schedule';
 import { computeStreak } from '../habits/streaks';
 import type { DateKey, Habit, ProfileData } from '../types';
@@ -11,7 +12,7 @@ import { generateInsights } from './engine';
 
 export type CoachIntent =
   | 'greeting' | 'help' | 'best-habit' | 'worst-habit' | 'last-week' | 'this-week' | 'today' | 'month'
-  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'thanks' | 'unknown';
+  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'comeback' | 'thanks' | 'unknown';
 
 export interface CoachReply {
   intent: CoachIntent;
@@ -25,6 +26,7 @@ const DAYS = weekdayNames(0, 'long', 'en-US');
 const PATTERNS: [CoachIntent, RegExp][] = [
   ['thanks', /\b(thanks|thank you|cheers|ty)\b/],
   ['help', /\b(help|what can you|how do you work|commands?)\b/],
+  ['comeback', /\b(fell off|fallen off|been away|i'?m back|back again|restart\w*|start(ing)? (over|again)|(get|getting) back on track|lapsed|gave up|lost (my )?(streak|motivation))\b/],
   ['break', /\b(break|holiday|vacation|travel\w*|trip|going away|sick|unwell|ill)\b/],
   ['tiny', /\b(tiny|small(er)? version|too tired|tired|low[- ]energy|no energy|exhausted|bare minimum|minimum)\b/],
   ['skip-pattern', /\b(skip|miss|forget|fail|struggle)\w*\b/],
@@ -89,7 +91,7 @@ export function askCoach(question: string, data: ProfileData, today: DateKey): C
     case 'help':
       return {
         intent,
-        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m too tired today, what’s the tiny version?”\n• “I’m going on holiday — what happens to my streaks?”',
+        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m too tired today, what’s the tiny version?”\n• “I’m going on holiday — what happens to my streaks?”\n• “I fell off, how do I restart?”',
         followUps: follow,
       };
     case 'break': {
@@ -179,6 +181,23 @@ export function askCoach(question: string, data: ProfileData, today: DateKey): C
       const s = computeStreak(h, data.checkIns, today, ws);
       const avgV = h.type === 'count' || h.type === 'duration' ? averageValue(h, data.checkIns, addDays(today, -30), today) : 0;
       return { intent, habitId: h.id, text: `${h.emoji} **${h.name}** — ${pctText(r.rate)} over 30 days, streak ${s.current} (best ${s.best})${avgV ? `, averaging ${avgV} ${h.type === 'duration' ? 'min' : h.unit ?? ''}` : ''}.`, followUps: [`When do I skip ${h.name.toLowerCase()}?`] };
+    }
+    case 'comeback': {
+      const away = awayStretch(data.habits, data.checkIns, today, data.profile.settings.backfillDays);
+      const pick = restartHabit(data.habits, data.checkIns, today, away?.from ?? today, ws);
+      const start = pick ? ` Start with ${pick.emoji} **${pick.name}**${pick.tinyVersion ? `, even just “${pick.tinyVersion.replace(/[.!]+$/, '').toLowerCase()}”` : ''}. It's been your steadiest, so it's the easiest win.` : '';
+      if (away) {
+        const offer = away.slots.length
+          ? ' On the Overview, “Count them as rest” turns those days into rest days, so your streaks carry on.'
+          : '';
+        return { intent, habitId: pick?.id, text: `Welcome back, ${name}! 🌱 You were away ${away.days} days, and that's fine. Gardens rest too.${offer}${start}`, followUps: ['What’s left today?', 'I’m too tired today'] };
+      }
+      return {
+        intent,
+        habitId: pick?.id,
+        text: `Starting again is the habit that matters most. Don't try to make up for lost days; just do one thing today.${start} Remember: never miss twice, and a tiny version always counts.`,
+        followUps: ['I’m too tired today', 'What should I work on?'],
+      };
     }
     case 'tiny': {
       const lower = (t: string) => t.replace(/[.!]+$/, '').toLowerCase();
