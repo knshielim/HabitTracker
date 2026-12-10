@@ -12,6 +12,7 @@ import { t } from '@/lib/i18n/en';
 import type { ProfileData, DateKey, TimeOfDay } from '@/lib/types';
 import { useUI } from '@/store/ui';
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 const ORDER: Record<TimeOfDay, number> = { morning: 0, afternoon: 1, evening: 2, anytime: 3 };
 
@@ -36,6 +37,20 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
           habits.length > 0 && doneCount === habits.length ? <Badge tone="success">All done 🎉</Badge> : undefined
         }
       />
+      {habits.length > 0 && (
+        // One leaf per habit, filled as each is done: the day's progress at a glance (the subtitle says it in words).
+        <div className="flex flex-wrap items-center gap-1 px-5 pt-3" aria-hidden>
+          {habits.map((h, i) => {
+            const done = i < doneCount;
+            return (
+              <svg key={h.id} viewBox="0 0 20 14" className={cn('h-3.5 w-5 transition-transform duration-base ease-spring', done && 'scale-110', i % 2 && '-scale-x-100')}>
+                <path d="M1 13C2 5 8 1 19 1c-1 9-7 13-18 12Z" fill={done ? 'rgb(var(--leaf))' : 'none'} stroke={done ? 'rgb(var(--primary))' : 'rgb(var(--fg-subtle) / .55)'} strokeWidth="1.4" strokeDasharray={done ? undefined : '2.5 2'} />
+                <path d="M2 12C7 8 11 5 16 3" fill="none" stroke={done ? 'rgb(var(--primary) / .6)' : 'rgb(var(--fg-subtle) / .35)'} strokeWidth="1" strokeLinecap="round" />
+              </svg>
+            );
+          })}
+        </div>
+      )}
       {routines.length > 0 && !readOnly && (
         <div className="flex flex-wrap gap-2 px-5 pt-3">
           {routines.map((r) => {
