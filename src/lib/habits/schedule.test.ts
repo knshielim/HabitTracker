@@ -48,6 +48,7 @@ describe('schedule', () => {
     expect(progressLabel(makeHabit({ type: 'duration', target: 20 }), undefined)).toBe('0/20 min');
     expect(progressLabel(makeHabit(), ci('h1', '2024-06-01'))).toBe('Completed');
     expect(progressLabel(makeHabit(), undefined)).toBe('Not completed');
+    expect(progressLabel(count, ci('h1', '2024-06-01', { value: 2, tiny: true }))).toBe('Tiny version done 🌱');
     expect(progressLabel(makeHabit({ type: 'quit' }), ci('h1', '2024-06-01'))).toBe('Stayed on track');
     expect(progressLabel(makeHabit({ type: 'quit' }), ci('h1', '2024-06-01', { completed: false, value: 1 }))).toMatch(/Slipped/);
     expect(progressLabel(makeHabit(), ci('h1', '2024-06-01', { skipped: true }))).toBe('Rest day');

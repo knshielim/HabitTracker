@@ -42,6 +42,8 @@ export interface Habit {
   why?: string;
   /** Implementation intention — the cue that triggers the habit, e.g. "After I pour my morning coffee". */
   cue?: string;
+  /** The two-minute version for low-energy days, e.g. "Read one page". Logging it still counts. */
+  tinyVersion?: string;
   startDate: DateKey;
   endDate?: DateKey;
   order: number;
@@ -60,6 +62,8 @@ export interface CheckIn {
   skipped?: boolean;
   /** Protected by a streak freeze token. */
   frozen?: boolean;
+  /** Done as the habit's tiny version: counts as completed, shown with a seedling. */
+  tiny?: boolean;
   note?: string;
   mood?: Mood;
   createdAt: number;

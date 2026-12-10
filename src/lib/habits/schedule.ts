@@ -112,6 +112,7 @@ export function scheduleLabel(h: Pick<Habit, 'schedule'>, dayNames: string[] = [
 export function progressLabel(h: Habit, ci: CheckIn | undefined): string {
   if (ci?.skipped) return 'Rest day';
   if (ci?.frozen) return 'Protected by a freeze';
+  if (ci?.tiny && ci.completed) return 'Tiny version done 🌱';
   if (h.type === 'count' || h.type === 'duration') {
     const unit = h.type === 'duration' ? 'min' : (h.unit ?? '');
     return `${ci?.value ?? 0}/${h.target ?? 1} ${unit}`.trim();
