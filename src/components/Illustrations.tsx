@@ -3,13 +3,13 @@ const P = 'rgb(var(--primary))';
 const PS = 'rgb(var(--primary-soft))';
 const S3 = 'rgb(var(--surface-3))';
 const SU = 'rgb(var(--surface))';
-const G = '#34c77b';
+const G = 'rgb(var(--leaf))';
 
 export function PlantIllustration({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 200 160" className={className} aria-hidden>
       <ellipse cx="100" cy="146" rx="70" ry="8" fill={S3} />
-      <circle cx="152" cy="34" r="14" fill="#fcd34d" opacity=".8" />
+      <circle cx="152" cy="34" r="14" fill="rgb(var(--sun))" opacity=".8" />
       <path d="M100 112V62" stroke={G} strokeWidth="5" strokeLinecap="round" />
       <path d="M100 84c-20 0-32-12-34-30 20 0 32 12 34 30Z" fill={G} opacity=".85" />
       <path d="M100 72c16-2 28-14 30-32-18 2-28 14-30 32Z" fill="#6ee7a0" />
