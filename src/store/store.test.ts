@@ -62,6 +62,20 @@ describe('store: check-ins', () => {
     s().logSlip(id, D);
     expect(data().checkIns[ciKey(id, D)]).toMatchObject({ completed: false, value: 1 });
   });
+  it('logs a tiny version that counts, survives small steps and clears on a full check', () => {
+    s().addValue(id, D, 2);
+    const { next } = s().logTiny(id, D);
+    expect(next).toMatchObject({ completed: true, tiny: true, value: 2 });
+    s().addValue(id, D, 1);
+    expect(data().checkIns[ciKey(id, D)]).toMatchObject({ completed: true, tiny: true, value: 3 });
+    s().addValue(id, D, 5);
+    expect(data().checkIns[ciKey(id, D)]).toMatchObject({ completed: true, tiny: false, value: 8 });
+    s().toggleCheckIn(id, D);
+    expect(data().checkIns[ciKey(id, D)]).toBeUndefined();
+    s().logTiny(id, D);
+    s().skipDay(id, D);
+    expect(data().checkIns[ciKey(id, D)]).toMatchObject({ skipped: true, tiny: false, completed: false });
+  });
   it('keeps notes when un-completing', () => {
     s().setCheckIn(id, D, { note: 'hello', mood: 4 });
     s().toggleCheckIn(id, D);

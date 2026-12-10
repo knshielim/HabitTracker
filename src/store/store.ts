@@ -46,6 +46,8 @@ export interface StoreState extends PersistedRoot {
   addValue: (habitId: string, date: DateKey, delta: number) => { prev?: CheckIn; next?: CheckIn };
   skipDay: (habitId: string, date: DateKey) => { prev?: CheckIn; next?: CheckIn };
   logSlip: (habitId: string, date: DateKey) => { prev?: CheckIn; next?: CheckIn };
+  /** Log the habit's tiny version: completed, flagged `tiny`, keeping any value already logged. */
+  logTiny: (habitId: string, date: DateKey) => { prev?: CheckIn; next?: CheckIn };
   restoreCheckIn: (habitId: string, date: DateKey, prev: CheckIn | undefined) => void;
   /** Mark many (habit, day) pairs as rest days (true) or clear plain rest days (false). Returns what to restore for undo. */
   setRestDays: (slots: { habitId: string; date: DateKey }[], rest: boolean) => { habitId: string; date: DateKey; prev?: CheckIn }[];
@@ -260,10 +262,10 @@ export const useStore = create<StoreState>()(
             if (done) {
               // Un-complete: keep notes/mood, reset value.
               if (!c.note && !c.mood) return null;
-              return { ...c, completed: false, value: 0, skipped: false };
+              return { ...c, completed: false, value: 0, skipped: false, tiny: false };
             }
             const target = h.type === 'count' || h.type === 'duration' ? h.target ?? 1 : 1;
-            return { ...c, completed: true, skipped: false, frozen: false, value: Math.max(c.value, target), createdAt: prev?.completed ? c.createdAt : Date.now() };
+            return { ...c, completed: true, skipped: false, frozen: false, tiny: false, value: Math.max(c.value, target), createdAt: prev?.completed ? c.createdAt : Date.now() };
           }),
         addValue: (habitId, date, delta) =>
           writeCheckIn(habitId, date, (h, prev) => {
@@ -271,16 +273,19 @@ export const useStore = create<StoreState>()(
             const value = Math.max(0, Math.round((c.value + delta) * 100) / 100);
             const target = h.target ?? 1;
             if (value === 0 && !c.note && !c.mood) return null;
-            return { ...c, value, completed: value >= target, skipped: false, frozen: false };
+            const full = value >= target;
+            return { ...c, value, completed: full || !!c.tiny, tiny: full ? false : c.tiny, skipped: false, frozen: false };
           }),
         skipDay: (habitId, date) =>
           writeCheckIn(habitId, date, (_h, prev) => {
             const c = base(habitId, date, prev);
             if (prev?.skipped) return c.note || c.mood ? { ...c, skipped: false } : null;
-            return { ...c, skipped: true, completed: false, frozen: false, value: 0 };
+            return { ...c, skipped: true, completed: false, frozen: false, tiny: false, value: 0 };
           }),
         logSlip: (habitId, date) =>
           writeCheckIn(habitId, date, (_h, prev) => ({ ...base(habitId, date, prev), completed: false, value: 1, skipped: false })),
+        logTiny: (habitId, date) =>
+          writeCheckIn(habitId, date, (_h, prev) => ({ ...base(habitId, date, prev), completed: true, tiny: true, skipped: false, frozen: false })),
         restoreCheckIn: (habitId, date, prev) =>
           set((s) => {
             const a = active(s);
