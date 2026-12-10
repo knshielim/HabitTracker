@@ -20,10 +20,13 @@ export default {
         warning: { DEFAULT: c('warning'), strong: c('warning-strong'), soft: c('warning-soft') },
         danger: { DEFAULT: c('danger'), strong: c('danger-strong'), soft: c('danger-soft') },
         info: { DEFAULT: c('info'), strong: c('info-strong'), soft: c('info-soft') },
+        sun: { DEFAULT: c('sun'), strong: c('sun-strong'), soft: c('sun-soft') },
+        clay: c('clay'),
+        leaf: c('leaf'),
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
-        display: ['"Bricolage Grotesque Variable"', '"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Fraunces Variable"', 'Georgia', '"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         '2xs': ['0.6875rem', { lineHeight: '1rem' }],
@@ -34,6 +37,7 @@ export default {
         lg: 'var(--radius-lg)',
         xl: 'var(--radius-xl)',
         '2xl': 'var(--radius-2xl)',
+        leaf: 'var(--radius-leaf)',
       },
       boxShadow: {
         xs: 'var(--shadow-xs)',
@@ -48,11 +52,15 @@ export default {
         shimmer: { '100%': { transform: 'translateX(100%)' } },
         'pop-in': { '0%': { transform: 'scale(.6)', opacity: '0' }, '70%': { transform: 'scale(1.1)' }, '100%': { transform: 'scale(1)', opacity: '1' } },
         sway: { '0%,100%': { transform: 'rotate(-2deg)' }, '50%': { transform: 'rotate(2deg)' } },
+        grow: { '0%': { transform: 'scaleY(.2)', opacity: '0' }, '100%': { transform: 'scaleY(1)', opacity: '1' } },
+        'draw-in': { '0%': { strokeDashoffset: 'var(--len, 400)' }, '100%': { strokeDashoffset: '0' } },
       },
       animation: {
         shimmer: 'shimmer 1.6s infinite',
         'pop-in': 'pop-in .35s var(--ease-spring) both',
         sway: 'sway 5s ease-in-out infinite',
+        grow: 'grow .4s var(--ease-spring) both',
+        'draw-in': 'draw-in .9s var(--ease-out) both',
       },
     },
   },
