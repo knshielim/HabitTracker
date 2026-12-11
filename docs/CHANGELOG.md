@@ -2,6 +2,14 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.7.0] — 2026-12-11
+### Added
+- **Rest one habit:** "Rest for a while…" in any habit's menu turns just that habit's next few days (3, 7, 14 or a custom range, up to 30) into rest days while the others carry on. Its streak waits, the list shows a 🌴 *resting* badge, and its page offers "Back early" (or "Cancel rest" before it starts). Undo works on both.
+
+### Changed
+- Habit detail: the best-day card fills its row on tablets; Notes & moods says how each mood-only day felt, sums up the mood and shows six entries with "Show all".
+- Habits page and Insights card copy moved into `src/lib/i18n/en.ts`.
+
 ## [1.6.0] — 2026-12-10
 ### Added
 - **Habits-left badge:** when Sprig is installed as an app, its icon shows how many habits are still left today and clears once they're done (Badging API). On by default, switchable under Settings → Reminders & sound; browsers without the API skip it quietly.
