@@ -46,6 +46,7 @@ Sprig is designed to look like a cosy allotment at 7 am rather than another SaaS
 - 🧊 **Streak freezes.** Earn one for each 7-day streak; they're used automatically if you miss a day.
 - 😴 **Rest days** that never break a streak.
 - 🌴 **Take a break.** Going away or feeling unwell? Plan up to 30 days off and every habit in that stretch becomes a rest day — your streaks wait for you, and you can come back early.
+- 🩹 **Rest one habit.** Sore knee or exam week? Give a single habit a few days off from its menu while the rest of your garden carries on; its streak waits and it shows a 🌴 *resting* badge.
 - 🔗 **If-then plans.** Anchor a habit to something you already do ("After I pour my morning coffee…").
 - 🔁 **Never miss twice.** A gentle nudge when a habit slipped yesterday, because one miss is fine — two is the start of a new pattern.
 - 🔢 **Habits-left badge.** Install Sprig and its app icon shows how many habits are left today, clearing itself once you're done.
