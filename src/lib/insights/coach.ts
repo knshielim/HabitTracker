@@ -37,7 +37,7 @@ const PATTERNS: [CoachIntent, RegExp][] = [
   ['last-week', /\blast week\b/],
   ['this-week', /\b(this week|weekly)\b/],
   ['month', /\b(this month|month|monthly)\b/],
-  ['today', /\b(today|tonight|left to do|remaining)\b/],
+  ['today', /\b(today|tonight|left to do|remaining|(habits? (are )?|what'?s |what is |anything |are )left|still to do|to do now)\b/],
   ['streak', /\b(streak|in a row|chain)\b/],
   ['mood', /\b(mood|feel|feeling|happy|happier)\b/],
   ['suggest', /\b(suggest|recommend|advice|tip|improve|should i|new habit|what next|insight)\b/],
@@ -141,7 +141,17 @@ export function askCoach(
     case 'today': {
       const r = dayRatio(active, data.checkIns, today, ws);
       const left = r.due - r.done;
-      return { intent, text: left === 0 ? `All ${r.due} habits done today. Brilliant! 🎉` : `You've done ${r.done} of ${r.due} today — ${left} to go. You've got this.`, followUps: follow };
+      if (r.due === 0) return { intent, text: 'Nothing is due today, so enjoy the breather. 🌿', followUps: follow };
+      if (left === 0) return { intent, text: `All ${r.due} habits done today. Brilliant! 🎉`, followUps: follow };
+      // Name what's left (up to three) so the answer is something to act on.
+      const pending = active.filter((h) => {
+        if (!isDue(h, data.checkIns, today, ws)) return false;
+        const ci = getCheckIn(data.checkIns, h.id, today);
+        return !ci?.skipped && !ci?.frozen && !isSuccess(h, ci);
+      });
+      const names = pending.slice(0, 3).map((h) => `${h.emoji} ${h.name}`);
+      const more = pending.length > 3 ? ` and ${pending.length - 3} more` : '';
+      return { intent, habitId: pending[0]?.id, text: `You've done ${r.done} of ${r.due} today — ${left} to go: ${names.join(', ')}${more}. You've got this.`, followUps: ['I’m too tired today', ...follow].slice(0, 3) };
     }
     case 'streak': {
       if (habit) {

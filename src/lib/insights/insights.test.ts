@@ -249,3 +249,24 @@ describe('coach: coming back', () => {
     expect(askCoach('how do I start again?', data, TODAY).text).toContain('just do one thing today');
   });
 });
+
+describe('coach: what is left today', () => {
+  it('understands "how many habits are left?"', () => {
+    expect(detectIntent('how many habits are left?')).toBe('today');
+    expect(detectIntent("what's left?")).toBe('today');
+  });
+  it('names the habits still to do and skips rested ones', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', emoji: '📚', startDate: '2024-05-01' });
+    const b = makeHabit({ id: 'b', name: 'Stretch', emoji: '🤸', startDate: '2024-05-01' });
+    const c = makeHabit({ id: 'c', name: 'Journal', emoji: '📓', startDate: '2024-05-01' });
+    const data = withHabits([a, b, c], mapOf(...doneOn('a', [TODAY]), ci('c', TODAY, { value: 0, completed: false, skipped: true })));
+    const res = askCoach('what is left today?', data, TODAY);
+    expect(res.text).toContain('1 to go: 🤸 Stretch');
+    expect(res.text).not.toContain('Journal');
+    expect(res.habitId).toBe('b');
+  });
+  it('celebrates a finished day', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', startDate: '2024-05-01' });
+    expect(askCoach('anything left?', withHabits([a], mapOf(...doneOn('a', [TODAY]))), TODAY).text).toContain('done today');
+  });
+});
