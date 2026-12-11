@@ -1,6 +1,6 @@
 import { t } from '@/lib/i18n/en';
 import { formatPlan } from '@/lib/habits/cues';
-import { ArrowLeft, Flame, Pause, Pencil, Play, Timer, Trophy } from 'lucide-react';
+import { ArrowLeft, Flame, Palmtree, Pause, Pencil, Play, Timer, Trophy } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Bar, BarChart, Cell, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -21,6 +21,8 @@ import { getCheckIn, isSuccess, scheduleLabel } from '@/lib/habits/schedule';
 import { averageValue, habitRatio, habitWeekdayRates } from '@/lib/habits/stats';
 import { computeStreak } from '@/lib/habits/streaks';
 import { tuningSuggestion } from '@/lib/habits/tuning';
+import { endHabitRestSlots, habitRestRun } from '@/lib/habits/breaks';
+import { undoToast } from '@/lib/toast';
 import { MOODS } from './MoodPicker';
 import { HabitMenu } from './HabitMenu';
 import { useData, useStore } from '@/store/store';
@@ -54,7 +56,7 @@ export default function HabitDetailPage() {
       return { label: formatDate(s), ...r };
     });
     const notes = Object.values(m).filter((c) => c.habitId === habit.id && (c.note || c.mood)).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 20);
-    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, tinyDays: Object.values(m).filter((x) => x.habitId === habit.id && x.tiny && x.completed).length, tuning: tuningSuggestion(habit, m, today) };
+    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, tinyDays: Object.values(m).filter((x) => x.habitId === habit.id && x.tiny && x.completed).length, tuning: tuningSuggestion(habit, m, today), rest: habitRestRun(habit, m, today) };
   }, [habit, data.checkIns, today, ws]);
 
   if (!habit || !stats) {
@@ -103,6 +105,20 @@ export default function HabitDetailPage() {
           </div>
         </div>
       </Card>
+
+      {stats.rest && (
+        <Card role="status" className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><Palmtree className="size-5" aria-hidden /></span>
+          <p className="flex-1 text-sm">
+            <span className="font-semibold">{stats.rest.from > today ? `Resting from ${formatDate(stats.rest.from, { weekday: 'short', month: 'short', day: 'numeric' })}` : 'Resting'} until {formatDate(stats.rest.to, { weekday: 'short', month: 'short', day: 'numeric' })}.</span>{' '}
+            <span className="text-fg-muted">The streak waits for you; your other habits carry on as usual.</span>
+          </p>
+          <Button size="sm" variant="secondary" onClick={() => {
+            const undo = useStore.getState().setRestDays(endHabitRestSlots(habit, data.checkIns, stats.rest!.from, stats.rest!.to), false);
+            undoToast(`${habit.name} is back on`, () => useStore.getState().restoreCheckIns(undo), '🌱');
+          }}>{stats.rest.from > today ? 'Cancel rest' : 'Back early'}</Button>
+        </Card>
+      )}
 
       {stats.tuning && (
         <Card className="flex flex-col gap-3 border-primary/30 bg-primary-soft p-4 sm:flex-row sm:items-center">
