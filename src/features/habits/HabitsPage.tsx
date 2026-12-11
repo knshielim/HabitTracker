@@ -17,7 +17,8 @@ import { PlantIllustration, SearchIllustration } from '@/components/Illustration
 import { useToday } from '@/hooks/useToday';
 import { CATEGORIES, CATEGORY_KEYS, TIMES_OF_DAY, TIME_KEYS } from '@/lib/categories';
 import { HABIT_COLORS, habitColorVars } from '@/lib/colors';
-import { addDays, rangeKeys } from '@/lib/date';
+import { addDays, formatDate, rangeKeys } from '@/lib/date';
+import { habitRestRun } from '@/lib/habits/breaks';
 import { getCheckIn, isScheduled, isSuccess, scheduleLabel } from '@/lib/habits/schedule';
 import { habitRatio } from '@/lib/habits/stats';
 import { computeStreak } from '@/lib/habits/streaks';
@@ -37,7 +38,7 @@ function Dots({ habit, map, today }: { habit: Habit; map: CheckInMap; today: Dat
   const color = HABIT_COLORS[habit.color].fg;
   const done = days.filter((d) => isSuccess(habit, getCheckIn(map, habit.id, d))).length;
   return (
-    <div className="flex gap-[3px]" role="img" aria-label={`Completed ${done} of the last 14 days`}>
+    <div className="flex gap-[3px]" role="img" aria-label={t.habitsPage.last14(done)}>
       {days.map((d) => {
         const ci = getCheckIn(map, habit.id, d);
         const ok = isSuccess(habit, ci);
@@ -48,17 +49,22 @@ function Dots({ habit, map, today }: { habit: Habit; map: CheckInMap; today: Dat
   );
 }
 
+function RestBadge({ to, className }: { to: DateKey; className?: string }) {
+  const label = t.habitsPage.restingUntil(formatDate(to, { month: 'short', day: 'numeric' }));
+  return <Badge className={className} tone="primary" title={label}><span aria-hidden>🌴</span> {t.habitsPage.resting}<span className="sr-only">: {label}</span></Badge>;
+}
+
 function useHabitStats(habit: Habit, map: CheckInMap, today: DateKey, ws: 0 | 1) {
-  return useMemo(() => ({ streak: computeStreak(habit, map, today, ws), rate: habitRatio(habit, map, addDays(today, -29), today, ws).rate }), [habit, map, today, ws]);
+  return useMemo(() => ({ streak: computeStreak(habit, map, today, ws), rate: habitRatio(habit, map, addDays(today, -29), today, ws).rate, rest: habitRestRun(habit, map, today) }), [habit, map, today, ws]);
 }
 
 function HabitRow({ habit, map, today, ws, sortable }: { habit: Habit; map: CheckInMap; today: DateKey; ws: 0 | 1; sortable: boolean }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: habit.id, disabled: !sortable });
-  const { streak, rate } = useHabitStats(habit, map, today, ws);
+  const { streak, rate, rest } = useHabitStats(habit, map, today, ws);
   return (
     <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }} className={cn('flex items-center gap-3 border-b border-border px-3 py-3 last:border-0 sm:px-4', isDragging && 'relative z-10 rounded-lg bg-surface shadow-pop')}>
       {sortable && (
-        <button {...attributes} {...listeners} className="cursor-grab touch-none rounded p-1 text-fg-subtle hover:bg-surface-2 active:cursor-grabbing" aria-label={`Reorder ${habit.name}. Use arrow keys after pressing space.`}>
+        <button {...attributes} {...listeners} className="cursor-grab touch-none rounded p-1 text-fg-subtle hover:bg-surface-2 active:cursor-grabbing" aria-label={t.habitsPage.reorderLabel(habit.name)}>
           <GripVertical className="size-4" />
         </button>
       )}
@@ -68,12 +74,13 @@ function HabitRow({ habit, map, today, ws, sortable }: { habit: Habit; map: Chec
         <p className="truncate text-xs text-fg-muted">
           {scheduleLabel(habit)} · {TIMES_OF_DAY[habit.timeOfDay].label} · {CATEGORIES[habit.category].label}
           {habit.status !== 'active' && <Badge className="ml-2" tone={habit.status === 'paused' ? 'warning' : 'neutral'}>{habit.status}</Badge>}
+          {rest && <RestBadge to={rest.to} className="ml-2" />}
         </p>
       </div>
       <div className="hidden md:block"><Dots habit={habit} map={map} today={today} /></div>
       <div className="hidden w-16 text-right sm:block">
         <p className="text-sm font-bold tabular-nums">{rate}%</p>
-        <p className="text-[11px] text-fg-muted">30 days</p>
+        <p className="text-[11px] text-fg-muted">{t.habitsPage.days30}</p>
       </div>
       <div className="w-14 text-right">
         <p className={cn('inline-flex items-center gap-0.5 text-sm font-bold tabular-nums', streak.current > 0 && 'habit-text')} style={habitColorVars(habit.color)}><Flame className="size-3.5" aria-hidden />{streak.current}</p>
@@ -85,7 +92,7 @@ function HabitRow({ habit, map, today, ws, sortable }: { habit: Habit; map: Chec
 }
 
 function HabitGridCard({ habit, map, today, ws }: { habit: Habit; map: CheckInMap; today: DateKey; ws: 0 | 1 }) {
-  const { streak, rate } = useHabitStats(habit, map, today, ws);
+  const { streak, rate, rest } = useHabitStats(habit, map, today, ws);
   const c = HABIT_COLORS[habit.color];
   return (
     <Card interactive className="relative flex flex-col overflow-hidden p-5">
@@ -98,10 +105,11 @@ function HabitGridCard({ habit, map, today, ws }: { habit: Habit; map: CheckInMa
       <p className="text-xs text-fg-muted">{scheduleLabel(habit)} · {TIMES_OF_DAY[habit.timeOfDay].label}</p>
       <div className="my-4"><Dots habit={habit} map={map} today={today} /></div>
       <div className="mt-auto grid grid-cols-2 gap-2 rounded-lg bg-surface-2 p-3 text-center">
-        <div><p className="habit-text font-display text-lg font-bold" style={habitColorVars(habit.color)}>{streak.current}</p><p className="text-[11px] text-fg-muted">{streak.unit} streak</p></div>
-        <div><p className="font-display text-lg font-bold">{rate}%</p><p className="text-[11px] text-fg-muted">last 30 days</p></div>
+        <div><p className="habit-text font-display text-lg font-bold" style={habitColorVars(habit.color)}>{streak.current}</p><p className="text-[11px] text-fg-muted">{t.habitsPage.streakUnit(streak.unit)}</p></div>
+        <div><p className="font-display text-lg font-bold">{rate}%</p><p className="text-[11px] text-fg-muted">{t.habitsPage.last30}</p></div>
       </div>
       {habit.status !== 'active' && <Badge className="absolute right-12 top-5" tone={habit.status === 'paused' ? 'warning' : 'neutral'}>{habit.status}</Badge>}
+      {rest && <RestBadge to={rest.to} className="absolute right-12 top-5" />}
     </Card>
   );
 }
@@ -157,52 +165,52 @@ export default function HabitsPage() {
       {params.get('focus') && (
         <Card className="mb-5 flex flex-col gap-3 border-primary/30 bg-primary-soft p-4 sm:flex-row sm:items-center">
           <Timer className="size-5 shrink-0 text-primary" aria-hidden />
-          <p className="flex-1 text-sm font-medium">{durationHabits.length ? 'Pick a habit to start a focus session:' : 'Focus timers work with duration habits — create one (e.g. “Read 20 min”) to start.'}</p>
+          <p className="flex-1 text-sm font-medium">{durationHabits.length ? t.habitsPage.focusPick : t.habitsPage.focusNone}</p>
           <div className="flex flex-wrap gap-2">
             {durationHabits.map((h) => (
               <Button key={h.id} size="sm" variant="secondary" onClick={() => { startFocus(h.id, h.target ?? 25, today); setParams({}); }}>{h.emoji} {h.name}</Button>
             ))}
-            <button onClick={() => setParams({})} className="rounded-md p-1.5 text-fg-muted hover:bg-surface" aria-label="Dismiss"><X className="size-4" /></button>
+            <button onClick={() => setParams({})} className="rounded-md p-1.5 text-fg-muted hover:bg-surface" aria-label={t.habitsPage.dismiss}><X className="size-4" /></button>
           </div>
         </Card>
       )}
 
       <Tabs value={tab} onValueChange={(v) => setParams(v === 'habits' ? {} : { tab: v }, { replace: true })}>
         <TabsList className="mb-5">
-          <TabsTrigger value="habits">My habits</TabsTrigger>
-          <TabsTrigger value="routines">Routines</TabsTrigger>
-          <TabsTrigger value="templates">Templates</TabsTrigger>
+          <TabsTrigger value="habits">{t.habitsPage.tabs.habits}</TabsTrigger>
+          <TabsTrigger value="routines">{t.habitsPage.tabs.routines}</TabsTrigger>
+          <TabsTrigger value="templates">{t.habitsPage.tabs.templates}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="habits">
           <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
-              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search habits…" aria-label="Search habits" className="pl-9" />
+              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.habitsPage.search} aria-label={t.habitsPage.searchLabel} className="pl-9" />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Segmented size="sm" label="Status" value={status} onChange={setStatus} options={[{ value: 'active', label: 'Active' }, { value: 'paused', label: 'Paused' }, { value: 'archived', label: 'Archived' }, { value: 'all', label: 'All' }]} />
-              <Select aria-label="Filter by category" value={cat} onChange={(e) => setCat(e.target.value as Category | 'all')} className="h-9 w-[150px] text-xs">
-                <option value="all">All categories</option>
+              <Segmented size="sm" label={t.habitsPage.status.label} value={status} onChange={setStatus} options={(['active', 'paused', 'archived', 'all'] as const).map((v) => ({ value: v, label: t.habitsPage.status[v] }))} />
+              <Select aria-label={t.habitsPage.categoryLabel} value={cat} onChange={(e) => setCat(e.target.value as Category | 'all')} className="h-9 w-[150px] text-xs">
+                <option value="all">{t.habitsPage.allCategories}</option>
                 {CATEGORY_KEYS.map((c) => <option key={c} value={c}>{CATEGORIES[c].emoji} {CATEGORIES[c].label}</option>)}
               </Select>
-              <Select aria-label="Filter by time of day" value={tod} onChange={(e) => setTod(e.target.value as TimeOfDay | 'all')} className="h-9 w-[140px] text-xs">
-                <option value="all">Any time</option>
+              <Select aria-label={t.habitsPage.timeLabel} value={tod} onChange={(e) => setTod(e.target.value as TimeOfDay | 'all')} className="h-9 w-[140px] text-xs">
+                <option value="all">{t.habitsPage.anyTime}</option>
                 {TIME_KEYS.map((k) => <option key={k} value={k}>{TIMES_OF_DAY[k].emoji} {TIMES_OF_DAY[k].label}</option>)}
               </Select>
-              <Segmented size="sm" label="View" value={view} onChange={setViewPersist} options={[{ value: 'list', label: <span className="sr-only">List view</span>, icon: <List />, title: 'List' }, { value: 'grid', label: <span className="sr-only">Grid view</span>, icon: <LayoutGrid />, title: 'Grid' }]} />
+              <Segmented size="sm" label={t.habitsPage.view.label} value={view} onChange={setViewPersist} options={[{ value: 'list', label: <span className="sr-only">{t.habitsPage.view.listSr}</span>, icon: <List />, title: t.habitsPage.view.list }, { value: 'grid', label: <span className="sr-only">{t.habitsPage.view.gridSr}</span>, icon: <LayoutGrid />, title: t.habitsPage.view.grid }]} />
             </div>
           </div>
 
           {data.habits.length === 0 ? (
-            <Card><EmptyState illustration={<PlantIllustration />} title={t.empty.habitsTitle} body={t.empty.habitsBody} action={<div className="flex gap-2"><Button onClick={() => openEditor()}><Plus /> Create habit</Button><Button variant="secondary" onClick={() => setParams({ tab: 'templates' })}>Browse templates</Button></div>} /></Card>
+            <Card><EmptyState illustration={<PlantIllustration />} title={t.empty.habitsTitle} body={t.empty.habitsBody} action={<div className="flex gap-2"><Button onClick={() => openEditor()}><Plus /> {t.habitsPage.create}</Button><Button variant="secondary" onClick={() => setParams({ tab: 'templates' })}>{t.habitsPage.browseTemplates}</Button></div>} /></Card>
           ) : filtered.length === 0 ? (
-            <Card><EmptyState illustration={<SearchIllustration />} title={t.empty.searchTitle} body={status !== 'active' && !filtersActive ? `No ${status} habits right now.` : t.empty.searchBody} action={filtersActive ? <Button variant="secondary" onClick={() => { setQ(''); setCat('all'); setTod('all'); }}>Clear filters</Button> : undefined} /></Card>
+            <Card><EmptyState illustration={<SearchIllustration />} title={t.empty.searchTitle} body={status !== 'active' && !filtersActive ? t.habitsPage.noneWithStatus(status) : t.empty.searchBody} action={filtersActive ? <Button variant="secondary" onClick={() => { setQ(''); setCat('all'); setTod('all'); }}>{t.habitsPage.clearFilters}</Button> : undefined} /></Card>
           ) : view === 'list' ? (
             <Card className="overflow-hidden">
               <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
                 <SortableContext items={filtered.map((h) => h.id)} strategy={verticalListSortingStrategy}>
-                  <ul aria-label="Habits">
+                  <ul aria-label={t.habitsPage.listLabel}>
                     {filtered.map((h) => <HabitRow key={h.id} habit={h} map={data.checkIns} today={today} ws={ws} sortable={sortable} />)}
                   </ul>
                 </SortableContext>
@@ -213,7 +221,7 @@ export default function HabitsPage() {
               {filtered.map((h) => <HabitGridCard key={h.id} habit={h} map={data.checkIns} today={today} ws={ws} />)}
             </div>
           )}
-          {sortable && filtered.length > 1 && <p className="mt-3 text-xs text-fg-muted">Tip: drag the handles to reorder — your Today list follows this order.</p>}
+          {sortable && filtered.length > 1 && <p className="mt-3 text-xs text-fg-muted">{t.habitsPage.reorderTip}</p>}
           <GardenBed habits={data.habits} map={data.checkIns} today={today} ws={ws} />
         </TabsContent>
         <TabsContent value="routines"><RoutinesTab /></TabsContent>
