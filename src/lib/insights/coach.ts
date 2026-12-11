@@ -3,7 +3,7 @@ import { buildContext } from '../gamification/context';
 import { evaluateAchievements, nextAchievements } from '../gamification/achievements';
 import { computeXp, levelFromXp, levelTitle } from '../gamification/xp';
 import { dayRatio, habitRatio, habitWeekdayRates, rangeRatio, globalStreak, averageValue } from '../habits/stats';
-import { currentBreak } from '../habits/breaks';
+import { currentBreak, habitRestRun } from '../habits/breaks';
 import { awayStretch, restartHabit } from '../habits/comeback';
 import { getCheckIn, isDue, isSuccess } from '../habits/schedule';
 import { computeStreak } from '../habits/streaks';
@@ -29,7 +29,7 @@ const PATTERNS: [CoachIntent, RegExp][] = [
   ['help', /\b(help|what can you|how do you work|commands?)\b/],
   ['backup', /\b(back ?ups?|backed up|export\w*|(is )?my data (safe|saved)|lose my (data|progress|habits)|clear(ing)? (my )?(browser|cache|site data))\b/],
   ['comeback', /\b(fell off|fallen off|been away|i'?m back|back again|restart\w*|start(ing)? (over|again)|(get|getting) back on track|lapsed|gave up|lost (my )?(streak|motivation))\b/],
-  ['break', /\b(break|holiday|vacation|travel\w*|trip|going away|sick|unwell|ill)\b/],
+  ['break', /\b(break|holiday|vacation|travel\w*|trip|going away|sick|unwell|ill|injur\w*|sore|rest (?:my|one|a|the|it|this))\b/],
   ['tiny', /\b(tiny|small(er)? version|too tired|tired|low[- ]energy|no energy|exhausted|bare minimum|minimum)\b/],
   ['skip-pattern', /\b(skip|miss|forget|fail|struggle)\w*\b/],
   ['best-habit', /\b(best|strongest|top|most consistent|favou?rite)\b/],
@@ -106,9 +106,15 @@ export function askCoach(
       const brk = currentBreak(data.habits, data.checkIns, today);
       if (brk) return { intent, text: `You're on a break until **${formatDate(brk.to, { weekday: 'long', month: 'short', day: 'numeric' })}** 🌴 Your streaks are paused, not lost. Back sooner? Tap “I'm back early” on the Overview.`, followUps: follow };
       const tokens = data.profile.freezeTokens;
+      const resting = data.habits
+        .map((h) => ({ h, run: habitRestRun(h, data.checkIns, today) }))
+        .filter((x): x is { h: (typeof data.habits)[number]; run: NonNullable<ReturnType<typeof habitRestRun>> } => !!x.run);
+      const restingLine = resting.length
+        ? `\n\nResting right now: ${resting.map(({ h, run }) => `**${h.name}** until ${formatDate(run.to, { weekday: 'short', month: 'short', day: 'numeric' })}`).join(', ')} 🌴`
+        : '';
       return {
         intent,
-        text: `Life happens! Open **Calendar → Take a break** (or press Ctrl/⌘ K and type “break”) and pick your dates — every habit in that stretch becomes a rest day, so your streaks wait for you. For a single surprise miss you also hold ${tokens} streak freeze${tokens === 1 ? '' : 's'}, which I apply automatically.`,
+        text: `Life happens! Open **Calendar → Take a break** (or press Ctrl/⌘ K and type “break”) and pick your dates — every habit in that stretch becomes a rest day, so your streaks wait for you. Only one habit needs time off, like a run with a sore knee? Choose **Rest for a while…** in its ⋯ menu and the others carry on. For a single surprise miss you also hold ${tokens} streak freeze${tokens === 1 ? '' : 's'}, which I apply automatically.${restingLine}`,
         followUps: ['What’s my longest streak?', 'How did I do last week?'],
       };
     }
