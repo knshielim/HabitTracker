@@ -2,6 +2,7 @@ import { t } from '@/lib/i18n/en';
 import { formatPlan } from '@/lib/habits/cues';
 import { ArrowLeft, Flame, Palmtree, Pause, Pencil, Play, Timer, Trophy } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Bar, BarChart, Cell, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Button } from '@/components/ui/button';
@@ -50,6 +51,7 @@ export default function HabitDetailPage() {
   const { toggle, setStatus } = useHabitActions();
   const startFocus = useFocus((s) => s.start);
   const [showAllNotes, setShowAllNotes] = useState(false);
+  const animate = !useReducedMotion();
   const habit = data.habits.find((h) => h.id === id);
   const ws = data.profile.settings.weekStart;
 
@@ -184,7 +186,7 @@ export default function HabitDetailPage() {
                 <XAxis dataKey="label" {...axisProps} interval="preserveStartEnd" minTickGap={24} />
                 <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={40} />
                 <Tooltip content={({ active, payload }) => { const p = payload?.[0]?.payload as (typeof stats.trend)[number] | undefined; return active && p ? <ChartTooltipBox title={`Week of ${p.label}`} rows={[{ label: 'Completed', value: `${p.done}/${p.due} · ${p.rate}%`, color: c.fg }]} /> : null; }} />
-                <Line type="monotone" dataKey="rate" stroke={c.fg} strokeWidth={2.5} dot={{ r: 3, fill: c.fg }} />
+                <Line type="monotone" dataKey="rate" stroke={c.fg} strokeWidth={2.5} dot={{ r: 3, fill: c.fg }} isAnimationActive={animate} />
               </LineChart>
             </ResponsiveContainer>
           </figure>
@@ -198,7 +200,7 @@ export default function HabitDetailPage() {
                 <XAxis dataKey="label" {...axisProps} />
                 <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={40} />
                 <Tooltip cursor={{ fill: 'rgb(var(--surface-2))' }} content={({ active, payload }) => { const p = payload?.[0]?.payload as { day: number; done: number; due: number; rate: number } | undefined; return active && p ? <ChartTooltipBox title={DAY_LONG[p.day]} rows={[{ label: 'Completed', value: `${p.done}/${p.due} · ${p.rate}%`, color: c.fg }]} /> : null; }} />
-                <Bar dataKey="rate" radius={[6, 6, 6, 6]} maxBarSize={32}>
+                <Bar dataKey="rate" radius={[6, 6, 6, 6]} maxBarSize={32} isAnimationActive={animate}>
                   {stats.wd.map((w) => <Cell key={w.day} fill={stats.best && w.day === stats.best.day ? c.fg : `${c.fg}80`} />)}
                 </Bar>
               </BarChart>
