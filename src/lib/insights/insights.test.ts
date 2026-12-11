@@ -270,3 +270,17 @@ describe('coach: what is left today', () => {
     expect(askCoach('anything left?', withHabits([a], mapOf(...doneOn('a', [TODAY]))), TODAY).text).toContain('done today');
   });
 });
+
+describe('coach: resting one habit', () => {
+  it('routes injury questions to the break answer and names resting habits', () => {
+    expect(detectIntent('my knee is sore, can I rest my run?')).toBe('break');
+    expect(detectIntent('I got injured')).toBe('break');
+    const run = makeHabit({ id: 'r', name: 'Run', startDate: '2024-05-01' });
+    const read = makeHabit({ id: 'b', name: 'Read', startDate: '2024-05-01' });
+    const rest = mapOf(...[1, 2, 3].map((i) => ci('r', addDays(TODAY, i), { skipped: true, completed: false, value: 0 })));
+    const text = askCoach('I hurt my knee, I am injured', withHabits([run, read], rest), TODAY).text;
+    expect(text).toContain('Rest for a while');
+    expect(text).toMatch(/Resting right now: \*\*Run\*\* until/);
+    expect(text).not.toMatch(/\*\*Read\*\* until/);
+  });
+});
