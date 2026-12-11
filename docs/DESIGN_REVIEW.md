@@ -94,3 +94,10 @@ Shot at 390×844 with a tiny version logged today.
 - **Habit editor, Schedule step:** the time-of-day picker is emoji-only on phones (🌅 ☀️ 🌙 🕐), which is a guessing game. The chosen option is now named underneath.
 - **Coach panel:** the generic robot avatar was the only off-brand icon left; the coach now has the sprout doodle as its face. With only the greeting showing, the panel was a large empty column; a sprout and hills now sit in that space until the first question is asked (they leave once the conversation starts).
 - *Checked and left as is:* the coach in dark mode keeps AA contrast on bubbles, chips and the privacy line; the desktop sheet keeps the dashboard readable behind it.
+
+## Round 9 (run 9): Habits grid and Habit detail at 768px, Settings on a 360px phone
+
+- **Habit detail at 768px:** "Best day of the week" sat alone in half of a two-column row, leaving a blank hole beside it. On tablets it now spans the row (it rejoins the four-across row at `xl`).
+- **Notes & moods:** twenty rows of "Mood logged" read like a server log. Mood-only rows now say how it felt ("Felt great"), the header sums it up ("31 reflections · mostly 😄 great") and the list shows six with "Show all".
+- **Resting a single habit (new):** the rest dialog reads "Give Read a rest" with A few days / A week / Two weeks presets; a resting habit gets a 🌴 "resting" badge in the list and grid and a calm "Resting until…" note with "Back early" on its page.
+- *Checked and left as is:* the Habits grid at 768px keeps two even columns with the garden bed below; the Settings "Habits-left badge" row on a 360px phone wraps cleanly beside its switch in both themes.
