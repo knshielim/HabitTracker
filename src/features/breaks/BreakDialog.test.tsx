@@ -42,4 +42,21 @@ describe('Take a break', () => {
     rerender(<BreakBanner data={data()} today={today} />);
     expect(screen.queryByText(/on a break/)).not.toBeInTheDocument();
   });
+
+  it('rests just one habit when opened from its menu', async () => {
+    act(() => {
+      useStore.getState().addHabit({ name: 'Run', emoji: '🏃', color: 'orange', category: 'fitness', type: 'boolean', schedule: { kind: 'daily' }, timeOfDay: 'morning', reminders: [], startDate: '2024-01-01' });
+      const run = data().habits.find((h) => h.name === 'Run')!;
+      useUI.getState().set({ breakDialog: true, breakHabitId: run.id });
+    });
+    render(<BreakDialog />);
+    expect(screen.getByRole('heading', { name: /Rest Run/ })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'A week' }));
+    expect(screen.getByText(/7 days · 7 rest days for Run/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Rest habit' }));
+    const skipped = Object.values(data().checkIns).filter((c) => c.skipped);
+    expect(skipped).toHaveLength(7);
+    expect(new Set(skipped.map((c) => c.habitId)).size).toBe(1);
+    expect(useUI.getState().breakHabitId).toBeNull();
+  });
 });
