@@ -9,6 +9,7 @@ import { addDays, formatDate, startOfWeekKey } from '@/lib/date';
 import { dailySeries } from '@/lib/habits/stats';
 import type { DateKey, ProfileData } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n/en';
 
 export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileData; today: DateKey; date: DateKey; onSelectDay: (d: DateKey) => void }) {
   const [which, setWhich] = useState<'this' | 'last'>('this');
@@ -36,11 +37,11 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
   return (
     <Card className="flex flex-col">
       <CardHeader
-        title="Weekly Progress"
+        title={t.cards.weekly}
         action={
           <Select aria-label="Choose week" value={which} onChange={(e) => setWhich(e.target.value as 'this' | 'last')} className="h-8 w-[118px] text-xs">
-            <option value="this">This Week</option>
-            <option value="last">Last Week</option>
+            <option value="this">{t.cards.thisWeek}</option>
+            <option value="last">{t.cards.lastWeek}</option>
           </Select>
         }
       />
@@ -75,7 +76,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
       </figure>
       <div className="m-5 mt-3 flex items-center justify-between rounded-2xl border border-dashed border-border bg-surface-2/70 px-4 py-3">
         <div>
-          <p className="text-xs text-fg-muted">Weekly Average</p>
+          <p className="text-xs text-fg-muted">{t.cards.weeklyAverage}</p>
           <p className="num text-2xl font-semibold">{avg}%</p>
         </div>
         <p className={cn('inline-flex items-center gap-1 text-xs font-semibold', up ? 'text-success-strong' : 'text-fg-muted')}>

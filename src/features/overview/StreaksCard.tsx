@@ -6,6 +6,7 @@ import { ProgressBar } from '@/components/ui/progress';
 import { HABIT_COLORS } from '@/lib/colors';
 import { computeStreak } from '@/lib/habits/streaks';
 import type { DateKey, ProfileData } from '@/lib/types';
+import { t } from '@/lib/i18n/en';
 
 export function StreaksCard({ data, today }: { data: ProfileData; today: DateKey }) {
   const rows = useMemo(
@@ -20,7 +21,7 @@ export function StreaksCard({ data, today }: { data: ProfileData; today: DateKey
   const max = Math.max(7, ...rows.map((r) => Math.max(r.s.current, r.s.best)));
   return (
     <Card className="flex flex-col">
-      <CardHeader title="Habit Streaks" action={<Link to="/habits" className="text-sm font-semibold text-primary hover:underline">View All</Link>} />
+      <CardHeader title={t.cards.streaks} action={<Link to="/habits" className="text-sm font-semibold text-primary hover:underline">{t.cards.viewAll}</Link>} />
       <ul className="flex-1 space-y-4 p-5">
         {rows.length === 0 && <li className="py-8 text-center text-sm text-fg-muted">Streaks appear after your first check-in 🔥</li>}
         {rows.map(({ h, s }) => (
