@@ -7,6 +7,7 @@ import { ChartTooltipBox, axisProps, gridProps } from '@/components/charts/Chart
 import { addDays, endOfMonthKey, formatDate, startOfMonthKey } from '@/lib/date';
 import { dailySeries } from '@/lib/habits/stats';
 import type { DateKey, ProfileData } from '@/lib/types';
+import { t } from '@/lib/i18n/en';
 
 type Range = 'month' | 'last' | '90';
 
@@ -42,13 +43,13 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
   return (
     <Card className="flex flex-col">
       <CardHeader
-        title="Monthly Progress"
-        subtitle={`Average ${avg}% · ${range === '90' ? '7-day rolling average' : 'daily completion'}`}
+        title={t.cards.monthly}
+        subtitle={t.cards.monthlySub(avg, range === '90')}
         action={
           <Select aria-label="Choose range" value={range} onChange={(e) => setRange(e.target.value as Range)} className="h-8 w-[128px] text-xs">
-            <option value="month">This Month</option>
-            <option value="last">Last Month</option>
-            <option value="90">Last 90 days</option>
+            <option value="month">{t.cards.thisMonth}</option>
+            <option value="last">{t.cards.lastMonth}</option>
+            <option value="90">{t.cards.last90}</option>
           </Select>
         }
       />

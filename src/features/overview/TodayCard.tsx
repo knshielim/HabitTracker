@@ -31,8 +31,8 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
   return (
     <Card className="flex flex-col">
       <CardHeader
-        title={date === today ? "Today's Habits" : `Habits · ${friendlyDay(date, today)}`}
-        subtitle={habits.length ? `${doneCount} of ${habits.length} done` : undefined}
+        title={date === today ? t.cards.today : t.cards.todayOn(friendlyDay(date, today))}
+        subtitle={habits.length ? t.cards.doneOf(doneCount, habits.length) : undefined}
         action={
           habits.length > 0 && doneCount === habits.length ? <Badge tone="success">All done 🎉</Badge> : undefined
         }

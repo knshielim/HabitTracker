@@ -124,7 +124,7 @@ export default function OverviewPage() {
           <TodayCard data={data} date={date} today={today} />
         </motion.div>
         <motion.div {...fade(3)}>
-          <Suspense fallback={<ChartCardSkeleton title="Weekly Progress" height={300} />}>
+          <Suspense fallback={<ChartCardSkeleton title={t.cards.weekly} height={300} />}>
             <WeeklyCard data={data} today={today} date={date} onSelectDay={setDate} />
           </Suspense>
         </motion.div>
@@ -135,7 +135,7 @@ export default function OverviewPage() {
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <motion.div {...fade(5)} className="xl:col-span-2">
-          <Suspense fallback={<ChartCardSkeleton title="Monthly Progress" height={260} />}>
+          <Suspense fallback={<ChartCardSkeleton title={t.cards.monthly} height={260} />}>
             <MonthlyCard data={data} today={today} onSelectDay={(d) => (d >= addDays(today, -backfill) ? setDate(d) : undefined)} />
           </Suspense>
         </motion.div>
@@ -153,7 +153,7 @@ export default function OverviewPage() {
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <motion.div {...fade(8)} className="xl:col-span-3">
           <Card className="h-full">
-            <CardHeader title="Your year at a glance" subtitle="Each square is a day — darker means more habits completed." action={<Link to="/calendar" className="text-sm font-semibold text-primary hover:underline">Open calendar</Link>} />
+            <CardHeader title={t.cards.year} subtitle={t.cards.yearSub} action={<Link to="/calendar" className="text-sm font-semibold text-primary hover:underline">{t.cards.openCalendar}</Link>} />
             <div className="p-5">
               <YearHeatmap habits={data.habits} checkIns={data.checkIns} today={today} weekStart={ws} onSelectDay={(d) => (d >= addDays(today, -backfill) ? setDate(d) : useUI.getState().set({ dayPanel: d }))} />
             </div>

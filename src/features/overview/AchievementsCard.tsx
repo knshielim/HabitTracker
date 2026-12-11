@@ -5,6 +5,7 @@ import { HexBadge } from '@/components/HexBadge';
 import { ACHIEVEMENT_BY_ID, evaluateAchievements, nextAchievements } from '@/lib/gamification/achievements';
 import { buildContext } from '@/lib/gamification/context';
 import type { DateKey, ProfileData } from '@/lib/types';
+import { t } from '@/lib/i18n/en';
 
 export function AchievementsCard({ data, today }: { data: ProfileData; today: DateKey }) {
   const items = useMemo(() => {
@@ -18,7 +19,7 @@ export function AchievementsCard({ data, today }: { data: ProfileData; today: Da
   }, [data, today]);
   return (
     <Card className="flex flex-col">
-      <CardHeader title="Achievements" subtitle={`${Object.keys(data.achievements).length} unlocked`} action={<Link to="/achievements" className="text-sm font-semibold text-primary hover:underline">View All</Link>} />
+      <CardHeader title={t.cards.achievements} subtitle={t.cards.unlocked(Object.keys(data.achievements).length)} action={<Link to="/achievements" className="text-sm font-semibold text-primary hover:underline">{t.cards.viewAll}</Link>} />
       <ul className="grid flex-1 grid-cols-2 gap-3 p-5 sm:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4">
         {items.length === 0 && <li className="col-span-full py-6 text-center text-sm text-fg-muted">Complete your first habit to earn a badge 🌱</li>}
         {items.map(({ def, locked, progress }) => (
