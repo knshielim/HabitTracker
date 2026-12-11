@@ -1,7 +1,7 @@
 import { t } from '@/lib/i18n/en';
 import { formatPlan } from '@/lib/habits/cues';
 import { ArrowLeft, Flame, Palmtree, Pause, Pencil, Play, Timer, Trophy } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Bar, BarChart, Cell, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Button } from '@/components/ui/button';
@@ -31,6 +31,16 @@ import { useFocus } from '@/features/focus/focusStore';
 import { toast } from '@/lib/toast';
 
 const DAY_LONG = weekdayNames(0, 'long');
+const NOTES_PREVIEW = 6;
+
+/** "Mostly great" style one-liner for the moods logged on a habit. */
+function summariseMoods(moods: number[]): string {
+  if (!moods.length) return 'no moods yet';
+  const counts = [0, 0, 0, 0, 0];
+  for (const m of moods) counts[m - 1]++;
+  const top = counts.indexOf(Math.max(...counts));
+  return `mostly ${MOODS[top].emoji} ${MOODS[top].label.toLowerCase()}`;
+}
 
 export default function HabitDetailPage() {
   const { id } = useParams();
@@ -39,6 +49,7 @@ export default function HabitDetailPage() {
   const nav = useNavigate();
   const { toggle, setStatus } = useHabitActions();
   const startFocus = useFocus((s) => s.start);
+  const [showAllNotes, setShowAllNotes] = useState(false);
   const habit = data.habits.find((h) => h.id === id);
   const ws = data.profile.settings.weekStart;
 
@@ -55,8 +66,8 @@ export default function HabitDetailPage() {
       const r = habitRatio(habit, m, s, addDays(s, 6) > today ? today : addDays(s, 6), ws);
       return { label: formatDate(s), ...r };
     });
-    const notes = Object.values(m).filter((c) => c.habitId === habit.id && (c.note || c.mood)).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 20);
-    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, tinyDays: Object.values(m).filter((x) => x.habitId === habit.id && x.tiny && x.completed).length, tuning: tuningSuggestion(habit, m, today), rest: habitRestRun(habit, m, today) };
+    const notes = Object.values(m).filter((c) => c.habitId === habit.id && (c.note || c.mood)).sort((a, b) => (a.date < b.date ? 1 : -1));
+    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, moodSummary: summariseMoods(notes.filter((x) => x.mood).map((x) => x.mood!)), tinyDays: Object.values(m).filter((x) => x.habitId === habit.id && x.tiny && x.completed).length, tuning: tuningSuggestion(habit, m, today), rest: habitRestRun(habit, m, today) };
   }, [habit, data.checkIns, today, ws]);
 
   if (!habit || !stats) {
@@ -149,7 +160,7 @@ export default function HabitDetailPage() {
             </div>
           ))}
         </Card>
-        <Card className="p-5">
+        <Card className="p-5 sm:col-span-2 xl:col-span-1">
           <p className="text-sm text-fg-muted">{measurable ? 'Average per day (30d)' : 'Best day of the week'}</p>
           <p className="mt-1 font-display text-2xl font-bold">
             {measurable ? `${stats.avg} ${habit.type === 'duration' ? 'min' : habit.unit}` : stats.best ? DAY_LONG[stats.best.day] : '—'}
@@ -197,21 +208,28 @@ export default function HabitDetailPage() {
       </div>
 
       <Card>
-        <CardHeader title="Notes & moods" subtitle="Your reflections on this habit" />
+        <CardHeader title="Notes & moods" subtitle={stats.notes.length ? `${stats.notes.length} reflections · ${stats.moodSummary}` : 'Your reflections on this habit'} />
         {stats.notes.length === 0 ? (
           <p className="p-5 text-sm text-fg-muted">No notes yet. Use the ⋯ menu on a check-in to add how it felt — future you will love reading them.</p>
         ) : (
           <ul className="divide-y divide-border">
-            {stats.notes.map((n) => (
+            {stats.notes.slice(0, showAllNotes ? undefined : NOTES_PREVIEW).map((n) => (
               <li key={n.id} className="flex gap-3 px-5 py-3">
                 <span className="text-xl" aria-label={n.mood ? MOODS[n.mood - 1].label : undefined}>{n.mood ? MOODS[n.mood - 1].emoji : '📝'}</span>
                 <div>
                   <p className="text-xs font-medium text-fg-muted">{formatDate(n.date, { weekday: 'short', month: 'short', day: 'numeric' })}</p>
-                  <p className="text-sm">{n.note ?? <span className="text-fg-muted">Mood logged</span>}</p>
+                  <p className="text-sm">{n.note ?? <span className="text-fg-muted">Felt {MOODS[(n.mood ?? 3) - 1].label.toLowerCase()}</span>}</p>
                 </div>
               </li>
             ))}
           </ul>
+        )}
+        {stats.notes.length > NOTES_PREVIEW && (
+          <div className="border-t border-border px-5 py-3">
+            <Button size="sm" variant="ghost" aria-expanded={showAllNotes} onClick={() => setShowAllNotes((v) => !v)}>
+              {showAllNotes ? 'Show fewer' : `Show all ${stats.notes.length}`}
+            </Button>
+          </div>
         )}
       </Card>
     </div>
