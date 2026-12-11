@@ -8,7 +8,12 @@ All notable changes to Sprig. Format based on [Keep a Changelog](https://keepach
 
 ### Changed
 - Habit detail: the best-day card fills its row on tablets; Notes & moods says how each mood-only day felt, sums up the mood and shows six entries with "Show all".
-- Habits page and Insights card copy moved into `src/lib/i18n/en.ts`.
+- Dashboard on tablets: Pip's window joins the hero beside the seed packets from 768px up (phones still meet Pip after the checklist).
+- The coach suggests resting one habit when you mention an injury, and names any habits currently resting.
+- Habits page, Insights card titles and the habit editor copy moved into `src/lib/i18n/en.ts`.
+
+### Fixed
+- The trend and weekday charts on a habit's page now respect reduced motion.
 
 ## [1.6.0] — 2026-12-10
 ### Added
