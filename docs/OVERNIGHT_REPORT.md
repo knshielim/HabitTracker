@@ -3,13 +3,14 @@
 Good morning, Keisha! Here's what happened while you were asleep.
 
 ## TL;DR
+- **New in run 8 (v1.6.0):** a **habits-left badge** on the installed app's icon that counts down as you check things off and clears once the day is done. The habit editor is easier on phones (Next always in reach, fewer icons up front), the coach has a sprout face, and framer-motion's lazy chunk is 45% smaller: **Lighthouse Performance is now 93**. The coach now names the habits you still have left today. New E2E tests cover the backup nudge and the badge.
 - **New in run 7 (v1.5.0):** a **backup nudge**. Because everything lives in your browser, the dashboard now suggests a one-click backup once a month's worth of real check-ins has never been saved (demo data never triggers it), and Settings shows when this device last backed up. Also design review round 7: the onboarding sun no longer covers headings on a 360px phone; Insights and Achievements hold up at 1680px.
 - **New in run 6 (v1.4.0):** **Welcome back**. After a few quiet days, the dashboard greets you, offers to count those days as rest so your streaks survive, and suggests your steadiest habit as a tiny first win. The coach understands "I fell off, how do I restart?" too. Also: tiny versions in the Calendar and print tracker, a cleaner day panel and calendar header on phones, dashboard charts that load after the checklist, empty-state copy moved into the i18n file, and refreshed screenshots. A new E2E test caught (and I fixed) a covered close button on phones.
 - **New in run 5 (v1.3.0):** **Tiny versions** (a two-minute version per habit that still counts on hard days, suggested on all 48 templates and understood by the coach and Pip), garden-tuned habit and mood colours, seed-note chart tooltips, Pip on the Achievements level card, garden tier chips, and an entry bundle that's 27% smaller because framer-motion now loads lazily.
 - **Run 4: a full Sunrise Garden restyle**, with a cream-paper palette, Fraunces headings, leaf-shaped cards, a growing vine signature, seed-packet stats, Pip's window and a moonlit dark mode. Every feature and test still works.
 - **Built "Sprig"**, a complete, local-first habit tracker (React 18 + TypeScript strict + Vite + Tailwind). It recreates the reference dashboard with live data and adds calendar, insights, an offline AI coach, achievements, challenges, a journal, settings, onboarding and a design-system page.
-- **Quality:** 235 unit and component tests (92% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 90 · Accessibility 100 · Best Practices 100 · SEO 100**.
-- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus seven new ones: a **backup nudge**, "Never miss twice", if-then plans, **Welcome back** (a guilt-free restart after a few quiet days), **Take a break** (plan holiday or sick days so streaks pause instead of breaking), **Your garden** (each habit is a plant that grows with its streak) and **Tiny versions**.
+- **Quality:** 244 unit and component tests (92.6% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 93 · Accessibility 100 · Best Practices 100 · SEO 100**.
+- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus eight new ones: a **habits-left app badge**, a **backup nudge**, "Never miss twice", if-then plans, **Welcome back** (a guilt-free restart after a few quiet days), **Take a break** (plan holiday or sick days so streaks pause instead of breaking), **Your garden** (each habit is a plant that grows with its streak) and **Tiny versions**.
 - **Live URL (after the two manual steps below):** https://knshielim.github.io/HabitTracker/
 - **Run locally:** `npm ci && npm run dev`, then open http://localhost:5173/HabitTracker/ and choose **Load demo data**.
 
@@ -43,8 +44,9 @@ All 150+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 | Challenges, weekly review, journal, routines, daily tip, sounds, print styles | ✅ |
 | Companion, Year in Pixels, difficulty auto-tuning, soundscapes, multi-profile, .ics export | ✅ |
 | Command palette, shortcuts, onboarding, themes and accents, JSON/CSV export, validated import with preview, schema migrations, error boundaries, 404, PWA | ✅ |
+| Habits-left badge on the installed app icon (Badging API, toggle in Settings) | ✅ |
 | Reminders | 🟡 Browser notifications work only while the app is open or installed; true push would need a server (not allowed by the brief) |
-| i18n | 🟡 Shell, nav, page headers, empty states and core strings live in `src/lib/i18n/en.ts`; some card titles and dialog copy are still inline |
+| i18n | 🟡 Shell, nav, page headers, empty states and core strings live in `src/lib/i18n/en.ts`; dashboard card titles moved in run 8; Habits/Insights card titles and dialog copy are still inline |
 
 ## Key decisions (full log in `docs/DECISIONS.md`)
 - Pinned stable major versions (React 18, Vite 5, Tailwind 3, Zod 3) rather than the newest majors, to keep the overnight build low-risk.
@@ -63,8 +65,8 @@ All 150+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 > "Sprig is a local-first habit tracker I designed and built end to end. The core is a pure, heavily tested domain layer. The streak engine handles weekday schedules, N-times-per-week quotas, rest days, streak freezes and a configurable day-rollover hour for night owls. On top of that sits an offline insight engine that uses simple statistics such as phi-coefficient habit pairs and mood correlation to produce ranked, actionable insights, plus an intent-based coach you can chat with. Optionally, it can call Gemini with your own key, sending only a privacy-preserving summary. The UI is an accessible design system on Radix primitives with light/dark themes, and it scores 100 on Lighthouse accessibility with zero axe violations. It's an installable PWA with versioned storage migrations, zod-validated import/export and CI/CD to GitHub Pages."
 
 ## Stats
-- **Commits:** 155 (Conventional Commits, all authored as knshielim)
-- **Tests:** 222 unit/component (Vitest + Testing Library) + 5 Playwright specs × 2 devices (smoke, axe light/dark, no-horizontal-overflow, welcome back)
-- **Coverage (src/lib + store):** 92.2% statements, 89.3% branches
-- **Lighthouse (production build, mobile simulation):** Performance 85–91 across runs (85 in run 6 on the fresh-start screen) · Accessibility 100 · Best Practices 100 · SEO 100
+- **Commits:** 190+ (Conventional Commits, all authored as knshielim)
+- **Tests:** 244 unit/component (Vitest + Testing Library) + 6 Playwright spec files × 2 devices, 20 runs (smoke, axe light/dark, no-horizontal-overflow, welcome back, backup nudge, app badge)
+- **Coverage (src/lib + store):** 92.6% statements, 88.8% branches
+- **Lighthouse (production build, mobile simulation):** Performance 93 in run 8 (two runs; 85–91 before the motion bundle change) · Accessibility 100 · Best Practices 100 · SEO 100
 - **Source:** ~18.7k lines of TypeScript/TSX

@@ -5,6 +5,7 @@ All notable changes to Sprig. Format based on [Keep a Changelog](https://keepach
 ## [1.6.0] — 2026-12-10
 ### Added
 - **Habits-left badge:** when Sprig is installed as an app, its icon shows how many habits are still left today and clears once they're done (Badging API). On by default, switchable under Settings → Reminders & sound; browsers without the API skip it quietly.
+- The coach answers "what's left?" / "how many habits are left?" by naming up to three pending habits (rest days excluded), and says so when nothing is due.
 - E2E: the backup nudge (appears, passes axe in both themes, downloads, stays away) and the app badge (follows check-offs and the setting).
 
 ### Changed

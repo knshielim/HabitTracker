@@ -1,6 +1,6 @@
 # Progress — overnight build
 
-Branch: `claude/determined-wright-i12umc` (run 7), fast-forwarded from `…-5ga4f7`; it contains all earlier run branches (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
+Branch: `claude/determined-wright-i12umc` (runs 7–8), fast-forwarded from `…-5ga4f7`; it contains all earlier run branches (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
 
 ## Phases
 - [x] P0 Recon & setup — empty repo; Vite + React 18 + TS strict, Tailwind, ESLint/Prettier, Vitest, .gitignore
@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-i12umc` (run 7), fast-forwarded from `…-5ga4
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 16 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 18 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,8 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 18 (run 8): new feature **Habits-left badge** (`src/lib/appBadge.ts`, Settings toggle, unit + E2E tests); dashboard card titles and range labels moved into `en.ts`; v1.6.0 changelog; Lighthouse 93/100/100/100; coach names the habits left today; full check (244 tests) and E2E (20 runs) green.
+- Pass 17 (run 8): backup nudge E2E (axe, download, remembered); design review round 8 (habit editor at 360px: three icon rows + "More icons…", sticky footer, named time of day; coach: sprout avatar and a garden while it waits); framer-motion `domAnimation` (95 → 52 KB chunk).
 - Pass 16 (run 7): coach answers "is my data backed up?" (last backup + unsaved count); full `check` (235 tests) and E2E (14 checks, incl. axe) green; docs, changelog v1.5.0 and report updated.
 - Pass 15 (run 7): design review round 7 (Insights/Achievements at 1680px, onboarding at 360/768px): the onboarding sun no longer covers headings on phones. New feature **Backup nudge** (`src/lib/backup.ts` + dashboard card + last-backup line in Settings), with unit and component tests.
 - Pass 14 (run 6): Welcome back "Streaks saved" follow-up; fixed the card's × button being covered on phones (caught by the new E2E); Settings tab row fades at the edge; design review round 6; full E2E (14 checks) and check green.
@@ -63,9 +65,8 @@ WILD
 
 ## Next up (for the next run)
 1. Keisha: create `main` from `claude/determined-wright-i12umc` and enable Pages (see OVERNIGHT_REPORT.md)
-2. Move the remaining inline copy (card titles, dialog labels inside pages) into `src/lib/i18n/en.ts`; page headers and empty states are done
-3. Entry bundle: `src/data/demo.ts` and `templates.ts` sit in the entry chunk via the store; consider loading demo data on demand (`loadDemo` would become async, so update tests). Run 7 measured `demo.ts` at ~11 KB source (~4 KB gzipped), so this is low priority
-4. ~~Welcome back follow-up after resting~~ done in run 6 ("Streaks saved" state)
-5. ~~Design review round 7~~ done in run 7. Next: round 8 on Habit editor dialog steps at 360px and the coach panel in dark mode
-6. Lighthouse Performance varies 85–91 on the fresh-start screen; look at framer-motion's eager `features` chunk (95 KB) and whether onboarding needs it on first paint
-7. Backup nudge follow-up: an E2E step for the nudge (the coach intent landed in run 7)
+2. i18n: dashboard cards are done (`t.cards`); next move Habits page, Insights card titles and dialog copy (HabitEditor, ReviewDialog) into `src/lib/i18n/en.ts`
+3. Design review round 9: Habits page grid view and Habit detail at 768px (tablet), plus the Settings "Habits-left badge" row on a phone
+4. Entry bundle: demo data on demand (`loadDemo` async) is still open but low priority (~4 KB gzipped)
+5. ~~Coach: "how many habits are left today?"~~ done in run 8 (names up to three pending habits)
+6. Refresh README screenshots if the habit editor or coach appear in them (they currently don't)
