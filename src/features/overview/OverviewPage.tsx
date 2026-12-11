@@ -93,8 +93,8 @@ export default function OverviewPage() {
       <BreakBanner data={data} today={today} />
       {date === today && <WelcomeBack data={data} today={today} />}
 
-      {/* Garden hero: greeting + seed packets on the left, Pip's window on the right */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px]">
+      {/* Garden hero: greeting + seed packets on the left, Pip's window on the right (from tablet up; phones get Pip at the end) */}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_250px] lg:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <motion.div {...fade(1)}>
             <h1 className="font-display text-[1.75rem] font-semibold leading-[1.1] tracking-tight sm:text-[2.6rem]">
@@ -114,7 +114,7 @@ export default function OverviewPage() {
             <StatCards done={stats.day.done} due={stats.day.due} streak={stats.streak.current} best={stats.streak.best} rate={stats.month.rate} total={stats.total} active={stats.active} />
           </motion.div>
         </div>
-        <motion.div {...fade(3)} className="hidden lg:block">
+        <motion.div {...fade(3)} className="hidden md:block">
           <CompanionCard data={data} today={today} />
         </motion.div>
       </div>
@@ -159,7 +159,7 @@ export default function OverviewPage() {
             </div>
           </Card>
         </motion.div>
-        <motion.div {...fade(9)} className="lg:hidden">
+        <motion.div {...fade(9)} className="md:hidden">
           <CompanionCard data={data} today={today} />
         </motion.div>
       </div>
