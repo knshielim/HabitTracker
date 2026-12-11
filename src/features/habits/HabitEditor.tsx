@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n/en';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AnimatePresence, m as motion } from 'framer-motion';
 import { Bell, Check, ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
@@ -30,17 +31,17 @@ const EMOJIS = ['✨', '💧', '🏃', '🏋️', '🧘', '📚', '📝', '🎯'
 const PHONE_ICONS = 17;
 
 const TYPES: { value: HabitType; label: string; desc: string; emoji: string }[] = [
-  { value: 'boolean', label: 'Yes / No', desc: 'Did it or didn’t', emoji: '✅' },
-  { value: 'count', label: 'Count', desc: 'e.g. 8 glasses', emoji: '🔢' },
-  { value: 'duration', label: 'Duration', desc: 'Minutes, with a timer', emoji: '⏱️' },
-  { value: 'quit', label: 'Quit / Avoid', desc: 'e.g. no sugar', emoji: '🛡️' },
+  { value: 'boolean', ...t.editor.types.boolean, emoji: '✅' },
+  { value: 'count', ...t.editor.types.count, emoji: '🔢' },
+  { value: 'duration', ...t.editor.types.duration, emoji: '⏱️' },
+  { value: 'quit', ...t.editor.types.quit, emoji: '🛡️' },
 ];
 
 const STEPS: { title: string; fields: FieldPath<EditorValues>[] }[] = [
-  { title: 'Basics', fields: ['name', 'emoji', 'color', 'category'] },
-  { title: 'Goal', fields: ['type', 'target', 'unit', 'step'] },
-  { title: 'Schedule', fields: ['scheduleKind', 'days', 'n', 'timeOfDay', 'startDate', 'endMode', 'endDate', 'challengeDays'] },
-  { title: 'Motivation', fields: ['why', 'cue', 'tinyVersion', 'reminders'] },
+  { title: t.editor.steps.basics, fields: ['name', 'emoji', 'color', 'category'] },
+  { title: t.editor.steps.goal, fields: ['type', 'target', 'unit', 'step'] },
+  { title: t.editor.steps.schedule, fields: ['scheduleKind', 'days', 'n', 'timeOfDay', 'startDate', 'endMode', 'endDate', 'challengeDays'] },
+  { title: t.editor.steps.motivation, fields: ['why', 'cue', 'tinyVersion', 'reminders'] },
 ];
 
 export default function HabitEditor() {
@@ -76,7 +77,7 @@ export default function HabitEditor() {
       toast({ title: `Saved “${input.name}”`, emoji: input.emoji });
     } else {
       const id = s.addHabit(input);
-      toast({ title: `“${input.name}” planted!`, description: 'Check it off whenever you’re ready.', emoji: '🌱', action: { label: 'View', onClick: () => nav(`/habits/${id}`) } });
+      toast({ title: t.editor.planted(input.name), description: t.editor.plantedBody, emoji: '🌱', action: { label: t.editor.view, onClick: () => nav(`/habits/${id}`) } });
       s.syncAchievements(today);
     }
     close();
@@ -99,7 +100,7 @@ export default function HabitEditor() {
 
   return (
     <Dialog open={editor.open} onOpenChange={(o) => !o && close()}>
-      <DialogContent title={editing ? `Edit ${editing.name}` : template ? `Add “${template.name}”` : 'Create a new habit'} description={`Step ${step + 1} of ${STEPS.length} · ${STEPS[step].title}`} size="xl">
+      <DialogContent title={editing ? t.editor.titleEdit(editing.name) : template ? t.editor.titleTemplate(template.name) : t.editor.titleNew} description={t.editor.stepOf(step + 1, STEPS.length, STEPS[step].title)} size="xl">
         <div className="grid gap-6 md:grid-cols-[1fr_280px]">
           <form
             onSubmit={(e) => {
@@ -126,7 +127,7 @@ export default function HabitEditor() {
                 <motion.div key={step} custom={dir} initial={{ opacity: 0, x: dir * 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -24 }} transition={{ duration: 0.2 }} className="space-y-5">
                   {step === 0 && (
                     <>
-                      <Field label="Habit name" error={errors.name?.message}>
+                      <Field label={t.editor.name} error={errors.name?.message}>
                         {(p) => <Input {...p} {...register('name')} placeholder="e.g. Read 10 pages" autoFocus autoComplete="off" />}
                       </Field>
                       <fieldset>
@@ -158,7 +159,7 @@ export default function HabitEditor() {
                           ))}
                         </div>
                       </fieldset>
-                      <Field label="Category">
+                      <Field label={t.editor.category}>
                         {(p) => (
                           <Select {...p} {...register('category')}>
                             {CATEGORY_KEYS.map((c) => <option key={c} value={c}>{CATEGORIES[c].emoji} {CATEGORIES[c].label}</option>)}
@@ -186,15 +187,15 @@ export default function HabitEditor() {
                       </fieldset>
                       {measurable && (
                         <div className="grid gap-4 sm:grid-cols-3">
-                          <Field label={v.type === 'duration' ? 'Minutes per day' : 'Daily target'} error={errors.target?.message}>
+                          <Field label={v.type === 'duration' ? t.editor.minutesPerDay : t.editor.dailyTarget} error={errors.target?.message}>
                             {(p) => <Input {...p} type="number" inputMode="decimal" min={1} {...register('target')} />}
                           </Field>
                           {v.type === 'count' && (
-                            <Field label="Unit" hint="glasses, pages, steps…">
+                            <Field label={t.editor.unit} hint={t.editor.unitHint}>
                               {(p) => <Input {...p} {...register('unit')} placeholder="times" />}
                             </Field>
                           )}
-                          <Field label="Step size" hint="Per tap of +">
+                          <Field label={t.editor.step} hint={t.editor.stepHint}>
                             {(p) => <Input {...p} type="number" min={1} {...register('step')} placeholder={v.type === 'duration' ? '5' : '1'} />}
                           </Field>
                         </div>
@@ -206,14 +207,14 @@ export default function HabitEditor() {
 
                   {step === 2 && (
                     <>
-                      <Field label="How often?">
+                      <Field label={t.editor.howOften}>
                         {(p) => (
                           <Select {...p} {...register('scheduleKind')}>
-                            <option value="daily">Every day</option>
-                            <option value="weekdays">On specific days</option>
-                            <option value="timesPerWeek">A number of times per week</option>
-                            <option value="everyNDays">Every few days</option>
-                            <option value="timesPerMonth">A number of times per month</option>
+                            <option value="daily">{t.editor.kinds.daily}</option>
+                            <option value="weekdays">{t.editor.kinds.weekdays}</option>
+                            <option value="timesPerWeek">{t.editor.kinds.timesPerWeek}</option>
+                            <option value="everyNDays">{t.editor.kinds.everyNDays}</option>
+                            <option value="timesPerMonth">{t.editor.kinds.timesPerMonth}</option>
                           </Select>
                         )}
                       </Field>
@@ -240,7 +241,7 @@ export default function HabitEditor() {
                         </fieldset>
                       )}
                       {(v.scheduleKind === 'timesPerWeek' || v.scheduleKind === 'everyNDays' || v.scheduleKind === 'timesPerMonth') && (
-                        <Field label={v.scheduleKind === 'everyNDays' ? 'Every how many days?' : v.scheduleKind === 'timesPerWeek' ? 'Times per week' : 'Times per month'} error={errors.n?.message}>
+                        <Field label={v.scheduleKind === 'everyNDays' ? t.editor.everyN : v.scheduleKind === 'timesPerWeek' ? t.editor.perWeek : t.editor.perMonth} error={errors.n?.message}>
                           {(p) => <Input {...p} type="number" min={1} max={v.scheduleKind === 'timesPerWeek' ? 7 : 31} {...register('n')} />}
                         </Field>
                       )}
@@ -253,47 +254,47 @@ export default function HabitEditor() {
                         </p>
                       </fieldset>
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <Field label="Start date" error={errors.startDate?.message}>
+                        <Field label={t.editor.startDate} error={errors.startDate?.message}>
                           {(p) => <Input {...p} type="date" {...register('startDate')} />}
                         </Field>
-                        <Field label="Ends">
+                        <Field label={t.editor.ends}>
                           {(p) => (
                             <Select {...p} {...register('endMode')}>
-                              <option value="none">Never — it’s a lifestyle</option>
-                              <option value="challenge">After a challenge length</option>
-                              <option value="date">On a specific date</option>
+                              <option value="none">{t.editor.endNever}</option>
+                              <option value="challenge">{t.editor.endChallenge}</option>
+                              <option value="date">{t.editor.endDate}</option>
                             </Select>
                           )}
                         </Field>
                       </div>
                       {v.endMode === 'date' && (
-                        <Field label="End date" error={errors.endDate?.message}>
+                        <Field label={t.editor.endDateLabel} error={errors.endDate?.message}>
                           {(p) => <Input {...p} type="date" min={v.startDate} {...register('endDate')} />}
                         </Field>
                       )}
                       {v.endMode === 'challenge' && (
-                        <Controller control={control} name="challengeDays" render={({ field }) => <Segmented label="Challenge length" value={Number(field.value)} onChange={field.onChange} options={[7, 21, 30, 66].map((d) => ({ value: d, label: `${d} days` }))} />} />
+                        <Controller control={control} name="challengeDays" render={({ field }) => <Segmented label={t.editor.challengeLength} value={Number(field.value)} onChange={field.onChange} options={[7, 21, 30, 66].map((d) => ({ value: d, label: t.editor.days(d) }))} />} />
                       )}
                     </>
                   )}
 
                   {step === 3 && (
                     <>
-                      <Field label="Why does this matter to you?" hint="We’ll show this when your streak needs a little nudge." error={errors.why?.message}>
-                        {(p) => <Textarea {...p} {...register('why')} placeholder="e.g. I want to feel calmer and sleep better." maxLength={280} />}
+                      <Field label={t.editor.why} hint={t.editor.whyHint} error={errors.why?.message}>
+                        {(p) => <Textarea {...p} {...register('why')} placeholder={t.editor.whyPlaceholder} maxLength={280} />}
                       </Field>
-                      <Field label="When will you do it?" hint="An if-then plan (“After I…, I will…”) makes a habit far more likely to stick." error={errors.cue?.message}>
-                        {(p) => <Input {...p} {...register('cue')} placeholder="e.g. After I pour my morning coffee" maxLength={120} />}
+                      <Field label={t.editor.cue} hint={t.editor.cueHint} error={errors.cue?.message}>
+                        {(p) => <Input {...p} {...register('cue')} placeholder={t.editor.cuePlaceholder} maxLength={120} />}
                       </Field>
-                      <div className="-mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Cue suggestions">
+                      <div className="-mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t.editor.cueSuggestions}>
                         {cueSuggestions(v.timeOfDay ?? 'anytime').map((s) => (
                           <button key={s} type="button" onClick={() => setValue('cue', s, { shouldDirty: true })} className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-fg-muted transition-colors hover:border-primary/40 hover:text-primary">
                             {s}
                           </button>
                         ))}
                       </div>
-                      <Field label="The tiny version" hint="Your two-minute version for low-energy days. Logging it still counts toward your streak." error={errors.tinyVersion?.message}>
-                        {(p) => <Input {...p} {...register('tinyVersion')} placeholder="e.g. Read one page" maxLength={120} />}
+                      <Field label={t.editor.tiny} hint={t.editor.tinyHint} error={errors.tinyVersion?.message}>
+                        {(p) => <Input {...p} {...register('tinyVersion')} placeholder={t.editor.tinyPlaceholder} maxLength={120} />}
                       </Field>
                       <Controller
                         control={control}
@@ -324,20 +325,20 @@ export default function HabitEditor() {
 
             <div className="sticky bottom-0 z-10 -mx-6 -mb-6 mt-6 flex items-center justify-between gap-2 border-t border-border bg-surface px-6 pb-6 pt-4 md:static md:mx-0 md:mb-0 md:bg-transparent md:px-0 md:pb-0">
               <Button variant="ghost" onClick={step === 0 ? close : back}>
-                {step === 0 ? 'Cancel' : <><ChevronLeft /> Back</>}
+                {step === 0 ? t.editor.cancel : <><ChevronLeft /> {t.editor.back}</>}
               </Button>
               {step < STEPS.length - 1 ? (
                 <div className="flex gap-2">
-                  {editing && <Button variant="secondary" onClick={() => void onSubmit()}>Save now</Button>}
-                  <Button type="submit">Next <ChevronRight /></Button>
+                  {editing && <Button variant="secondary" onClick={() => void onSubmit()}>{t.editor.saveNow}</Button>}
+                  <Button type="submit">{t.editor.next} <ChevronRight /></Button>
                 </div>
               ) : (
-                <Button type="submit"><Check /> {editing ? 'Save changes' : 'Create habit'}</Button>
+                <Button type="submit"><Check /> {editing ? t.editor.saveChanges : t.editor.create}</Button>
               )}
             </div>
           </form>
 
-          <aside aria-label="Live preview" className="hidden md:block">
+          <aside aria-label={t.editor.preview} className="hidden md:block">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-subtle">Live preview</p>
             <div className="card overflow-hidden">
               <div className="h-16" style={{ background: `linear-gradient(135deg, ${color.fg}33, ${color.fg}0d)` }} />
