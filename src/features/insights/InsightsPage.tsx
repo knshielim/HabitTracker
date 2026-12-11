@@ -106,15 +106,15 @@ export default function InsightsPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <ChartFigure
           className="lg:col-span-2"
-          title="Completion over time"
-          subtitle={`${view.bucket === 'week' ? 'Weekly' : 'Daily'} completion rate for ${rangeLong}`}
+          title={t.insightsPage.overTime}
+          subtitle={t.insightsPage.overTimeSub(view.bucket === 'week', rangeLong)}
           summary={summarizeSeries(view)}
         >
           <CompletionChart data={view.series} bucket={view.bucket} />
         </ChartFigure>
         <ChartFigure
-          title="By category"
-          subtitle="Where your check-ins went"
+          title={t.insightsPage.byCategory}
+          subtitle={t.insightsPage.byCategorySub}
           summary={view.byCategory.length ? `Check-ins by category: ${view.byCategory.map((c) => `${c.label} ${c.share}%`).join(', ')}.` : 'No check-ins in this range yet.'}
         >
           <CategoryDonut data={view.byCategory} total={view.checkIns} />
@@ -123,15 +123,15 @@ export default function InsightsPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartFigure
-          title="By habit"
-          subtitle="Completion rate, strongest first"
+          title={t.insightsPage.byHabit}
+          subtitle={t.insightsPage.byHabitSub}
           summary={view.byHabit.length ? `Completion by habit: ${view.byHabit.map((h) => `${h.habit.name} ${h.rate}%`).join(', ')}.` : 'No scheduled habits in this range.'}
         >
           <HabitBarsChart data={view.byHabit} />
         </ChartFigure>
         <ChartFigure
-          title="By weekday"
-          subtitle={view.bestWeekday ? `${view.bestWeekday.long} is your power day` : 'How each day of the week stacks up'}
+          title={t.insightsPage.byWeekday}
+          subtitle={view.bestWeekday ? t.insightsPage.byWeekdayBest(view.bestWeekday.long) : t.insightsPage.byWeekdaySub}
           summary={`Completion by weekday: ${view.byWeekday.map((d) => `${d.long} ${d.due ? `${d.rate}%` : 'no data'}`).join(', ')}.`}
         >
           <WeekdayChart data={view.byWeekday} bestDay={view.bestWeekday?.day ?? null} />
@@ -140,8 +140,8 @@ export default function InsightsPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartFigure
-          title="By time of day"
-          subtitle="When your habits stick best"
+          title={t.insightsPage.byTime}
+          subtitle={t.insightsPage.byTimeSub}
           summary={view.byTime.length ? `Completion by time of day: ${view.byTime.map((t) => `${t.label} ${t.rate}%`).join(', ')}.` : 'No active habits.'}
         >
           <TimeOfDayChart data={view.byTime} />
@@ -158,7 +158,7 @@ export default function InsightsPage() {
       <section aria-labelledby="all-insights" className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 id="all-insights" className="font-display text-lg font-semibold text-fg">All insights</h2>
+            <h2 id="all-insights" className="font-display text-lg font-semibold text-fg">{t.insightsPage.all}</h2>
             <p className="text-sm text-fg-muted">Ranked by how useful they are right now.</p>
           </div>
           <Badge tone="primary">{plural(insights.length, 'insight')}</Badge>
@@ -227,7 +227,7 @@ function StreakLeaderboard({ view }: { view: InsightsView }) {
   const max = Math.max(1, ...top.map((s) => s.streak.best));
   return (
     <Card className="flex flex-col">
-      <CardHeader title="Streak leaderboard" subtitle="Current and best streaks per habit" icon={<IconChip color="rgb(var(--warning))" size="sm"><Trophy /></IconChip>} />
+      <CardHeader title={t.insightsPage.leaderboard} subtitle={t.insightsPage.leaderboardSub} icon={<IconChip color="rgb(var(--warning))" size="sm"><Trophy /></IconChip>} />
       <CardBody className="pt-3">
         {top.length ? (
           <ol className="space-y-2.5">
@@ -288,7 +288,7 @@ function TrendRow({ t }: { t: { habit: InsightsView['streaks'][number]['habit'];
 function MostImproved({ insight, trends }: { insight?: Insight; trends: ReturnType<typeof habitTrends> }) {
   const risers = trends.filter((t) => t.delta > 0).slice(0, 3);
   return (
-    <SpotlightCard title="Most improved" icon={<TrendingUp />} color="rgb(var(--success))">
+    <SpotlightCard title={t.insightsPage.mostImproved} icon={<TrendingUp />} color="rgb(var(--success))">
       {insight && <InsightCard insight={insight} compact className="shadow-none" />}
       {risers.length ? (
         <>
@@ -305,7 +305,7 @@ function MostImproved({ insight, trends }: { insight?: Insight; trends: ReturnTy
 function NeedsAttention({ insights, view }: { insights: Insight[]; view: InsightsView }) {
   const atRisk = view.streaks.filter((s) => s.streak.atRisk && s.streak.current > 0 && !insights.some((i) => i.habitId === s.habit.id));
   return (
-    <SpotlightCard title="Needs attention" icon={<TrendingDown />} color="rgb(var(--warning))">
+    <SpotlightCard title={t.insightsPage.needsAttention} icon={<TrendingDown />} color="rgb(var(--warning))">
       {insights.length || atRisk.length ? (
         <>
           {insights.slice(0, 2).map((i) => <InsightCard key={i.id} insight={i} compact className="shadow-none" />)}
@@ -330,7 +330,7 @@ function NeedsAttention({ insights, view }: { insights: Insight[]; view: Insight
 
 function Correlations({ insights }: { insights: Insight[] }) {
   return (
-    <SpotlightCard title="Connections" icon={<Link2 />} color="rgb(var(--primary))">
+    <SpotlightCard title={t.insightsPage.connections} icon={<Link2 />} color="rgb(var(--primary))">
       {insights.length ? (
         insights.map((i) => <InsightCard key={i.id} insight={i} compact className="shadow-none" />)
       ) : (
