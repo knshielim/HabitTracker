@@ -85,3 +85,41 @@ export function endBreakSlots(habits: Habit[], map: CheckInMap, from: DateKey, t
   }
   return out;
 }
+
+/**
+ * Rest one habit for a while (injury, exams, a busy fortnight) while the rest of the
+ * garden carries on. Same mechanics as a break, scoped to a single habit.
+ */
+export function habitRestSlots(habit: Habit, map: CheckInMap, from: DateKey, to: DateKey): Slot[] {
+  return breakSlots([habit], map, from, to);
+}
+
+/**
+ * The rest stretch a habit is in (or about to start tomorrow): consecutive scheduled days
+ * that are rest days, starting today or at the next scheduled day. Days with nothing
+ * scheduled don't break it. `null` when the habit isn't resting.
+ */
+export function habitRestRun(habit: Habit, map: CheckInMap, today: DateKey): { from: DateKey; to: DateKey; days: number } | null {
+  if (habit.status !== 'active') return null;
+  const resting = (d: DateKey) => !!map[ciKey(habit.id, d)]?.skipped;
+  let from: DateKey | null = null;
+  let to: DateKey | null = null;
+  for (let i = 0; i <= MAX_BREAK_DAYS * 2; i++) {
+    const d = addDays(today, i);
+    if (!isScheduled(habit, d)) continue;
+    if (resting(d)) {
+      from ??= d;
+      to = d;
+      continue;
+    }
+    // Today may still be open or done with the rest starting next time; anything else ends the search.
+    if (from || d !== today) break;
+  }
+  if (!from || !to) return null;
+  return { from, to, days: diffDays(from, to) + 1 };
+}
+
+/** Rest days to remove when a single habit comes back early (plain skips only, from `from` on). */
+export function endHabitRestSlots(habit: Habit, map: CheckInMap, from: DateKey, to: DateKey): Slot[] {
+  return endBreakSlots([habit], map, from, to);
+}

@@ -1,7 +1,7 @@
 import { ci, doneOn, makeHabit, mapOf } from '@/test/factories';
 import { rangeKeys } from '../date';
 import type { CheckInMap } from '../types';
-import { MAX_BREAK_DAYS, breakSlots, currentBreak, endBreakSlots, normaliseRange } from './breaks';
+import { MAX_BREAK_DAYS, breakSlots, currentBreak, endBreakSlots, endHabitRestSlots, habitRestRun, habitRestSlots, normaliseRange } from './breaks';
 import { computeStreak } from './streaks';
 
 const apply = (m: CheckInMap, slots: { habitId: string; date: string }[]) => {
@@ -65,5 +65,40 @@ describe('take a break', () => {
   it('coming back early removes plain rest days but keeps ones with notes or mood', () => {
     const m = { ...apply({}, breakSlots([daily], {}, '2024-06-10', '2024-06-12')), ...mapOf(ci('d', '2024-06-12', { skipped: true, completed: false, value: 0, note: 'sick' })) };
     expect(endBreakSlots([daily], m, '2024-06-10', '2024-06-12').map((s) => s.date)).toEqual(['2024-06-10', '2024-06-11']);
+  });
+});
+
+describe('rest one habit', () => {
+  const daily = makeHabit({ id: 'd', startDate: '2024-06-01' });
+  const mwf = makeHabit({ id: 'w', startDate: '2024-06-01', schedule: { kind: 'weekdays', days: [1, 3, 5] } });
+  const other = makeHabit({ id: 'o', startDate: '2024-06-01' });
+
+  it('only rests the chosen habit', () => {
+    const slots = habitRestSlots(daily, {}, '2024-06-10', '2024-06-16');
+    expect(slots).toHaveLength(7);
+    expect(slots.every((s) => s.habitId === 'd')).toBe(true);
+    expect(breakSlots([daily, other], {}, '2024-06-10', '2024-06-16')).toHaveLength(14);
+  });
+
+  it('finds a rest run starting today or next time, and none otherwise', () => {
+    const m = apply({}, habitRestSlots(daily, {}, '2024-06-11', '2024-06-14'));
+    expect(habitRestRun(daily, m, '2024-06-10')).toEqual({ from: '2024-06-11', to: '2024-06-14', days: 4 });
+    expect(habitRestRun(daily, m, '2024-06-12')).toEqual({ from: '2024-06-12', to: '2024-06-14', days: 3 });
+    expect(habitRestRun(daily, m, '2024-06-09')).toBeNull();
+    expect(habitRestRun(daily, m, '2024-06-15')).toBeNull();
+    expect(habitRestRun(other, m, '2024-06-12')).toBeNull();
+  });
+
+  it('skips unscheduled days inside the run', () => {
+    // Fri 14 → Mon 17 → Wed 19 resting, Thu/Sat/Sun/Tue unscheduled
+    const m = apply({}, habitRestSlots(mwf, {}, '2024-06-14', '2024-06-19'));
+    expect(habitRestRun(mwf, m, '2024-06-13')).toEqual({ from: '2024-06-14', to: '2024-06-19', days: 6 });
+  });
+
+  it('ignores paused habits and comes back early cleanly', () => {
+    const m = apply({}, habitRestSlots(daily, {}, '2024-06-10', '2024-06-12'));
+    expect(habitRestRun({ ...daily, status: 'paused' }, m, '2024-06-10')).toBeNull();
+    const withNote = { ...m, 'd|2024-06-12': ci('d', '2024-06-12', { skipped: true, completed: false, value: 0, note: 'sore knee' }) };
+    expect(endHabitRestSlots(daily, withNote, '2024-06-10', '2024-06-12').map((s) => s.date)).toEqual(['2024-06-10', '2024-06-11']);
   });
 });
