@@ -10,6 +10,12 @@ import { toast, undoToast } from '@/lib/toast';
 import { useData, useStore } from '@/store/store';
 import { useUI } from '@/store/ui';
 
+const HABIT_PRESETS = [
+  { label: 'A few days', days: 3 },
+  { label: 'A week', days: 7 },
+  { label: 'Two weeks', days: 14 },
+];
+
 const PRESETS = [
   { label: 'Weekend', days: 2 },
   { label: 'A week', days: 7 },
@@ -54,7 +60,7 @@ export default function BreakDialog() {
         size="sm"
         title={
           <span className="inline-flex items-center gap-2">
-            <Palmtree className="size-5 text-primary" aria-hidden /> {habit ? `Rest ${habit.name}` : 'Take a break'}
+            <Palmtree className="size-5 text-primary" aria-hidden /> {habit ? `Give ${habit.name} a rest` : 'Take a break'}
           </span>
         }
         description={
@@ -65,7 +71,7 @@ export default function BreakDialog() {
       >
         <form onSubmit={submit} className="space-y-4">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Quick lengths">
-            {PRESETS.map((p) => (
+            {(habit ? HABIT_PRESETS : PRESETS).map((p) => (
               <Button key={p.days} type="button" size="sm" variant="secondary" onClick={() => { setFrom(addDays(today, 1)); setTo(addDays(today, p.days)); }}>
                 {p.label}
               </Button>

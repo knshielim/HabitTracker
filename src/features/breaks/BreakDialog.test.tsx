@@ -50,7 +50,7 @@ describe('Take a break', () => {
       useUI.getState().set({ breakDialog: true, breakHabitId: run.id });
     });
     render(<BreakDialog />);
-    expect(screen.getByRole('heading', { name: /Rest Run/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Give Run a rest/ })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'A week' }));
     expect(screen.getByText(/7 days · 7 rest days for Run/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Rest habit' }));
