@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { TEMPLATES } from '@/data/templates';
 import { useHabitActions } from '@/hooks/useHabitActions';
 import { useToday } from '@/hooks/useToday';
+import { TIMES_OF_DAY } from '@/lib/categories';
+import { t } from '@/lib/i18n/en';
 import type { InsightAction } from '@/lib/insights/types';
+import type { TimeOfDay } from '@/lib/types';
 import { toast } from '@/lib/toast';
 import { selectActive, useStore } from '@/store/store';
 import { useUI } from '@/store/ui';
@@ -38,7 +41,7 @@ export function useInsightAction() {
         case 'add-template': {
           const id = String(p.templateId ?? '');
           const added = useStore.getState().addFromTemplate(id);
-          const tpl = TEMPLATES.find((t) => t.id === id);
+          const tpl = TEMPLATES.find((x) => x.id === id);
           if (added) toast({ title: `Added “${tpl?.name ?? 'new habit'}”`, description: 'Small start, big future. You’ve got this!', emoji: tpl?.emoji ?? '🌱', tone: 'success' });
           else toast({ title: 'Couldn’t find that template', tone: 'danger' });
           break;
@@ -54,6 +57,22 @@ export function useInsightAction() {
               emoji: '🎚️',
               tone: 'success',
               action: { label: 'Undo', onClick: () => useStore.getState().updateHabit(h.id, { target: prev }) },
+            });
+          }
+          break;
+        }
+        case 'set-time-of-day': {
+          const h = findHabit(p.habitId);
+          const slot = String(p.timeOfDay);
+          if (h && slot in TIMES_OF_DAY) {
+            const prev = h.timeOfDay;
+            const next = slot as TimeOfDay;
+            useStore.getState().updateHabit(h.id, { timeOfDay: next });
+            toast({
+              title: t.toasts.movedTime(h.name, TIMES_OF_DAY[next].label.toLowerCase()),
+              emoji: TIMES_OF_DAY[next].emoji,
+              tone: 'success',
+              action: { label: 'Undo', onClick: () => useStore.getState().updateHabit(h.id, { timeOfDay: prev }) },
             });
           }
           break;

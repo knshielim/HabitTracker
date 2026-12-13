@@ -562,6 +562,7 @@ export const en = {
     status: (status: 'active' | 'paused' | 'archived', name: string) =>
       `${status === 'paused' ? 'Paused' : status === 'archived' ? 'Archived' : 'Resumed'} “${name}”`,
     routineAlready: 'Routine already complete ✨',
+    movedTime: (name: string, slot: string) => `${name} moved to the ${slot}`,
     routineDone: (name: string, n: number) => `${name} complete — ${n} habit${n === 1 ? '' : 's'} checked`,
   },
   checkRow: {
