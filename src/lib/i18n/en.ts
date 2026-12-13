@@ -593,6 +593,16 @@ export const en = {
     complete: (name: string) => `Complete ${name}`,
     done: (name: string) => `${name} ✓`,
   },
+  loggedTime: {
+    title: 'When you check it off',
+    subtitle: (n: number) => `${n} same-day check-in${n === 1 ? '' : 's'} in the last 4 weeks`,
+    empty: 'Check this habit off on the day a few more times and you’ll see when it really happens.',
+    matches: (slot: string) => `Mostly in the ${slot}, right where you planned it.`,
+    differs: (slot: string, planned: string) => `Mostly in the ${slot}, though it’s planned for the ${planned}.`,
+    anytime: (slot: string) => `Mostly in the ${slot}.`,
+    mixed: 'Spread across the day, no single slot wins yet.',
+    segment: (label: string, pct: number, n: number) => `${label}: ${pct}% (${n})`,
+  },
 } as const;
 
 export const t = en;
