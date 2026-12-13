@@ -3,13 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Kbd } from '@/components/ui/misc';
 import { toggleTheme } from '@/hooks/useTheme';
+import { isTyping } from '@/lib/keyboard';
 import { useUI } from '@/store/ui';
 import { DESIGN_NAV, NAV } from './nav';
-
-const isTyping = (e: KeyboardEvent) => {
-  const el = e.target as HTMLElement | null;
-  return !!el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
-};
 
 export const SHORTCUTS: { keys: string[]; label: string }[] = [
   { keys: ['Ctrl', 'K'], label: 'Open command palette' },
@@ -17,6 +13,7 @@ export const SHORTCUTS: { keys: string[]; label: string }[] = [
   { keys: ['N'], label: 'New habit' },
   { keys: ['T'], label: 'Toggle dark mode' },
   { keys: ['C'], label: 'Ask your coach' },
+  { keys: ['1', '…', '9'], label: 'Check off habit 1–9 on the Overview' },
   { keys: ['?'], label: 'Show this cheat sheet' },
   ...[...NAV, DESIGN_NAV].map((n) => ({ keys: ['G', n.key.toUpperCase()], label: `Go to ${n.label}` })),
 ];
