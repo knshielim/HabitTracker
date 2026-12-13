@@ -55,8 +55,8 @@ export function LoggedTimeSplit({ summary, color }: { summary: LoggedTimeSummary
             </div>
             <ul className="grid grid-cols-3 gap-2 text-center" aria-hidden>
               {parts.map((p) => (
-                <li key={p.slot} className={p.n ? '' : 'opacity-50'}>
-                  <span className="text-base">{TIMES_OF_DAY[p.slot].emoji}</span>
+                <li key={p.slot} className={p.n ? undefined : 'text-fg-muted'}>
+                  <span className={p.n ? 'text-base' : 'text-base opacity-50 grayscale'}>{TIMES_OF_DAY[p.slot].emoji}</span>
                   <p className="font-display text-lg font-bold tabular-nums">{p.pct}%</p>
                   <p className="text-xs text-fg-muted">{TIMES_OF_DAY[p.slot].label}</p>
                 </li>
