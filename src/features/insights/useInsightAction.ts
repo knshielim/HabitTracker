@@ -30,6 +30,11 @@ export function useInsightAction() {
           if (h) setStatus(h, 'paused');
           break;
         }
+        case 'rest-habit': {
+          const h = findHabit(p.habitId);
+          if (h) useUI.getState().set({ breakDialog: true, breakHabitId: h.id, coach: false });
+          break;
+        }
         case 'add-template': {
           const id = String(p.templateId ?? '');
           const added = useStore.getState().addFromTemplate(id);

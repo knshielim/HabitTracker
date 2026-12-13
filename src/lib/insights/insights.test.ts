@@ -284,3 +284,21 @@ describe('coach: resting one habit', () => {
     expect(text).not.toMatch(/\*\*Read\*\* until/);
   });
 });
+
+describe('slipping habit', () => {
+  it('offers to rest the habit that dropped the most', () => {
+    const a = makeHabit({ id: 'a', name: 'Read', startDate: '2024-05-01' });
+    const b = makeHabit({ id: 'b', name: 'Walk', startDate: '2024-05-01' });
+    const data = withHabits(
+      [a, b],
+      mapOf(
+        ...doneOn('a', rangeKeys(addDays(TODAY, -28), addDays(TODAY, -15))),
+        ...doneOn('b', rangeKeys(addDays(TODAY, -28), addDays(TODAY, -1))),
+      ),
+    );
+    const slip = generateInsights({ data, today: TODAY }).find((i) => i.rule === 'slipping');
+    expect(slip?.habitId).toBe('a');
+    expect(slip?.action).toEqual({ label: 'Rest it a while', command: 'rest-habit', payload: { habitId: 'a' } });
+    expect(slip?.message).toContain('rest');
+  });
+});
