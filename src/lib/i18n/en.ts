@@ -179,6 +179,7 @@ export const en = {
     habitMissingBody: 'It may have been deleted. Your other habits are safe and sound.',
   },
   cards: {
+    numberKeys: (n: number) => (n === 1 ? 'Tip: press 1 to check it off' : `Tip: press 1–${n} to check off`),
     today: 'Today’s Habits',
     todayOn: (day: string) => `Habits · ${day}`,
     doneOf: (done: number, total: number) => `${done} of ${total} done`,
