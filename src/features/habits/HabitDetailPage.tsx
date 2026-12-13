@@ -25,6 +25,7 @@ import { tuningSuggestion } from '@/lib/habits/tuning';
 import { endHabitRestSlots, habitRestRun } from '@/lib/habits/breaks';
 import { undoToast } from '@/lib/toast';
 import { MOODS } from './MoodPicker';
+import { LoggedTimeSplit, loggedTimeSummary } from './LoggedTimeSplit';
 import { HabitMenu } from './HabitMenu';
 import { useData, useStore } from '@/store/store';
 import { useUI } from '@/store/ui';
@@ -54,6 +55,7 @@ export default function HabitDetailPage() {
   const animate = !useReducedMotion();
   const habit = data.habits.find((h) => h.id === id);
   const ws = data.profile.settings.weekStart;
+  const roll = data.profile.settings.dayRolloverHour;
 
   const stats = useMemo(() => {
     if (!habit) return null;
@@ -69,8 +71,8 @@ export default function HabitDetailPage() {
       return { label: formatDate(s), ...r };
     });
     const notes = Object.values(m).filter((c) => c.habitId === habit.id && (c.note || c.mood)).sort((a, b) => (a.date < b.date ? 1 : -1));
-    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, moodSummary: summariseMoods(notes.filter((x) => x.mood).map((x) => x.mood!)), tinyDays: Object.values(m).filter((x) => x.habitId === habit.id && x.tiny && x.completed).length, tuning: tuningSuggestion(habit, m, today), rest: habitRestRun(habit, m, today) };
-  }, [habit, data.checkIns, today, ws]);
+    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, moodSummary: summariseMoods(notes.filter((x) => x.mood).map((x) => x.mood!)), tinyDays: Object.values(m).filter((x) => x.habitId === habit.id && x.tiny && x.completed).length, tuning: tuningSuggestion(habit, m, today), rest: habitRestRun(habit, m, today), logged: habit.type === 'quit' ? null : loggedTimeSummary(habit, m, today, roll) };
+  }, [habit, data.checkIns, today, ws, roll]);
 
   if (!habit || !stats) {
     return <Card><EmptyState illustration={<SearchIllustration />} title={t.empty.habitMissingTitle} body={t.empty.habitMissingBody} action={<Button onClick={() => nav('/habits')}>Back to habits</Button>} /></Card>;
@@ -79,6 +81,8 @@ export default function HabitDetailPage() {
   const done = isSuccess(habit, getCheckIn(data.checkIns, habit.id, today));
   const challenge = data.challenges.find((x) => x.habitId === habit.id && x.status === 'active');
   const measurable = habit.type === 'count' || habit.type === 'duration';
+  // Rotated to the week start; the bars and their cells must share this order or the highlight lands on the wrong day.
+  const weekdayBars = [...stats.wd.slice(ws), ...stats.wd.slice(0, ws)].map((w) => ({ ...w, label: DAY_LONG[w.day].slice(0, 3) }));
 
   return (
     <div className="space-y-5">
@@ -195,13 +199,13 @@ export default function HabitDetailPage() {
           <CardHeader title="By weekday" subtitle="Last 90 days" />
           <figure className="h-[220px] px-2 pb-3 pt-4" aria-label={`Completion by weekday: ${stats.wd.map((w) => `${DAY_LONG[w.day]} ${w.rate}%`).join(', ')}`}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={[...stats.wd.slice(ws), ...stats.wd.slice(0, ws)].map((w) => ({ ...w, label: DAY_LONG[w.day].slice(0, 3) }))} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
+              <BarChart data={weekdayBars} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                 <CartesianGrid {...gridProps} />
                 <XAxis dataKey="label" {...axisProps} />
                 <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} {...axisProps} width={40} />
                 <Tooltip cursor={{ fill: 'rgb(var(--surface-2))' }} content={({ active, payload }) => { const p = payload?.[0]?.payload as { day: number; done: number; due: number; rate: number } | undefined; return active && p ? <ChartTooltipBox title={DAY_LONG[p.day]} rows={[{ label: 'Completed', value: `${p.done}/${p.due} · ${p.rate}%`, color: c.fg }]} /> : null; }} />
                 <Bar dataKey="rate" radius={[6, 6, 6, 6]} maxBarSize={32} isAnimationActive={animate}>
-                  {stats.wd.map((w) => <Cell key={w.day} fill={stats.best && w.day === stats.best.day ? c.fg : `${c.fg}80`} />)}
+                  {weekdayBars.map((w) => <Cell key={w.day} fill={stats.best && w.day === stats.best.day ? c.fg : `${c.fg}80`} />)}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -209,7 +213,9 @@ export default function HabitDetailPage() {
         </Card>
       </div>
 
-      <Card>
+      <div className={stats.logged ? 'grid items-start gap-5 lg:grid-cols-3' : undefined}>
+      {stats.logged && <LoggedTimeSplit summary={stats.logged} color={c.fg} />}
+      <Card className={stats.logged ? 'lg:col-span-2' : undefined}>
         <CardHeader title="Notes & moods" subtitle={stats.notes.length ? `${stats.notes.length} reflections · ${stats.moodSummary}` : 'Your reflections on this habit'} />
         {stats.notes.length === 0 ? (
           <p className="p-5 text-sm text-fg-muted">No notes yet. Use the ⋯ menu on a check-in to add how it felt — future you will love reading them.</p>
@@ -234,6 +240,7 @@ export default function HabitDetailPage() {
           </div>
         )}
       </Card>
+      </div>
     </div>
   );
 }
