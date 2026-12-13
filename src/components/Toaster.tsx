@@ -1,4 +1,4 @@
-import { AnimatePresence, m as motion } from 'framer-motion';
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
 import { useToasts, type ToastItem } from '@/lib/toast';
@@ -6,15 +6,17 @@ import { cn } from '@/lib/utils';
 
 function ToastView({ t }: { t: ToastItem }) {
   const dismiss = useToasts((s) => s.dismiss);
+  // Reduced motion: toasts appear and leave at once, never sitting half-transparent mid-fade.
+  const reduce = useReducedMotion();
   useEffect(() => {
     const id = window.setTimeout(() => dismiss(t.id), t.duration);
     return () => window.clearTimeout(id);
   }, [t.id, t.duration, dismiss]);
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16, scale: 0.96 }}
+      initial={reduce ? false : { opacity: 0, y: 16, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 8, scale: 0.96, transition: { duration: 0.15 } }}
+      exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: 8, scale: 0.96, transition: { duration: 0.15 } }}
       className={cn(
         'pointer-events-auto flex w-full items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 shadow-pop',
         t.tone === 'celebrate' && 'border-primary/30 bg-gradient-to-r from-primary-soft to-surface',
