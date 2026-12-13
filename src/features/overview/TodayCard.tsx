@@ -82,7 +82,7 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
               return h && !isSuccess(h, getCheckIn(data.checkIns, id, date));
             }).length;
             return (
-              <button key={r.id} onClick={() => completeRoutine(r.id, date)} disabled={left === 0} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-semibold text-fg transition hover:border-primary hover:text-primary disabled:opacity-50" title={left ? `Complete all ${left} remaining habits in ${r.name}` : `${r.name} complete`}>
+              <button key={r.id} onClick={() => completeRoutine(r.id, date)} disabled={left === 0} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-semibold text-fg transition hover:border-primary hover:text-primary disabled:opacity-50" title={left ? t.routines.completeTitle(left, r.name) : t.routines.doneTitle(r.name)}>
                 <span aria-hidden>{r.emoji}</span> {left ? `Complete ${r.name}` : `${r.name} ✓`}
               </button>
             );
