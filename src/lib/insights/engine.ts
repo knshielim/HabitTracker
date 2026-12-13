@@ -420,7 +420,7 @@ const timing: Rule = ({ data, today, active }) => {
     out.push({
       id: `timing-${h.id}`, rule: 'timing', severity: 'tip', emoji: to.emoji, habitId: h.id,
       title: `${h.name} seems to be a${s.to === 'afternoon' || s.to === 'evening' ? 'n' : ''} ${to.label.toLowerCase()} habit`,
-      message: `It's set for the ${TIMES_OF_DAY[s.from].label.toLowerCase()}, but you checked it off in the ${to.label.toLowerCase()} ${s.hits} of the last ${s.samples} times. Moving it keeps today's list in the order your day really runs.`,
+      message: `It's set for the ${TIMES_OF_DAY[s.from].label.toLowerCase()}, but you checked it off in the ${to.label.toLowerCase()} ${s.hits === s.samples ? `all ${s.samples} of the last ${s.samples} times` : `${s.hits} of the last ${s.samples} times`}. Moving it keeps today's list in the order your day really runs.`,
       metric: { label: 'Logged', value: `${s.hits}/${s.samples} ${to.label.toLowerCase()}` }, score: 47,
       action: { label: `Move to ${to.label}`, command: 'set-time-of-day', payload: { habitId: h.id, timeOfDay: s.to } },
     });
