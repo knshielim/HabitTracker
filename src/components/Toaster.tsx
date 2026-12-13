@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { useEffect } from 'react';
 import { useToasts, type ToastItem } from '@/lib/toast';
 import { cn } from '@/lib/utils';
+import { useUI } from '@/store/ui';
 
 function ToastView({ t }: { t: ToastItem }) {
   const dismiss = useToasts((s) => s.dismiss);
@@ -49,8 +50,18 @@ function ToastView({ t }: { t: ToastItem }) {
 
 export function Toaster() {
   const toasts = useToasts((s) => s.toasts);
+  // The coach sheet keeps its message box at the bottom: on phones toasts move to the top,
+  // on desktop they sit just left of the 440px sheet so they never cover what you're typing.
+  const coach = useUI((s) => s.coach);
   return (
-    <div aria-live="polite" aria-atomic="false" className="pointer-events-none fixed inset-x-0 bottom-20 z-toast flex flex-col items-center gap-2 px-4 lg:bottom-6 lg:left-auto lg:right-6 lg:w-[380px] lg:items-end lg:px-0">
+    <div
+      aria-live="polite"
+      aria-atomic="false"
+      className={cn(
+        'pointer-events-none fixed inset-x-0 z-toast flex flex-col items-center gap-2 px-4 lg:bottom-6 lg:left-auto lg:w-[380px] lg:items-end lg:px-0',
+        coach ? 'top-3 lg:top-auto lg:right-[calc(440px+1.5rem)]' : 'bottom-20 lg:right-6',
+      )}
+    >
       <AnimatePresence initial={false}>
         {toasts.map((t) => (
           <ToastView key={t.id} t={t} />
