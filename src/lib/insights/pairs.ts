@@ -1,6 +1,6 @@
 import { addDays, rangeKeys } from '../date';
 import { getCheckIn, isPeriodic, isScheduled, isSuccess } from '../habits/schedule';
-import type { CheckInMap, DateKey, Habit } from '../types';
+import type { CheckInMap, DateKey, Habit, Routine } from '../types';
 import { phi } from './math';
 
 export const PAIR_WINDOW = 60;
@@ -39,4 +39,15 @@ export function bestPartner(habit: Habit, habits: Habit[], checkIns: CheckInMap,
     if (p && p.r >= PAIR_MIN_PHI && (!best || p.r > best.r)) best = p;
   }
   return best;
+}
+
+/** The routine that already bundles both habits, if any. */
+export function sharedRoutine(a: Habit, b: Habit, routines: Routine[]): Routine | null {
+  return routines.find((r) => r.habitIds.includes(a.id) && r.habitIds.includes(b.id)) ?? null;
+}
+
+/** A two-habit routine draft for a pair: named after both, at the first habit's time of day. */
+export function pairRoutineDraft(a: Habit, b: Habit): Omit<Routine, 'id'> {
+  const short = (n: string) => (n.length > 18 ? `${n.slice(0, 17).trimEnd()}…` : n);
+  return { name: `${short(a.name)} + ${short(b.name)}`, emoji: '🔗', habitIds: [a.id, b.id], timeOfDay: a.timeOfDay };
 }

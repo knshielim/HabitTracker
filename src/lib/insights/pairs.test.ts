@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, rangeKeys } from '@/lib/date';
 import { doneOn, makeHabit, mapOf } from '@/test/factories';
-import { bestPartner, pairStrength } from './pairs';
+import { bestPartner, pairRoutineDraft, pairStrength, sharedRoutine } from './pairs';
 
 const TODAY = '2024-06-30';
 const days = rangeKeys(addDays(TODAY, -60), addDays(TODAY, -1));
@@ -37,5 +37,20 @@ describe('bestPartner', () => {
 
   it('ignores paused habits and weak links', () => {
     expect(bestPartner(read, [read, run, { ...journal, status: 'paused' }], m, TODAY)).toBeNull();
+  });
+});
+
+describe('pair routines', () => {
+  it('finds a routine that already holds both habits', () => {
+    const r = { id: 'r1', name: 'Evening', emoji: '🌙', habitIds: ['run', 'read', 'journal'], timeOfDay: 'evening' as const };
+    expect(sharedRoutine(read, journal, [r])?.id).toBe('r1');
+    expect(sharedRoutine(read, journal, [{ ...r, habitIds: ['read'] }])).toBeNull();
+  });
+
+  it('drafts a routine named after both habits', () => {
+    const d = pairRoutineDraft({ ...read, timeOfDay: 'morning' }, { ...journal, name: 'Write three pages longhand' });
+    expect(d.habitIds).toEqual(['read', 'journal']);
+    expect(d.timeOfDay).toBe('morning');
+    expect(d.name).toBe('Read + Write three pages…');
   });
 });

@@ -49,3 +49,17 @@ test('the habit page names the habit it is most often done with', async ({ page 
   await expect(page).toHaveURL(/#\/habits\/demo-journal$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Journal' })).toBeVisible();
 });
+
+test('a habit and its usual partner become a routine in one tap, with undo', async ({ page }) => {
+  await page.goto('./?e2e=1#/habits/demo-meditate');
+  await page.getByRole('button', { name: 'Make it a routine' }).click();
+  await expect(page.getByText(/Routine “Meditate.*Journal.*” planted/)).toBeVisible();
+  const link = page.getByRole('main').getByRole('link', { name: /^in “/ });
+  await expect(link).toBeVisible();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByRole('button', { name: 'Make it a routine' })).toBeVisible();
+  await page.getByRole('button', { name: 'Make it a routine' }).click();
+  await page.getByRole('main').getByRole('link', { name: /^in “/ }).click();
+  await expect(page).toHaveURL(/tab=routines/);
+  await expect(page.getByText(/Meditate.*\+.*Journal/).first()).toBeVisible();
+});

@@ -24,7 +24,7 @@ import { computeStreak } from '@/lib/habits/streaks';
 import { tuningSuggestion } from '@/lib/habits/tuning';
 import { endHabitRestSlots, habitRestRun } from '@/lib/habits/breaks';
 import { undoToast } from '@/lib/toast';
-import { bestPartner } from '@/lib/insights/pairs';
+import { bestPartner, pairRoutineDraft, sharedRoutine } from '@/lib/insights/pairs';
 import { MOODS } from './MoodPicker';
 import { LoggedTimeSplit, loggedTimeSummary } from './LoggedTimeSplit';
 import { HabitMenu } from './HabitMenu';
@@ -82,6 +82,7 @@ export default function HabitDetailPage() {
   const done = isSuccess(habit, getCheckIn(data.checkIns, habit.id, today));
   const challenge = data.challenges.find((x) => x.habitId === habit.id && x.status === 'active');
   const measurable = habit.type === 'count' || habit.type === 'duration';
+  const partnerRoutine = stats.partner ? sharedRoutine(habit, stats.partner.b, data.routines) : null;
   // Rotated to the week start; the bars and their cells must share this order or the highlight lands on the wrong day.
   const weekdayBars = [...stats.wd.slice(ws), ...stats.wd.slice(0, ws)].map((w) => ({ ...w, label: DAY_LONG[w.day].slice(0, 3) }));
 
@@ -118,6 +119,27 @@ export default function HabitDetailPage() {
                 <span className="font-medium text-fg">{t.pairs.label}</span>{' '}
                 <Link to={`/habits/${stats.partner.b.id}`} className="font-medium text-primary-strong underline decoration-dotted underline-offset-2 hover:decoration-solid">{stats.partner.b.emoji} {stats.partner.b.name}</Link>
                 {' · '}{t.pairs.together(stats.partner.together, habit.name)}
+                {' · '}
+                {partnerRoutine ? (
+                  <Link to="/habits?tab=routines" className="font-medium text-primary-strong underline decoration-dotted underline-offset-2 hover:decoration-solid">{t.pairs.inRoutine(partnerRoutine.name)}</Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="rounded font-medium text-primary-strong underline decoration-dotted underline-offset-2 hover:decoration-solid"
+                    onClick={() => {
+                      const partner = stats.partner!.b;
+                      const draft = pairRoutineDraft(habit, partner);
+                      const rid = useStore.getState().saveRoutine(draft);
+                      toast({
+                        title: t.pairs.made(draft.name),
+                        emoji: '🔗',
+                        action: { label: 'Undo', onClick: () => useStore.getState().deleteRoutine(rid) },
+                      });
+                    }}
+                  >
+                    {t.pairs.makeRoutine}
+                  </button>
+                )}
               </p>
             )}
             {habit.why && <p className="mt-3 max-w-2xl border-l-2 pl-3 text-sm italic text-fg-muted" style={{ borderColor: c.fg }}>“{habit.why}”</p>}
