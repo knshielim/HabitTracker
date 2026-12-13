@@ -24,13 +24,13 @@ export function celebrateAfterCheckIn(date: DateKey, before: number) {
   const unlocked = s.syncAchievements(date);
   for (const a of unlocked) {
     void confetti('small');
-    toast({ title: `Achievement unlocked: ${a.name}`, description: a.description, emoji: a.emoji, tone: 'celebrate', duration: 5000 });
+    toast({ title: t.toasts.achievement(a.name), description: a.description, emoji: a.emoji, tone: 'celebrate', duration: 5000 });
   }
   const challenges = s.syncChallenges(date);
   for (const c of challenges) {
     const h = d.habits.find((x) => x.id === c.habitId);
     void confetti('big');
-    toast({ title: `${c.length}-day challenge complete!`, description: h ? `You finished ${h.name}. Legendary.` : undefined, emoji: '🏆', tone: 'celebrate', duration: 6000 });
+    toast({ title: t.toasts.challengeDone(c.length), description: h ? t.toasts.challengeDoneBody(h.name) : undefined, emoji: '🏆', tone: 'celebrate', duration: 6000 });
   }
 }
 
@@ -94,8 +94,7 @@ export function useHabitActions() {
   const setStatus = useCallback((habit: Habit, status: Habit['status']) => {
     const prev = habit.status;
     useStore.getState().updateHabit(habit.id, { status });
-    const verb = status === 'paused' ? 'Paused' : status === 'archived' ? 'Archived' : 'Resumed';
-    undoToast(`${verb} “${habit.name}”`, () => useStore.getState().updateHabit(habit.id, { status: prev }));
+    undoToast(t.toasts.status(status, habit.name), () => useStore.getState().updateHabit(habit.id, { status: prev }));
   }, []);
 
   const completeRoutine = useCallback((routineId: string, date: DateKey) => {
@@ -105,11 +104,11 @@ export function useHabitActions() {
     const r = d.routines.find((x) => x.id === routineId);
     const prevs = s.completeRoutine(routineId, date);
     if (!prevs.length) {
-      toast({ title: 'Routine already complete ✨' });
+      toast({ title: t.toasts.routineAlready });
       return;
     }
     if (soundsOn()) sounds.celebrate();
-    undoToast(`${r?.name ?? 'Routine'} complete — ${prevs.length} habit${prevs.length === 1 ? '' : 's'} checked`, () => {
+    undoToast(t.toasts.routineDone(r?.name ?? 'Routine', prevs.length), () => {
       const st = useStore.getState();
       for (const p of prevs) st.restoreCheckIn(p.habitId, date, p.value === -1 ? undefined : (p as CheckIn));
     }, r?.emoji);
