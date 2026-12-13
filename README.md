@@ -60,7 +60,7 @@ Sprig is designed to look like a cosy allotment at 7 am rather than another SaaS
 - 🖼️ **Shareable progress card** (PNG / copy to clipboard).
 - 📅 **Calendar export** of reminders as an `.ics` file.
 - 👨‍👩‍👧 **Multiple local profiles**, so several people can share one device.
-- ⌨️ **Command palette** (`Ctrl/⌘ K`) and keyboard shortcuts (`?`).
+- ⌨️ **Command palette** (`Ctrl/⌘ K`), keyboard shortcuts (`?`), and **number keys 1–9** to check off today's habits straight from the Overview.
 - 🌗 **Themes.** Light, dark or system, plus six accent colours.
 - 📦 **Your data.** JSON export/import with validation and a preview step, CSV export, demo data reset, and storage schema migrations.
 - 📲 **Installable PWA** that works fully offline.
@@ -122,7 +122,7 @@ Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which bu
 
 ## 🧪 Quality
 
-- 220+ unit and component tests. Coverage of `src/lib` and the store is above 90%.
+- 250+ unit and component tests. Coverage of `src/lib` and the store is above 90%.
 - Exhaustive tests for streaks: schedules, rest days, freezes, day rollover, periodic quotas.
 - A Playwright smoke test on desktop and mobile that fails on any console error.
 - WCAG 2.1 AA colour contrast (measured; see [docs/BRAND.md](docs/BRAND.md)), full keyboard navigation, `prefers-reduced-motion` respected, aria-live toasts and text summaries for charts.
