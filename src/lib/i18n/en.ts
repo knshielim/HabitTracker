@@ -596,6 +596,9 @@ export const en = {
   pairs: {
     label: 'Often done with',
     together: (pct: number, name: string) => `also done on ${pct}% of your ${name} days`,
+    makeRoutine: 'Make it a routine',
+    made: (name: string) => `Routine “${name}” planted`,
+    inRoutine: (name: string) => `in “${name}”`,
   },
   loggedTime: {
     title: 'When you check it off',
