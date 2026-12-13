@@ -135,10 +135,21 @@ describe('coach', () => {
     'going on vacation',
     'hi',
     'qwerty',
+    'give me a summary of everything',
   ])('answers “%s”', (q) => {
     const r = askCoach(q, data, TODAY);
     expect(r.text.length).toBeGreaterThan(10);
     expect(r.followUps.length).toBeGreaterThan(0);
+  });
+  it('gives an at-a-glance recap for summary questions', () => {
+    expect(detectIntent('give me a summary')).toBe('overview');
+    expect(detectIntent('how am I doing overall?')).toBe('overview');
+    expect(detectIntent('how did I do last week')).toBe('last-week');
+    const r = askCoach('how am I doing?', data, TODAY);
+    expect(r.intent).toBe('overview');
+    expect(r.text).toMatch(/Today:/);
+    expect(r.text).toMatch(/This week:/);
+    expect(r.text).toMatch(/in a row/);
   });
   it('names the weekday for skip patterns', () => {
     expect(askCoach('when do I skip exercise', data, TODAY).text).toMatch(/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day/);
