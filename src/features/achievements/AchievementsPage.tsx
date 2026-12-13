@@ -285,7 +285,7 @@ export default function AchievementsPage() {
             </p>
           ) : (
             <ul
-              className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
+              className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 2xl:grid-cols-4"
               aria-label="Achievements"
             >
               {filtered.map((s) => (
@@ -351,7 +351,7 @@ function BadgeCard({ s, unlockedAt }: { s: AchievementStatus; unlockedAt?: numbe
   return (
     <li
       className={cn(
-        'card flex flex-col items-center gap-2 p-4 text-center transition-all duration-base ease-out hover:-translate-y-0.5 hover:shadow-lift',
+        'card flex flex-col items-center gap-2 p-3 text-center sm:p-4 transition-all duration-base ease-out hover:-translate-y-0.5 hover:shadow-lift',
         !s.unlocked && 'bg-surface-2/40',
       )}
     >
