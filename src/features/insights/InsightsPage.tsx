@@ -215,7 +215,7 @@ function Kpis({ view, rangeLong }: { view: InsightsView; rangeLong: string }) {
   return (
     <section aria-label="Key stats" className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
       <SeedPacket doodle={<SunDoodle />} tone="sun" label="Completion rate" value={<CountUp value={view.rate} suffix="%" />} sub={`${view.done} of ${view.due} done`} />
-      <SeedPacket doodle={<SproutDoodle />} tone="leaf" label="Total check‑ins" value={<CountUp value={view.checkIns} />} sub={rangeLong} />
+      <SeedPacket doodle={<SproutDoodle />} tone="leaf" label="Check-ins" value={<CountUp value={view.checkIns} />} sub={rangeLong} />
       <SeedPacket doodle={<FlameBloomDoodle />} tone="flame" tilt="rotate-6" label="Show-up streak" value={plural(view.showUp.current, 'day')} sub={`Best: ${plural(view.showUp.best, 'day')}`} />
       <SeedPacket doodle={<WateringCanDoodle />} tone="pond" label="Best weekday" value={
           // Four tiles across a 1024px screen leave too little room for "Wednesday", so the short name fills in there.

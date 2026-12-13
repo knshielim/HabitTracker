@@ -26,7 +26,7 @@ describe('InsightsPage', () => {
     renderPage();
     expect(screen.getByRole('radiogroup', { name: 'Date range' })).toBeInTheDocument();
     expect(screen.getByText('Completion rate')).toBeInTheDocument();
-    expect(screen.getByText('Total check-ins')).toBeInTheDocument();
+    expect(screen.getByText('Check-ins')).toBeInTheDocument();
     expect(screen.getByRole('figure', { name: 'Completion over time' })).toBeInTheDocument();
     expect(screen.getByRole('figure', { name: 'By habit' })).toBeInTheDocument();
     expect(screen.getByText('Streak leaderboard')).toBeInTheDocument();
