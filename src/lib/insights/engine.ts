@@ -3,12 +3,13 @@ import { CATEGORIES, TIMES_OF_DAY } from '../categories';
 import { addDays, rangeKeys, startOfMonthKey, startOfWeekKey, weekdayNames, diffDays } from '../date';
 import { buildContext, type GameContext } from '../gamification/context';
 import { evaluateAchievements, nextAchievements } from '../gamification/achievements';
-import { getCheckIn, isPeriodic, isScheduled, isSuccess } from '../habits/schedule';
+import { getCheckIn } from '../habits/schedule';
 import { dayRatio, habitRatio, habitWeekdayRates, rangeRatio, timeOfDayRates, weekdayRates } from '../habits/stats';
 import { computeStreak, missedYesterday } from '../habits/streaks';
 import { tuningSuggestion } from '../habits/tuning';
 import type { DateKey, Habit, ProfileData } from '../types';
-import { pearson, pctChange, phi } from './math';
+import { pearson, pctChange } from './math';
+import { PAIR_MIN_PHI, pairStrength, type HabitPair } from './pairs';
 import { timingSuggestion } from './timing';
 import type { Insight } from './types';
 
@@ -113,18 +114,11 @@ const streakAtRisk: Rule = ({ data, today, active, ws }) =>
 
 /* 6. Habit pairs (co-occurrence) */
 const habitPairs: Rule = ({ data, today, active }) => {
-  const days = rangeKeys(addDays(today, -60), addDays(today, -1));
-  const daily = active.filter((h) => !isPeriodic(h));
-  let best: { a: Habit; b: Habit; r: number; n: number } | null = null;
-  for (let i = 0; i < daily.length; i++) {
-    for (let j = i + 1; j < daily.length; j++) {
-      const a = daily[i], b = daily[j];
-      const both = days.filter((d) => isScheduled(a, d) && isScheduled(b, d));
-      if (both.length < 20) continue;
-      const sa = both.map((d) => isSuccess(a, getCheckIn(data.checkIns, a.id, d)));
-      const sb = both.map((d) => isSuccess(b, getCheckIn(data.checkIns, b.id, d)));
-      const r = phi(sa, sb);
-      if (r >= 0.3 && (!best || r > best.r)) best = { a, b, r, n: both.length };
+  let best: HabitPair | null = null;
+  for (let i = 0; i < active.length; i++) {
+    for (let j = i + 1; j < active.length; j++) {
+      const p = pairStrength(active[i], active[j], data.checkIns, today);
+      if (p && p.r >= PAIR_MIN_PHI && (!best || p.r > best.r)) best = p;
     }
   }
   if (!best) return [];
