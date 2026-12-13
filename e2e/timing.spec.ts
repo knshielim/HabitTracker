@@ -1,0 +1,43 @@
+import { expect, test } from '@playwright/test';
+
+type Sprig = {
+  getState: () => {
+    hydrated: boolean;
+    resetEverything: () => void;
+    completeOnboarding: (o: object) => void;
+  };
+};
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('./?e2e=1');
+  await page.waitForFunction(() => (window as unknown as { __sprig?: Sprig }).__sprig?.getState().hydrated);
+  await page.evaluate(() => {
+    const s = (window as unknown as { __sprig: Sprig }).__sprig.getState();
+    s.resetEverything();
+    s.completeOnboarding({ name: 'Keisha', demo: true });
+  });
+});
+
+test('the habit page shows when a habit really gets checked off', async ({ page }) => {
+  await page.goto('./?e2e=1#/habits/demo-read');
+  await expect(page.getByRole('heading', { name: 'When you check it off' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Morning: \d+% \(\d+\), Afternoon: \d+% \(\d+\), Evening: \d+% \(\d+\)$/ })).toBeVisible();
+  await expect(page.getByText(/^Mostly in the evening/)).toBeVisible();
+});
+
+test('the coach recaps everything and its input stays clear of toasts', async ({ page }) => {
+  await page.goto('./?e2e=1#/');
+  await page.keyboard.press('c');
+  const input = page.getByLabel('Ask your coach a question');
+  await input.fill('how am I doing?');
+  await input.press('Enter');
+  await expect(page.getByText(/Here's your garden at a glance, Keisha/)).toBeVisible();
+  await expect(page.getByText('This week:')).toBeVisible();
+  // Any toast that shows up must not overlap the message box.
+  const box = await input.boundingBox();
+  for (const t of await page.locator('[aria-live="polite"] > *').all()) {
+    const r = await t.boundingBox();
+    if (!r || !box) continue;
+    expect(r.y + r.height <= box.y || r.y >= box.y + box.height || r.x + r.width <= box.x || r.x >= box.x + box.width).toBe(true);
+  }
+});
