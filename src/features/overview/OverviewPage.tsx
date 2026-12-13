@@ -120,7 +120,7 @@ export default function OverviewPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-3">
-        <motion.div {...fade(2)} className="lg:row-span-2 2xl:row-span-1">
+        <motion.div {...fade(2)} className="lg:col-span-2 xl:col-span-1 xl:row-span-2 2xl:row-span-1">
           <TodayCard data={data} date={date} today={today} />
         </motion.div>
         <motion.div {...fade(3)}>
