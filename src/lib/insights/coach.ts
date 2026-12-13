@@ -15,7 +15,7 @@ import { slotCounts, timingSuggestion, TIMING_MIN_SAMPLES } from './timing';
 
 export type CoachIntent =
   | 'greeting' | 'help' | 'best-habit' | 'worst-habit' | 'last-week' | 'this-week' | 'today' | 'month'
-  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'comeback' | 'backup' | 'timing' | 'thanks' | 'unknown';
+  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'comeback' | 'backup' | 'timing' | 'overview' | 'thanks' | 'unknown';
 
 export interface CoachReply {
   intent: CoachIntent;
@@ -46,6 +46,7 @@ const PATTERNS: [CoachIntent, RegExp][] = [
   ['suggest', /\b(suggest|recommend|advice|tip|improve|should i|new habit|what next|insight)\b/],
   ['level', /\b(level|xp|points|experience)\b/],
   ['achievements', /\b(achievement|badge|unlock|trophy|trophies)\b/],
+  ['overview', /\b(summary|summari[sz]e|overview|recap|overall|big picture|how am i doing|how'?m i doing|how'?s it going|how are things|status|everything)\b/],
   ['greeting', /^(hi|hey|hello|yo|good (morning|afternoon|evening))\b/],
 ];
 
@@ -201,6 +202,21 @@ export function askCoach(
       const next = nextAchievements(st, 2);
       const got = st.filter((s) => s.unlocked).length;
       return { intent, text: `You've unlocked ${got} of ${st.length} achievements.${next.length ? ' Closest next: ' + next.map((n) => `${n.def.emoji} ${n.def.name} (${n.current}/${n.target})`).join(', ') + '.' : ''}`, followUps: follow };
+    }
+    case 'overview': {
+      if (habit) return askCoach(habit.name, data, today, backup);
+      const day = dayRatio(active, data.checkIns, today, ws);
+      const week = rangeRatio(active, data.checkIns, startOfWeekKey(today, ws), today, ws);
+      const month = rangeRatio(active, data.checkIns, startOfMonthKey(today), today, ws);
+      const g = globalStreak(data.checkIns, today);
+      const rows = active.map((h) => ({ h, r: last30(h) })).filter((x) => x.r.due > 0).sort((a, b) => b.r.rate - a.r.rate);
+      const lines = [
+        `**Today:** ${day.due ? `${day.done} of ${day.due} done` : 'nothing due, enjoy the breather'}`,
+        `**This week:** ${week.due ? pctText(week.rate) : '—'} · **This month:** ${month.due ? pctText(month.rate) : '—'}`,
+        `**Showing up:** ${g.current} day${g.current === 1 ? '' : 's'} in a row (best ${g.best})`,
+      ];
+      if (rows.length > 1) lines.push(`**Strongest:** ${rows[0].h.emoji} ${rows[0].h.name} (${pctText(rows[0].r.rate)})`, `**Needs love:** ${rows[rows.length - 1].h.emoji} ${rows[rows.length - 1].h.name} (${pctText(rows[rows.length - 1].r.rate)})`);
+      return { intent, text: `Here's your garden at a glance, ${name} 🌿\n\n${lines.join('\n')}`, followUps: ['What’s left today?', 'Any suggestions?', 'How did I do last week?'] };
     }
     case 'habit-summary': {
       const h = habit!;
