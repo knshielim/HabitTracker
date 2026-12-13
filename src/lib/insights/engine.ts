@@ -9,6 +9,7 @@ import { computeStreak, missedYesterday } from '../habits/streaks';
 import { tuningSuggestion } from '../habits/tuning';
 import type { DateKey, Habit, ProfileData } from '../types';
 import { pearson, pctChange, phi } from './math';
+import { timingSuggestion } from './timing';
 import type { Insight } from './types';
 
 export interface EngineInput {
@@ -409,8 +410,26 @@ const tinySaves: Rule = ({ data, today, active }) => {
   }];
 };
 
+/* 21. Habit set for one time of day but reliably done at another */
+const timing: Rule = ({ data, today, active }) => {
+  const out: Insight[] = [];
+  for (const h of active) {
+    const s = timingSuggestion(h, data.checkIns, today, data.profile.settings.dayRolloverHour);
+    if (!s) continue;
+    const to = TIMES_OF_DAY[s.to];
+    out.push({
+      id: `timing-${h.id}`, rule: 'timing', severity: 'tip', emoji: to.emoji, habitId: h.id,
+      title: `${h.name} seems to be a${s.to === 'afternoon' || s.to === 'evening' ? 'n' : ''} ${to.label.toLowerCase()} habit`,
+      message: `It's set for the ${TIMES_OF_DAY[s.from].label.toLowerCase()}, but you checked it off in the ${to.label.toLowerCase()} ${s.hits} of the last ${s.samples} times. Moving it keeps today's list in the order your day really runs.`,
+      metric: { label: 'Logged', value: `${s.hits}/${s.samples} ${to.label.toLowerCase()}` }, score: 47,
+      action: { label: `Move to ${to.label}`, command: 'set-time-of-day', payload: { habitId: h.id, timeOfDay: s.to } },
+    });
+  }
+  return out.slice(0, 2);
+};
+
 export const RULES: Record<string, Rule> = {
-  neverMissTwice, tinySaves,
+  neverMissTwice, tinySaves, timing,
   monthOverMonth, weekOverWeek, weekdays, streakAtRisk, habitPairs, moodCorrelation, timeOfDay, overloaded,
   milestone, suggestions, trend, bestHabit, streakMilestone, tuning, weekendGap, freshStart, freezeInfo, todayProgress,
 };
