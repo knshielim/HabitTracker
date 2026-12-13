@@ -13,6 +13,8 @@ interface UIState {
   breakHabitId: string | null;
   drawer: boolean;
   dayPanel: string | null;
+  /** How many right-side sheets are open (toasts step aside for them). */
+  sheets: number;
   openEditor: (o?: { habitId?: string; templateId?: string }) => void;
   closeEditor: () => void;
   set: (p: Partial<Omit<UIState, 'set' | 'openEditor' | 'closeEditor'>>) => void;
@@ -29,6 +31,7 @@ export const useUI = create<UIState>((set) => ({
   breakHabitId: null,
   drawer: false,
   dayPanel: null,
+  sheets: 0,
   openEditor: (o = {}) => set({ editor: { open: true, ...o } }),
   closeEditor: () => set((s) => ({ editor: { ...s.editor, open: false } })),
   set: (p) => set(p),

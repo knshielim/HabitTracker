@@ -1,11 +1,17 @@
 import * as D from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
+import { useUI } from '@/store/ui';
 import { cn } from '@/lib/utils';
 
 export const Dialog = D.Root;
 export const DialogTrigger = D.Trigger;
 export const DialogClose = D.Close;
+
+/** Tapping a toast (e.g. its Undo) shouldn't count as a click outside and close the dialog underneath. */
+const keepOpenForToasts = (e: { target: EventTarget | null; preventDefault: () => void }) => {
+  if (e.target instanceof Element && e.target.closest('[data-toaster]')) e.preventDefault();
+};
 
 export function DialogContent({ children, className, title, description, hideTitle, size = 'md' }: { children: ReactNode; className?: string; title: ReactNode; description?: ReactNode; hideTitle?: boolean; size?: 'sm' | 'md' | 'lg' | 'xl' }) {
   const w = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' }[size];
@@ -13,6 +19,7 @@ export function DialogContent({ children, className, title, description, hideTit
     <D.Portal>
       <D.Overlay className="fixed inset-0 z-modal bg-[rgb(10_10_20/0.45)] backdrop-blur-[2px] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
       <D.Content
+        onInteractOutside={keepOpenForToasts}
         className={cn(
           'fixed left-1/2 top-1/2 z-modal flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-border bg-surface shadow-pop duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
           w,
@@ -41,10 +48,16 @@ export function SheetContent({ children, title, description, side = 'right', cla
     left: 'inset-y-0 left-0 h-full w-[min(300px,88vw)] border-r data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left',
     bottom: 'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-2xl border-t data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom',
   }[side];
+  useEffect(() => {
+    if (side !== 'right') return;
+    const bump = (n: number) => useUI.getState().set({ sheets: Math.max(0, useUI.getState().sheets + n) });
+    bump(1);
+    return () => bump(-1);
+  }, [side]);
   return (
     <D.Portal>
       <D.Overlay className="fixed inset-0 z-modal bg-[rgb(10_10_20/0.4)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-      <D.Content className={cn('fixed z-modal flex flex-col border-border bg-surface shadow-pop duration-300 data-[state=closed]:animate-out data-[state=open]:animate-in', pos, className)}>
+      <D.Content onInteractOutside={keepOpenForToasts} className={cn('fixed z-modal flex flex-col border-border bg-surface shadow-pop duration-300 data-[state=closed]:animate-out data-[state=open]:animate-in', pos, className)}>
         <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
           <div className="min-w-0">
             <D.Title className="truncate font-display text-lg font-semibold">{title}</D.Title>
