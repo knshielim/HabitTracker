@@ -63,3 +63,21 @@ test('a habit and its usual partner become a routine in one tap, with undo', asy
   await expect(page).toHaveURL(/tab=routines/);
   await expect(page.getByText(/Meditate.*\+.*Journal/).first()).toBeVisible();
 });
+
+test('toasts on the calendar day panel stay clear of it, and Undo keeps it open', async ({ page }) => {
+  await page.goto('./?e2e=1#/calendar');
+  await page.locator('main [aria-current="date"]').first().click();
+  const panel = page.getByRole('dialog');
+  await panel.getByRole('checkbox').first().click();
+  const undo = page.getByRole('button', { name: 'Undo' });
+  await expect(undo).toBeVisible();
+  const note = panel.getByRole('textbox').first();
+  const box = await note.boundingBox();
+  for (const t of await page.locator('[data-toaster] > *').all()) {
+    const r = await t.boundingBox();
+    if (!r || !box) continue;
+    expect(r.y + r.height <= box.y || r.y >= box.y + box.height || r.x + r.width <= box.x || r.x >= box.x + box.width).toBe(true);
+  }
+  await undo.click();
+  await expect(panel).toBeVisible();
+});
