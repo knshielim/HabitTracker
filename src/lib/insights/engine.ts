@@ -256,9 +256,9 @@ const trend: Rule = ({ data, today, active, ws }) => {
     out.push({
       id: `slipping-${down.h.id}`, rule: 'slipping', severity: 'warning', emoji: '🪫', habitId: down.h.id,
       title: `${down.h.name} needs a little love`,
-      message: `It dropped from ${down.before.rate}% to ${down.recent.rate}%. Try making it smaller, or anchor it to something you already do.`,
+      message: `It dropped from ${down.before.rate}% to ${down.recent.rate}%. Try making it smaller, anchor it to something you already do — or let it rest for a few days without losing the streak.`,
       metric: { label: 'Change', value: `${down.delta} pts` }, score: 58,
-      action: { label: 'Open habit', to: `/habits/${down.h.id}` },
+      action: { label: 'Rest it a while', command: 'rest-habit', payload: { habitId: down.h.id } },
     });
   }
   return out;
