@@ -2,6 +2,17 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.8.0] — 2026-12-13
+### Added
+- **Number-key check-ins:** on the Overview, keys 1–9 tick off the matching habit in Today's Habits (same order as the list), with a small desktop-only hint in the card footer and a line in the `?` cheat sheet. It uses the same toggle as a click, so undo, sounds, freezes and achievements all work.
+- **Pip's growth path:** six stage icons under the XP bar show where Pip has been and what it grows into next.
+- A habit resting for several days now says "🌴 Resting until Dec 20" on its check-in row (dashboard, calendar day panel) instead of a bare "Rest day".
+- The slipping-habit insight offers **Rest it a while**, which opens that habit's rest dialog.
+
+### Changed
+- Dashboard between 1024 and 1279px: Today's Habits takes the full row, with Weekly Progress and Habit Streaks side by side beneath it, so progress labels and if-then cues are no longer cut off.
+- The Calendar day panel, share card, weekly review and all of Settings now read their copy from `src/lib/i18n/en.ts`.
+
 ## [1.7.0] — 2026-12-11
 ### Added
 - **Rest one habit:** "Rest for a while…" in any habit's menu turns just that habit's next few days (3, 7, 14 or a custom range, up to 30) into rest days while the others carry on. Its streak waits, the list shows a 🌴 *resting* badge, and its page offers "Back early" (or "Cancel rest" before it starts). Undo works on both.
