@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { InsightCard } from '@/components/InsightCard';
-import { useStore } from '@/store/store';
+import { selectActive, useStore } from '@/store/store';
 import { useUI } from '@/store/ui';
 import InsightsPage from './InsightsPage';
 
@@ -70,4 +70,18 @@ describe('InsightCard', () => {
     await user.click(screen.getByRole('button', { name: /Start weekly review/ }));
     expect(useUI.getState().review).toBe(true);
   });
+
+  it('moves a habit to the suggested time of day', async () => {
+    act(() => useStore.getState().loadDemo('Test'));
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <InsightCard insight={{ id: 't', rule: 'timing', severity: 'tip', title: 'Evening habit', message: 'Msg', emoji: '🌙', score: 1, action: { label: 'Move to Evening', command: 'set-time-of-day', payload: { habitId: 'demo-spanish', timeOfDay: 'evening' } } }} />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('button', { name: /Move to Evening/ }));
+    const spanish = () => selectActive(useStore.getState()).habits.find((h) => h.id === 'demo-spanish');
+    expect(spanish()?.timeOfDay).toBe('evening');
+  });
 });
+
