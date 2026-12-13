@@ -68,7 +68,7 @@ export default function ChallengesPage() {
               is the average time it takes for a habit to feel automatic.
             </p>
           </div>
-          <ul className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
+          <ul className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4">
             {CHALLENGE_LENGTHS.map((l) => (
               <li key={l.length} className="rounded-md bg-surface-2 p-3 text-center">
                 <div className="text-xl" aria-hidden>
