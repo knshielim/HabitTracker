@@ -1,6 +1,6 @@
 # Progress — overnight build
 
-Branch: `claude/determined-wright-60hvjo` (run 10), started from `main`'s commit (all remote branches pointed at it); `main` exists and is the default branch. Status legend: [x] done · [~] partial · [ ] todo
+Branch: `claude/determined-wright-ygnzyc` (run 11), fast-forwarded from run 10's `claude/determined-wright-60hvjo`; `main` exists and is the default branch. Status legend: [x] done · [~] partial · [ ] todo
 
 ## Phases
 - [x] P0 Recon & setup — empty repo; Vite + React 18 + TS strict, Tailwind, ESLint/Prettier, Vitest, .gitignore
@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-60hvjo` (run 10), started from `main`'s commit
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 22 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 24 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,8 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 24 (run 11): design review round 11 (Insights + Habit detail at 1024px, Achievements at 360px: short weekday, stacked time-of-day ticks, wide Connections, paired stat cards, two-column badges); screenshots refreshed; v1.9.0. Full check (278 tests, coverage 92.9%) and E2E (23 runs) green.
+- Pass 23 (run 11): new feature **Right time of day** (`src/lib/insights/timing.ts`, rule 21, *Move to Evening* action with undo, coach intent, demo data, unit + component tests); Shift reveals 1–9 key badges (unit + E2E); i18n leftovers (check-row labels, routine buttons, action toasts) done; journal already virtualised (checked).
 - Pass 22 (run 10): new feature **number-key check-ins** (1–9 on the Overview, desktop hint, cheat-sheet line, component + E2E tests); Pip's growth path; screenshots refreshed; Lighthouse 92/100/100/100; v1.8.0. Full check (256 tests, coverage 92.8%) and E2E (23 runs) green.
 - Pass 21 (run 10): "Resting until…" on check-in rows; the slipping-habit insight offers *Rest it a while*; design review round 10 (Overview at 1024px: Today's Habits gets the full row; Calendar/Journal at 768px fine); i18n finished for DayPanel, ShareCard, WeeklyReview and Settings.
 - Pass 20 (run 9): design review round 9 at 768px (Pip in the hero from `md`, habit detail stat row, Notes & moods summary + show-more), reduced motion on the habit-page charts, habit editor copy into `en.ts`, every screenshot refreshed, v1.7.0; full check (250 tests) and E2E (22 runs) green; coverage 92.7%.
@@ -68,9 +70,8 @@ WILD
 - Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
 
 ## Next up (for the next run)
-1. Keisha: merge `claude/determined-wright-60hvjo` into `main` and enable Pages (see OVERNIGHT_REPORT.md)
+1. Keisha: merge `claude/determined-wright-ygnzyc` into `main` and enable Pages (see OVERNIGHT_REPORT.md)
 2. Entry bundle: load demo data on demand (`loadDemo` async). Low priority, about 4 KB gzipped
-3. Design review round 11: Insights and Habit detail at 1024px; Achievements on a 360px phone
-4. i18n leftovers: one-off toasts in `useHabitActions`, routine button titles in TodayCard, HabitCheckRow menu labels
-5. Number keys: consider showing a tiny 1–9 badge on rows while Shift is held (discoverability)
-6. Journal has 70+ entries with demo data: consider "Load more" or virtualisation past ~200
+3. Design review round 12: Challenges and Settings at 1024px; the coach panel on a 360px phone with a long answer
+4. Right time of day: consider showing the logged-time split on the habit detail page (a small 🌅/☀️/🌙 bar)
+5. Lighthouse re-measure after v1.9.0 (last: 92/100/100/100)
