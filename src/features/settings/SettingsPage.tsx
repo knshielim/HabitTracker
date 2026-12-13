@@ -1,4 +1,14 @@
-import { BellRing, Bot, CalendarDays, Database, Info, Palette, UserRound, Users, type LucideIcon } from 'lucide-react';
+import {
+  BellRing,
+  Bot,
+  CalendarDays,
+  Database,
+  Info,
+  Palette,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { PageHeader } from '@/components/PageHeader';
@@ -6,18 +16,26 @@ import { cn } from '@/lib/utils';
 import { AiSection } from './AiSection';
 import { DataSection } from './DataSection';
 import { ProfilesSection } from './ProfilesSection';
-import { AboutSection, AppearanceSection, DaysSection, ProfileSection, RemindersSection } from './sections';
+import {
+  AboutSection,
+  AppearanceSection,
+  DaysSection,
+  ProfileSection,
+  RemindersSection,
+} from './sections';
 import { t } from '@/lib/i18n/en';
 
+const c = t.settings.nav;
+
 const NAV: { id: string; label: string; icon: LucideIcon }[] = [
-  { id: 'profile', label: 'Profile', icon: UserRound },
-  { id: 'appearance', label: 'Appearance', icon: Palette },
-  { id: 'days', label: 'Habits & days', icon: CalendarDays },
-  { id: 'reminders', label: 'Reminders & sound', icon: BellRing },
-  { id: 'ai', label: 'AI coach', icon: Bot },
-  { id: 'data', label: 'Your data', icon: Database },
-  { id: 'profiles', label: 'Profiles', icon: Users },
-  { id: 'about', label: 'About', icon: Info },
+  { id: 'profile', label: c.items.profile, icon: UserRound },
+  { id: 'appearance', label: c.items.appearance, icon: Palette },
+  { id: 'days', label: c.items.days, icon: CalendarDays },
+  { id: 'reminders', label: c.items.reminders, icon: BellRing },
+  { id: 'ai', label: c.items.ai, icon: Bot },
+  { id: 'data', label: c.items.data, icon: Database },
+  { id: 'profiles', label: c.items.profiles, icon: Users },
+  { id: 'about', label: c.items.about, icon: Info },
 ];
 
 function scrollToSection(id: string, smooth = true) {
@@ -54,7 +72,9 @@ export default function SettingsPage() {
   const { hash } = useLocation();
   const navigate = useNavigate();
   const target = hash.replace(/^#/, '');
-  const [active, setActive] = useActiveSection(NAV.some((n) => n.id === target) ? target : 'profile');
+  const [active, setActive] = useActiveSection(
+    NAV.some((n) => n.id === target) ? target : 'profile',
+  );
 
   // Deep links: HashRouter URLs look like `#/settings#ai`; react-router exposes `#ai` as location.hash.
   useEffect(() => {
@@ -72,7 +92,10 @@ export default function SettingsPage() {
     if (target === id) scrollToSection(id);
     else navigate({ hash: id }, { replace: true });
     // Move focus to the section heading for keyboard and screen-reader users.
-    window.setTimeout(() => document.getElementById(`${id}-heading`)?.focus({ preventScroll: true }), 350);
+    window.setTimeout(
+      () => document.getElementById(`${id}-heading`)?.focus({ preventScroll: true }),
+      350,
+    );
   };
 
   const link = (n: (typeof NAV)[number], compact: boolean) => (
@@ -84,7 +107,9 @@ export default function SettingsPage() {
       className={cn(
         'flex items-center gap-2.5 whitespace-nowrap rounded-md text-sm font-medium transition-colors',
         compact ? 'px-3 py-1.5' : 'px-3 py-2',
-        active === n.id ? 'bg-primary-soft text-primary' : 'text-fg-muted hover:bg-surface-2 hover:text-fg',
+        active === n.id
+          ? 'bg-primary-soft text-primary'
+          : 'text-fg-muted hover:bg-surface-2 hover:text-fg',
       )}
     >
       <n.icon className="size-4 shrink-0" aria-hidden />
@@ -94,13 +119,20 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <PageHeader eyebrow={t.pages.settings.eyebrow} title={t.pages.settings.title} subtitle={t.pages.settings.subtitle} />
-      <nav aria-label="Settings sections (mobile)" className="-mx-4 mb-4 overflow-x-auto px-4 pb-1 scrollbar-thin [mask-image:linear-gradient(to_right,black_82%,transparent)] lg:hidden">
+      <PageHeader
+        eyebrow={t.pages.settings.eyebrow}
+        title={t.pages.settings.title}
+        subtitle={t.pages.settings.subtitle}
+      />
+      <nav
+        aria-label={c.mobileLabel}
+        className="scrollbar-thin -mx-4 mb-4 overflow-x-auto px-4 pb-1 [mask-image:linear-gradient(to_right,black_82%,transparent)] lg:hidden"
+      >
         {/* The fade on the right hints that the row scrolls; the end padding lets the last tab clear it. */}
         <div className="flex w-max gap-1 pr-12">{NAV.map((n) => link(n, true))}</div>
       </nav>
       <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:gap-8">
-        <nav aria-label="Settings sections" className="hidden lg:block">
+        <nav aria-label={c.label} className="hidden lg:block">
           <div className="sticky top-8 space-y-0.5">{NAV.map((n) => link(n, false))}</div>
         </nav>
         <div className="min-w-0 max-w-3xl space-y-6 [&_h2]:outline-none">
