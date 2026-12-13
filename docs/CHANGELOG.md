@@ -2,6 +2,20 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.10.0] — 2026-12-13
+### Added
+- **When you check it off:** the habit page shows a small 🌅/☀️/🌙 bar of when the habit actually gets checked off (same-day check-ins over the last four weeks). The note under it says whether that matches the planned time of day.
+- **Often done with:** the habit page names the habit most often done on the same days (the phi link the habit-pair insight already used), with a link to it and how often they land together. Handy for habit stacking.
+- The coach answers "How am I doing?" / "Give me a summary" with an at-a-glance recap: today, this week, this month, days in a row, strongest habit and the one that needs love.
+
+### Changed
+- Challenges at 1024px: the Spark/Momentum/Transform/Lifestyle tiles sit two by two until there's room for four, so their names no longer get cut off.
+- Settings → Your data: action rows wrap their buttons under the label instead of squeezing the label to one word per line.
+- Toasts move clear of the coach's message box while the coach is open (to the top on phones, beside the sheet on desktop).
+
+### Fixed
+- Habit page **By weekday** chart: the best-day highlight landed a day late when the week starts on Monday (bars were rotated, their colours weren't).
+
 ## [1.9.0] — 2026-12-13
 ### Added
 - **Right time of day:** a new insight rule compares a habit's time-of-day setting with when you actually check it off (same-day check-ins over the last four weeks, at least 8 of them, 70% in one slot, respecting the day-rollover hour). It offers a one-tap **Move to Evening** with Undo. The coach answers "What time of day do I usually read?" from the same data.
