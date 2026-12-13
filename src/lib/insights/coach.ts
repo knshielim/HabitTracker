@@ -10,10 +10,12 @@ import { computeStreak } from '../habits/streaks';
 import type { DateKey, Habit, ProfileData } from '../types';
 import { generateInsights } from './engine';
 import { backupStatus } from '../backup';
+import { TIMES_OF_DAY } from '../categories';
+import { slotCounts, timingSuggestion, TIMING_MIN_SAMPLES } from './timing';
 
 export type CoachIntent =
   | 'greeting' | 'help' | 'best-habit' | 'worst-habit' | 'last-week' | 'this-week' | 'today' | 'month'
-  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'comeback' | 'backup' | 'thanks' | 'unknown';
+  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'comeback' | 'backup' | 'timing' | 'thanks' | 'unknown';
 
 export interface CoachReply {
   intent: CoachIntent;
@@ -28,6 +30,7 @@ const PATTERNS: [CoachIntent, RegExp][] = [
   ['thanks', /\b(thanks|thank you|cheers|ty)\b/],
   ['help', /\b(help|what can you|how do you work|commands?)\b/],
   ['backup', /\b(back ?ups?|backed up|export\w*|(is )?my data (safe|saved)|lose my (data|progress|habits)|clear(ing)? (my )?(browser|cache|site data))\b/],
+  ['timing', /\b(what time|time of day|when do i (usually |normally |tend to |actually )?(do|check|log|tick)|morning person|night owl|early bird)\b/],
   ['comeback', /\b(fell off|fallen off|been away|i'?m back|back again|restart\w*|start(ing)? (over|again)|(get|getting) back on track|lapsed|gave up|lost (my )?(streak|motivation))\b/],
   ['break', /\b(break|holiday|vacation|travel\w*|trip|going away|sick|unwell|ill|injur\w*|sore|rest (?:my|one|a|the|it|this))\b/],
   ['tiny', /\b(tiny|small(er)? version|too tired|tired|low[- ]energy|no energy|exhausted|bare minimum|minimum)\b/],
@@ -99,7 +102,7 @@ export function askCoach(
     case 'help':
       return {
         intent,
-        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m too tired today, what’s the tiny version?”\n• “I’m going on holiday — what happens to my streaks?”\n• “I fell off, how do I restart?”\n• “Is my data backed up?”',
+        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What time of day do I usually read?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m too tired today, what’s the tiny version?”\n• “I’m going on holiday — what happens to my streaks?”\n• “I fell off, how do I restart?”\n• “Is my data backed up?”',
         followUps: follow,
       };
     case 'break': {
@@ -244,6 +247,24 @@ export function askCoach(
       if (!open.length) return { intent, text: 'Everything due today is already done, so rest easy. 🌙', followUps: follow };
       const list = open.slice(0, 4).map((h) => `${h.emoji} ${h.name}: ${h.tinyVersion ? lower(h.tinyVersion) : 'any two-minute step'}`).join('\n');
       return { intent, text: `Low-energy day? Shrink it, don't skip it. Here's the tiny version of what's left:\n\n${list}\n\nLog one from its ⋯ menu and your streak stays safe.`, followUps: follow };
+    }
+    case 'timing': {
+      const roll = data.profile.settings.dayRolloverHour;
+      const ids = new Set((habit ? [habit] : active).map((h) => h.id));
+      const sc = slotCounts(data.checkIns, today, roll, ids);
+      const who = habit ? `${habit.emoji} **${habit.name}**` : 'your habits';
+      if (sc.samples < (habit ? TIMING_MIN_SAMPLES : 5) || !sc.top) {
+        return { intent, habitId: habit?.id, text: `I only look at check-ins logged on the day itself, and I don't have enough of those for ${who} yet. Check in as you go for a couple of weeks and I'll spot your rhythm.`, followUps: follow };
+      }
+      const slot = TIMES_OF_DAY[sc.top];
+      const share = Math.round((sc.hits / sc.samples) * 100);
+      const lead = `Over the last four weeks you checked off ${who} in the **${slot.label.toLowerCase()}** ${share}% of the time ${slot.emoji}`;
+      const tip = habit ? timingSuggestion(habit, data.checkIns, today, roll) : null;
+      const moves = habit ? [] : active.flatMap((h) => { const t = timingSuggestion(h, data.checkIns, today, roll); return t ? [`${h.emoji} ${h.name} → ${TIMES_OF_DAY[t.to].label.toLowerCase()}`] : []; });
+      const extra = tip
+        ? ` It's set for the ${TIMES_OF_DAY[tip.from].label.toLowerCase()}, though. Moving it to ${slot.label} keeps today's list in the order your day runs. You'll find a one-tap button on the Insights page.`
+        : moves.length ? ` A few habits might sit better elsewhere: ${moves.join(', ')}. See Insights for one-tap moves.` : '';
+      return { intent, habitId: habit?.id, text: `${lead}.${extra}`, followUps: follow };
     }
     default:
       return { intent: 'unknown', text: "I'm not sure about that one yet. I'm a small, offline coach — try asking about your best habit, last week, streaks or when you tend to skip.", followUps: follow };

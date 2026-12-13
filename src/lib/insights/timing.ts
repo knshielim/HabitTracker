@@ -30,6 +30,30 @@ export interface TimingSuggestion {
   hits: number;
 }
 
+export interface SlotCounts {
+  counts: Record<LoggedSlot, number>;
+  samples: number;
+  /** The most common slot (null with no samples) and how many logs landed there. */
+  top: LoggedSlot | null;
+  hits: number;
+}
+
+/** When same-day check-ins for the given habits were logged over the last four weeks. */
+export function slotCounts(checkIns: CheckInMap, today: DateKey, rolloverHour: number, habitIds: Set<string>): SlotCounts {
+  const since = addDays(today, -(TIMING_WINDOW - 1));
+  const counts: Record<LoggedSlot, number> = { morning: 0, afternoon: 0, evening: 0 };
+  let samples = 0;
+  for (const c of Object.values(checkIns)) {
+    if (!habitIds.has(c.habitId) || !c.completed || c.skipped || c.frozen || c.date < since || c.date > today) continue;
+    const slot = loggedSlot(c.date, c.createdAt, rolloverHour);
+    if (!slot) continue;
+    counts[slot]++;
+    samples++;
+  }
+  const [top, hits] = (Object.entries(counts) as [LoggedSlot, number][]).sort((a, b) => b[1] - a[1])[0];
+  return { counts, samples, top: samples ? top : null, hits: samples ? hits : 0 };
+}
+
 export const TIMING_WINDOW = 28;
 export const TIMING_MIN_SAMPLES = 8;
 export const TIMING_MIN_SHARE = 0.7;
@@ -41,18 +65,8 @@ export const TIMING_MIN_SHARE = 0.7;
  */
 export function timingSuggestion(habit: Habit, checkIns: CheckInMap, today: DateKey, rolloverHour = 0): TimingSuggestion | null {
   if (habit.status !== 'active' || habit.timeOfDay === 'anytime' || habit.type === 'quit') return null;
-  const since = addDays(today, -(TIMING_WINDOW - 1));
-  const counts: Record<LoggedSlot, number> = { morning: 0, afternoon: 0, evening: 0 };
-  let samples = 0;
-  for (const c of Object.values(checkIns)) {
-    if (c.habitId !== habit.id || !c.completed || c.skipped || c.frozen || c.date < since || c.date > today) continue;
-    const slot = loggedSlot(c.date, c.createdAt, rolloverHour);
-    if (!slot) continue;
-    counts[slot]++;
-    samples++;
-  }
-  if (samples < TIMING_MIN_SAMPLES) return null;
-  const [to, hits] = (Object.entries(counts) as [LoggedSlot, number][]).sort((a, b) => b[1] - a[1])[0];
+  const { samples, top: to, hits } = slotCounts(checkIns, today, rolloverHour, new Set([habit.id]));
+  if (samples < TIMING_MIN_SAMPLES || !to) return null;
   if (to === habit.timeOfDay || hits / samples < TIMING_MIN_SHARE) return null;
   return { from: habit.timeOfDay, to, samples, hits };
 }
