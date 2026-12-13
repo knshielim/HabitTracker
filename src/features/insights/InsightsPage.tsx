@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import { m as motion, useReducedMotion } from 'framer-motion';
 import { Download, Flame, Link2, Plus, Sparkles, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -214,9 +215,17 @@ function Kpis({ view, rangeLong }: { view: InsightsView; rangeLong: string }) {
   return (
     <section aria-label="Key stats" className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
       <SeedPacket doodle={<SunDoodle />} tone="sun" label="Completion rate" value={<CountUp value={view.rate} suffix="%" />} sub={`${view.done} of ${view.due} done`} />
-      <SeedPacket doodle={<SproutDoodle />} tone="leaf" label="Total check-ins" value={<CountUp value={view.checkIns} />} sub={rangeLong} />
+      <SeedPacket doodle={<SproutDoodle />} tone="leaf" label="Total check‑ins" value={<CountUp value={view.checkIns} />} sub={rangeLong} />
       <SeedPacket doodle={<FlameBloomDoodle />} tone="flame" tilt="rotate-6" label="Show-up streak" value={plural(view.showUp.current, 'day')} sub={`Best: ${plural(view.showUp.best, 'day')}`} />
-      <SeedPacket doodle={<WateringCanDoodle />} tone="pond" label="Best weekday" value={<span className="block truncate text-[1.4rem] sm:text-[1.9rem]">{view.bestWeekday?.long ?? '—'}</span>} sub={view.bestWeekday ? `${view.bestWeekday.rate}% completion` : 'Not enough data yet'} />
+      <SeedPacket doodle={<WateringCanDoodle />} tone="pond" label="Best weekday" value={
+          // Four tiles across a 1024px screen leave too little room for "Wednesday", so the short name fills in there.
+          view.bestWeekday ? (
+            <span className="block truncate text-[1.4rem] sm:text-[1.9rem]" title={view.bestWeekday.long}>
+              <span className="lg:hidden xl:inline">{view.bestWeekday.long}</span>
+              <span className="hidden lg:inline xl:hidden">{view.bestWeekday.short}</span>
+            </span>
+          ) : '—'
+        } sub={view.bestWeekday ? `${view.bestWeekday.rate}% completion` : 'Not enough data yet'} />
     </section>
   );
 }
@@ -264,11 +273,11 @@ function StreakLeaderboard({ view }: { view: InsightsView }) {
 }
 
 /* ---------------- Spotlight cards ---------------- */
-function SpotlightCard({ title, icon, color, children }: { title: string; icon: ReactNode; color: string; children: ReactNode }) {
+function SpotlightCard({ title, icon, color, children, className, bodyClassName }: { title: string; icon: ReactNode; color: string; children: ReactNode; className?: string; bodyClassName?: string }) {
   return (
-    <Card className="flex flex-col">
+    <Card className={cn('flex flex-col', className)}>
       <CardHeader as="h3" title={title} icon={<IconChip color={color} size="sm">{icon}</IconChip>} />
-      <CardBody className="flex flex-1 flex-col gap-3 pt-3">{children}</CardBody>
+      <CardBody className={cn('flex flex-1 flex-col gap-3 pt-3', bodyClassName)}>{children}</CardBody>
     </Card>
   );
 }
@@ -330,7 +339,8 @@ function NeedsAttention({ insights, view }: { insights: Insight[]; view: Insight
 
 function Correlations({ insights }: { insights: Insight[] }) {
   return (
-    <SpotlightCard title={t.insightsPage.connections} icon={<Link2 />} color="rgb(var(--primary))">
+    // Third in a 2-column row it would sit alone, so between md and xl it spans the row and lays its cards side by side.
+    <SpotlightCard title={t.insightsPage.connections} icon={<Link2 />} color="rgb(var(--primary))" className="md:col-span-2 xl:col-span-1" bodyClassName={insights.length > 1 ? 'md:grid md:grid-cols-2 xl:flex' : undefined}>
       {insights.length ? (
         insights.map((i) => <InsightCard key={i.id} insight={i} compact className="shadow-none" />)
       ) : (

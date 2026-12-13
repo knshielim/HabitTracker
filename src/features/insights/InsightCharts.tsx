@@ -219,6 +219,18 @@ export function WeekdayChart({ data, bestDay }: { data: WeekdayBar[]; bestDay: n
 }
 
 /* ---------------- By time of day ---------------- */
+/** Emoji above the slot name, so four slots fit side by side on narrow cards without colliding. */
+function SlotTick({ x = 0, y = 0, payload, rows }: { x?: number; y?: number; payload?: { index: number }; rows: { emoji: string; label: string }[] }) {
+  const r = payload ? rows[payload.index] : undefined;
+  if (!r) return null;
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <text textAnchor="middle" dy={12} fontSize={13} aria-hidden>{r.emoji}</text>
+      <text textAnchor="middle" dy={28} fontSize={11} fill="rgb(var(--fg-muted))">{r.label}</text>
+    </g>
+  );
+}
+
 export function TimeOfDayChart({ data }: { data: SlotBar[] }) {
   const reduce = useReducedMotion();
   const gid = useSvgId('tod');
@@ -236,7 +248,7 @@ export function TimeOfDayChart({ data }: { data: SlotBar[] }) {
             </linearGradient>
           </defs>
           <CartesianGrid {...gridProps} />
-          <XAxis dataKey="name" {...axisProps} tickMargin={8} interval={0} />
+          <XAxis dataKey="name" {...axisProps} tickMargin={4} interval={0} height={40} tick={<SlotTick rows={rows} />} />
           <YAxis {...axisProps} domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v: number) => `${v}%`} width={42} />
           <Tooltip
             cursor={CURSOR}
