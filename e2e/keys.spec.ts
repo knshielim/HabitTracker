@@ -29,6 +29,14 @@ test('number keys check habits off from the Overview', async ({ page, isMobile }
   await page.keyboard.press('1');
   await expect(first).toBeChecked({ checked: was });
 
+  // Holding Shift shows which key goes with which row, and the digits still work.
+  await page.keyboard.down('Shift');
+  await expect(list.locator('kbd').first()).toHaveText('1');
+  await page.keyboard.press('Digit1');
+  await expect(first).toBeChecked({ checked: !was });
+  await page.keyboard.up('Shift');
+  await expect(list.locator('kbd')).toHaveCount(0);
+
   // The cheat sheet lists it.
   await page.keyboard.press('?');
   await expect(
