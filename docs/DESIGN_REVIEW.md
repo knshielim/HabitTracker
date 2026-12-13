@@ -117,3 +117,12 @@ Shot at 390×844 with a tiny version logged today.
 - **Habit detail at 1024px:** streak, rates and best day each took a full-width row, so the page was a stack of thin bands. Streak and best day now share a row, with the 7/30/90/365 rates under them, and the trend and weekday charts sit side by side from `lg`.
 - **Achievements at 360px:** a single column of tall badge cards ran to about 8,800px. Two compact columns bring it to about 5,500px, with badges, tiers and progress still legible in both themes.
 - *Checked and left as is:* the Shift key badges on Today's Habits sit on the check circle's corner without hiding its state, and read clearly in dark mode.
+
+## Round 12 (run 12): Challenges and Settings at 1024px, the coach on a 360px phone
+
+- **Challenges at 1024px:** the four length tiles shared a row with the intro text and cut their names to "Moment…" and "Transfor…". They now sit two by two between `md` and `xl`, and four across when there's room.
+- **Settings → Your data at 1024px:** with the in-page nav beside the content, each row's buttons took the width and squeezed the label to one word per line ("Calendar / & / print"). Rows now wrap: the label keeps at least ~16rem and the buttons drop underneath.
+- **Coach on a 360px phone:** long answers wrap cleanly with no horizontal overflow. But on review day the "It's weekly review day" toast sat right on top of the message box. Toasts now move to the top while the coach is open (and beside the sheet on desktop); an E2E test checks they never overlap the input.
+- **Habit detail:** the By weekday chart highlighted Tuesday while the tile above said Monday. The highlight colours weren't rotated with the bars. Fixed, and the page gains two small sections: *When you check it off* and *Often done with*.
+- *Checked and left as is:* the coach's quick-reply chips wrap to two lines at 360px without crowding the input; Settings on a phone was already stacked.
+
