@@ -66,4 +66,14 @@ describe('TodayCard number keys', () => {
     await userEvent.keyboard('1');
     expect(data().habits.some((h) => done(h.id, addDays(today, 1)))).toBe(false);
   });
+
+  it('reveals 1–n key badges only while Shift is held', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Live date={today} today={today} />);
+    expect(container.querySelectorAll('kbd')).toHaveLength(0);
+    await user.keyboard('{Shift>}');
+    expect([...container.querySelectorAll('kbd')].map((k) => k.textContent)).toEqual(['1', '2']);
+    await user.keyboard('{/Shift}');
+    expect(container.querySelectorAll('kbd')).toHaveLength(0);
+  });
 });
