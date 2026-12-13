@@ -102,3 +102,9 @@ Shot at 390×844 with a tiny version logged today.
 - **Resting a single habit (new):** the rest dialog reads "Give Read a rest" with A few days / A week / Two weeks presets; a resting habit gets a 🌴 "resting" badge in the list and grid and a calm "Resting until…" note with "Back early" on its page.
 - **Overview at 768px:** Pip, the dashboard's signature, only joined the hero from `lg`, so tablets saw it at the very bottom, under the year heatmap. The hero now has Pip's window beside the seed packets from `md` up (phones still meet Pip at the end, after the checklist).
 - *Checked and left as is:* the Habits grid at 768px keeps two even columns with the garden bed below; the Settings "Habits-left badge" row on a 360px phone wraps cleanly beside its switch in both themes.
+
+## Round 10 (run 10): Overview at 1024px, Calendar and Journal at 768px
+
+- **Overview at 1024px:** between `lg` and `xl`, Today's Habits shared a row with Weekly Progress, so every row truncated ("22/…", "Practise Sp…") and the steppers crowded the streak column, the one card people actually use every day. Today's Habits now takes the full row until `xl`, with Weekly Progress and Habit Streaks side by side beneath it. Full progress labels and if-then cues are visible again, and the two charts line up at equal height.
+- **Rest one habit on the dashboard:** a habit resting for several days used to say only "Rest day" on its row. It now reads "🌴 Resting until Dec 20" (a single rest day keeps the short label).
+- *Checked and left as is:* Calendar at 768px keeps seven readable day cells with rings and mood emoji and no horizontal overflow. The Journal at 768px keeps its three-column weekly-review cards in dark mode. Pip's window at 1024px has some spare height under the XP bar. That's acceptable for now; a candidate for a tip or a "next stage" preview later.
