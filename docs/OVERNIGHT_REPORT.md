@@ -3,6 +3,7 @@
 Good morning, Keisha! Here's what happened while you were asleep.
 
 ## TL;DR
+- **New in run 10 (v1.8.0):** **number-key check-ins**: on the Overview, press 1–9 to tick off the matching habit. There's a small hint in the card footer and a line in the `?` cheat sheet. **Pip's growth path** shows all six stages under the XP bar. A habit resting for a while now says "🌴 Resting until…" on its row, and the slipping-habit insight offers *Rest it a while*. Design review round 10 found the dashboard cramped at 1024px (progress labels cut off), so Today's Habits now gets the full row there. The day panel, share card, weekly review and all of Settings now read their copy from the i18n file, which finishes the i18n move. Lighthouse re-measured at **92 / 100 / 100 / 100**.
 - **New in run 9 (v1.7.0):** **Rest one habit**. Sore knee or exam week? Pick *Rest for a while…* in a habit's menu and just that habit takes a few days off while the rest carry on; its streak waits, the list shows a 🌴 *resting* badge, and its page offers *Back early*. The coach suggests it when you mention an injury. Design review round 9 (tablet): Pip now sits in the dashboard hero from 768px up, the habit page fills its stat row, and Notes & moods reads "Felt great" with a mood summary instead of a wall of "Mood logged". Charts on the habit page now respect reduced motion. Habits page, Insights titles and the habit editor copy moved into the i18n file.
 - **New in run 8 (v1.6.0):** a **habits-left badge** on the installed app's icon that counts down as you check things off and clears once the day is done. The habit editor is easier on phones (Next always in reach, fewer icons up front), the coach has a sprout face, and framer-motion's lazy chunk is 45% smaller: **Lighthouse Performance is now 93**. The coach now names the habits you still have left today. New E2E tests cover the backup nudge and the badge.
 - **New in run 7 (v1.5.0):** a **backup nudge**. Because everything lives in your browser, the dashboard now suggests a one-click backup once a month's worth of real check-ins has never been saved (demo data never triggers it), and Settings shows when this device last backed up. Also design review round 7: the onboarding sun no longer covers headings on a 360px phone; Insights and Achievements hold up at 1680px.
@@ -16,12 +17,10 @@ Good morning, Keisha! Here's what happened while you were asleep.
 - **Run locally:** `npm ci && npm run dev`, then open http://localhost:5173/HabitTracker/ and choose **Load demo data**.
 
 ## ⚠️ What you need to do (about 2 minutes)
-1. **Create `main` from the newest branch.** The work happened over several scheduled runs, and each run could only push to its own session branch. Each branch builds on the one before, so **`claude/determined-wright-qwa7xo` contains everything** (the older `…-q9dsn1`, `…-wltwd6`, `…-y406kk`, `…-j28s6o`, `…-jnirst`, `…-5ga4f7` and `…-i12umc` branches are strict ancestors and can be deleted afterwards). Pick one:
-   - **On GitHub:** Branches → New branch → name it `main`, source `claude/determined-wright-qwa7xo`. Then Settings → General → Default branch → `main`.
-   - **Locally:** `git fetch origin && git push origin origin/claude/determined-wright-qwa7xo:refs/heads/main`, then switch the default branch as above.
-2. **Enable Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**. The next push to `main` (or Actions → *Deploy to GitHub Pages* → *Run workflow*) will publish the site.
+1. **Merge this run's branch into `main`.** `main` now exists and is the default branch. Run 10's work is on **`claude/determined-wright-60hvjo`** (it started from `main`'s current commit). Merge its pull request, or fast-forward `main` to it. The older `claude/determined-wright-*` branches hold nothing that isn't already in `main` and can be deleted.
+2. **Enable Pages** if you haven't yet: Settings → Pages → Build and deployment → Source: **GitHub Actions**. The next push to `main` (or Actions → *Deploy to GitHub Pages* → *Run workflow*) will publish the site.
 
-All 150+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
+All commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 
 ## The brand
 - **Name: Sprig.** It scored 19/20 out of 12 candidates (see `docs/BRAND.md`). A sprig is a small shoot that grows, which fits "tiny habits, real growth".
@@ -47,7 +46,7 @@ All 150+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 | Command palette, shortcuts, onboarding, themes and accents, JSON/CSV export, validated import with preview, schema migrations, error boundaries, 404, PWA | ✅ |
 | Habits-left badge on the installed app icon (Badging API, toggle in Settings) | ✅ |
 | Reminders | 🟡 Browser notifications work only while the app is open or installed; true push would need a server (not allowed by the brief) |
-| i18n | 🟡 Shell, nav, page headers, empty states, dashboard cards, the Habits page, Insights titles and the habit editor live in `src/lib/i18n/en.ts`; some dialogs (weekly review, share, day panel) and Settings copy are still inline |
+| i18n | ✅ Shell, nav, pages, dashboard, habits, editor, calendar day panel, share card, weekly review and Settings copy live in `src/lib/i18n/en.ts` (a few one-off toasts and tooltips are still inline) |
 
 ## Key decisions (full log in `docs/DECISIONS.md`)
 - Pinned stable major versions (React 18, Vite 5, Tailwind 3, Zod 3) rather than the newest majors, to keep the overnight build low-risk.
@@ -59,15 +58,14 @@ All 150+ commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 ## Ideas for next steps
 - Web Push reminders via the service worker, plus optional encrypted sync.
 - More AI providers behind the existing `AIProvider` interface.
-- Move the remaining card and dialog copy into the i18n file, then add a second language.
+- Add a second language: almost all copy is already in `src/lib/i18n/en.ts`.
 - Rich home-screen widgets in the PWA manifest (install shortcuts are done).
 
 ## How to present it in an interview
 > "Sprig is a local-first habit tracker I designed and built end to end. The core is a pure, heavily tested domain layer. The streak engine handles weekday schedules, N-times-per-week quotas, rest days, streak freezes and a configurable day-rollover hour for night owls. On top of that sits an offline insight engine that uses simple statistics such as phi-coefficient habit pairs and mood correlation to produce ranked, actionable insights, plus an intent-based coach you can chat with. Optionally, it can call Gemini with your own key, sending only a privacy-preserving summary. The UI is an accessible design system on Radix primitives with light/dark themes, and it scores 100 on Lighthouse accessibility with zero axe violations. It's an installable PWA with versioned storage migrations, zod-validated import/export and CI/CD to GitHub Pages."
 
 ## Stats
-- **Commits:** 210+ (Conventional Commits, all authored as knshielim)
-- **Tests:** 250 unit/component (Vitest + Testing Library) + 7 Playwright spec files × 2 devices, 22 runs (smoke, axe light/dark, no-horizontal-overflow, welcome back, backup nudge, app badge, rest one habit)
-- **Coverage (src/lib + store):** 92.7% statements, 89.0% branches
-- **Lighthouse (production build, mobile simulation):** Performance 93 in run 8 (two runs; 85–91 before the motion bundle change) · Accessibility 100 · Best Practices 100 · SEO 100
-- **Source:** ~18.7k lines of TypeScript/TSX
+- **Commits:** the history on `main` has 69 commits after the earlier runs' branches were consolidated. Run 10 added about 25 more. All are Conventional Commits authored as knshielim.
+- **Tests:** 256 unit/component tests (Vitest + Testing Library), plus 8 Playwright spec files on 2 devices: 23 runs, 1 skipped on mobile by design. They cover smoke, axe in light and dark, no horizontal overflow, welcome back, backup nudge, app badge, rest one habit and number keys.
+- **Coverage (src/lib + store):** 92.8% statements, 89.4% branches
+- **Lighthouse (production build, run 10):** Performance 92 · Accessibility 100 · Best Practices 100 · SEO 100
