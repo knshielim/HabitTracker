@@ -2,6 +2,20 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.9.0] — 2026-12-13
+### Added
+- **Right time of day:** a new insight rule compares a habit's time-of-day setting with when you actually check it off (same-day check-ins over the last four weeks, at least 8 of them, 70% in one slot, respecting the day-rollover hour). It offers a one-tap **Move to Evening** with Undo. The coach answers "What time of day do I usually read?" from the same data.
+- Hold **Shift** on the Overview to see a 1–9 badge on each of Today's Habits. Digits still check off while Shift is held.
+
+### Changed
+- Insights at 1024px: the best-weekday tile shows "Thu" instead of a truncated "Thurs…", time-of-day ticks stack the emoji above the label so they no longer collide, the check-ins tile no longer breaks "CHECK-/INS", and Connections spans the row with its cards side by side.
+- Habit detail at 1024px: current streak and best day share a row, and the trend and weekday charts sit side by side.
+- Achievements on phones: the badge gallery is two compact columns (the page is about 40% shorter at 360px).
+- Check-in row labels, menu items, routine buttons and the remaining action toasts moved into `src/lib/i18n/en.ts`.
+
+### Fixed
+- The routine button tooltip said "1 remaining habits".
+
 ## [1.8.0] — 2026-12-13
 ### Added
 - **Number-key check-ins:** on the Overview, keys 1–9 tick off the matching habit in Today's Habits (same order as the list), with a small desktop-only hint in the card footer and a line in the `?` cheat sheet. It uses the same toggle as a click, so undo, sounds, freezes and achievements all work.
