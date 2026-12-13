@@ -108,3 +108,12 @@ Shot at 390×844 with a tiny version logged today.
 - **Overview at 1024px:** between `lg` and `xl`, Today's Habits shared a row with Weekly Progress, so every row truncated ("22/…", "Practise Sp…") and the steppers crowded the streak column, the one card people actually use every day. Today's Habits now takes the full row until `xl`, with Weekly Progress and Habit Streaks side by side beneath it. Full progress labels and if-then cues are visible again, and the two charts line up at equal height.
 - **Rest one habit on the dashboard:** a habit resting for several days used to say only "Rest day" on its row. It now reads "🌴 Resting until Dec 20" (a single rest day keeps the short label).
 - *Checked and left as is:* Calendar at 768px keeps seven readable day cells with rings and mood emoji and no horizontal overflow. The Journal at 768px keeps its three-column weekly-review cards in dark mode. Pip's window at 1024px has some spare height under the XP bar. That's acceptable for now; a candidate for a tip or a "next stage" preview later.
+
+## Round 11 (run 11): Insights and Habit detail at 1024px, Achievements on a 360px phone
+
+- **Insights KPI row at 1024px:** four seed packets across a narrow content column cut "Thursday" to "Thurs…" and broke the check-ins label at its hyphen ("CHECK-/INS"). Between `lg` and `xl` the tile now shows the short weekday (full name in its tooltip), and the label is simply "Check-ins".
+- **By time of day:** "🌅 Morning ☀️ Afternoon 🌙 Evening 🕐 Anytime" ran into each other under the bars. The ticks now stack the emoji over the word, which reads like a little legend and fits at any width.
+- **Connections:** as the third card in a two-column row it sat alone with a blank half beside it. From `md` to `xl` it now spans the row and lays its correlation cards side by side.
+- **Habit detail at 1024px:** streak, rates and best day each took a full-width row, so the page was a stack of thin bands. Streak and best day now share a row, with the 7/30/90/365 rates under them, and the trend and weekday charts sit side by side from `lg`.
+- **Achievements at 360px:** a single column of tall badge cards ran to about 8,800px. Two compact columns bring it to about 5,500px, with badges, tiers and progress still legible in both themes.
+- *Checked and left as is:* the Shift key badges on Today's Habits sit on the check circle's corner without hiding its state, and read clearly in dark mode.
