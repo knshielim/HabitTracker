@@ -18,7 +18,7 @@ Good morning, Keisha! Here's what happened while you were asleep.
 - **Run locally:** `npm ci && npm run dev`, then open http://localhost:5173/HabitTracker/ and choose **Load demo data**.
 
 ## ⚠️ What you need to do (about 2 minutes)
-1. **Merge this run's branch into `main`.** `main` now exists and is the default branch. The latest work (runs 10 and 11) is on **`claude/determined-wright-ygnzyc`**, which contains everything from `claude/determined-wright-60hvjo`. Merge it into `main` (fast-forward is fine). The older `claude/determined-wright-*` branches hold nothing that isn't already in `main` and can be deleted.
+1. **Merge this run's branch into `main`.** `main` now exists and is the default branch. The latest work (runs 10 and 11) is on **`claude/determined-wright-ygnzyc`**, which contains everything from `claude/determined-wright-60hvjo`. Merge **PR #2** into `main` (it includes everything from PR #1, which you can then close). The older `claude/determined-wright-*` branches hold nothing that isn't already in `main` and can be deleted.
 2. **Enable Pages** if you haven't yet: Settings → Pages → Build and deployment → Source: **GitHub Actions**. The next push to `main` (or Actions → *Deploy to GitHub Pages* → *Run workflow*) will publish the site.
 
 All commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
