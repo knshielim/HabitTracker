@@ -3,6 +3,7 @@
 Good morning, Keisha! Here's what happened while you were asleep.
 
 ## TL;DR
+- **New in run 11 (v1.9.0):** **Right time of day**. Sprig now notices when a habit is filed under one time of day but you always check it off at another (say, Spanish set for the afternoon but done every evening), and offers a one-tap *Move to Evening* with Undo. The coach answers "What time of day do I usually read?" too. Hold **Shift** on the Overview to see which number key checks off which habit. Design review round 11 tidied Insights and the habit page at 1024px and halved the scroll on Achievements on phones. The i18n move is finished for check-in rows, routine buttons and toasts.
 - **New in run 10 (v1.8.0):** **number-key check-ins**: on the Overview, press 1–9 to tick off the matching habit. There's a small hint in the card footer and a line in the `?` cheat sheet. **Pip's growth path** shows all six stages under the XP bar. A habit resting for a while now says "🌴 Resting until…" on its row, and the slipping-habit insight offers *Rest it a while*. Design review round 10 found the dashboard cramped at 1024px (progress labels cut off), so Today's Habits now gets the full row there. The day panel, share card, weekly review and all of Settings now read their copy from the i18n file, which finishes the i18n move. Lighthouse re-measured at **92 / 100 / 100 / 100**.
 - **New in run 9 (v1.7.0):** **Rest one habit**. Sore knee or exam week? Pick *Rest for a while…* in a habit's menu and just that habit takes a few days off while the rest carry on; its streak waits, the list shows a 🌴 *resting* badge, and its page offers *Back early*. The coach suggests it when you mention an injury. Design review round 9 (tablet): Pip now sits in the dashboard hero from 768px up, the habit page fills its stat row, and Notes & moods reads "Felt great" with a mood summary instead of a wall of "Mood logged". Charts on the habit page now respect reduced motion. Habits page, Insights titles and the habit editor copy moved into the i18n file.
 - **New in run 8 (v1.6.0):** a **habits-left badge** on the installed app's icon that counts down as you check things off and clears once the day is done. The habit editor is easier on phones (Next always in reach, fewer icons up front), the coach has a sprout face, and framer-motion's lazy chunk is 45% smaller: **Lighthouse Performance is now 93**. The coach now names the habits you still have left today. New E2E tests cover the backup nudge and the badge.
@@ -11,13 +12,13 @@ Good morning, Keisha! Here's what happened while you were asleep.
 - **New in run 5 (v1.3.0):** **Tiny versions** (a two-minute version per habit that still counts on hard days, suggested on all 48 templates and understood by the coach and Pip), garden-tuned habit and mood colours, seed-note chart tooltips, Pip on the Achievements level card, garden tier chips, and an entry bundle that's 27% smaller because framer-motion now loads lazily.
 - **Run 4: a full Sunrise Garden restyle**, with a cream-paper palette, Fraunces headings, leaf-shaped cards, a growing vine signature, seed-packet stats, Pip's window and a moonlit dark mode. Every feature and test still works.
 - **Built "Sprig"**, a complete, local-first habit tracker (React 18 + TypeScript strict + Vite + Tailwind). It recreates the reference dashboard with live data and adds calendar, insights, an offline AI coach, achievements, challenges, a journal, settings, onboarding and a design-system page.
-- **Quality:** 250 unit and component tests (92.7% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 93 · Accessibility 100 · Best Practices 100 · SEO 100**.
-- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus nine new ones: **Rest one habit**, a **habits-left app badge**, a **backup nudge**, "Never miss twice", if-then plans, **Welcome back** (a guilt-free restart after a few quiet days), **Take a break** (plan holiday or sick days so streaks pause instead of breaking), **Your garden** (each habit is a plant that grows with its streak) and **Tiny versions**.
+- **Quality:** 278 unit and component tests (92.9% coverage on `src/lib` + store), Playwright E2E and axe accessibility tests on desktop and mobile, and `npm run check` all pass. Lighthouse scores: **Performance 93 · Accessibility 100 · Best Practices 100 · SEO 100**.
+- **Every [MUST], [SHOULD] and [WILD] feature from §8 is done**, plus eleven new ones: **Right time of day**, **number-key check-ins**, **Rest one habit**, a **habits-left app badge**, a **backup nudge**, "Never miss twice", if-then plans, **Welcome back** (a guilt-free restart after a few quiet days), **Take a break** (plan holiday or sick days so streaks pause instead of breaking), **Your garden** (each habit is a plant that grows with its streak) and **Tiny versions**.
 - **Live URL (after the two manual steps below):** https://knshielim.github.io/HabitTracker/
 - **Run locally:** `npm ci && npm run dev`, then open http://localhost:5173/HabitTracker/ and choose **Load demo data**.
 
 ## ⚠️ What you need to do (about 2 minutes)
-1. **Merge this run's branch into `main`.** `main` now exists and is the default branch. Run 10's work is on **`claude/determined-wright-60hvjo`** (it started from `main`'s current commit). Merge its pull request, or fast-forward `main` to it. The older `claude/determined-wright-*` branches hold nothing that isn't already in `main` and can be deleted.
+1. **Merge this run's branch into `main`.** `main` now exists and is the default branch. The latest work (runs 10 and 11) is on **`claude/determined-wright-ygnzyc`**, which contains everything from `claude/determined-wright-60hvjo`. Merge it into `main` (fast-forward is fine). The older `claude/determined-wright-*` branches hold nothing that isn't already in `main` and can be deleted.
 2. **Enable Pages** if you haven't yet: Settings → Pages → Build and deployment → Source: **GitHub Actions**. The next push to `main` (or Actions → *Deploy to GitHub Pages* → *Run workflow*) will publish the site.
 
 All commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
@@ -38,7 +39,7 @@ All commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 | Habit detail (flame, 7/30/90/365 rates, heatmap, trend, weekday, averages, notes, pause/archive/delete with undo) | ✅ |
 | Calendar month view + day panel, year heatmap, Year in Pixels (PNG export), print tracker | ✅ |
 | Insights hub (5 chart types, leaderboard, improved/at risk, correlations, weekly HTML report) | ✅ |
-| Offline insight engine (20 rule groups, 22+ insight types) + "Ask your coach" chat; optional Gemini key | ✅ |
+| Offline insight engine (21 rule groups, 23+ insight types, incl. **Right time of day**) + "Ask your coach" chat; optional Gemini key | ✅ |
 | Achievements (32), XP and levels, level-up animation, timeline | ✅ |
 | Streak freezes, rest days, **Take a break** (multi-day), **Rest one habit**, **Welcome back**, **Tiny versions**, if-then cues, notes and mood, focus timer, 48 templates, undo everywhere, share card | ✅ |
 | Challenges, weekly review, journal, routines, daily tip, sounds, print styles | ✅ |
@@ -46,7 +47,7 @@ All commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 | Command palette, shortcuts, onboarding, themes and accents, JSON/CSV export, validated import with preview, schema migrations, error boundaries, 404, PWA | ✅ |
 | Habits-left badge on the installed app icon (Badging API, toggle in Settings) | ✅ |
 | Reminders | 🟡 Browser notifications work only while the app is open or installed; true push would need a server (not allowed by the brief) |
-| i18n | ✅ Shell, nav, pages, dashboard, habits, editor, calendar day panel, share card, weekly review and Settings copy live in `src/lib/i18n/en.ts` (a few one-off toasts and tooltips are still inline) |
+| i18n | ✅ Shell, nav, pages, dashboard, habits, editor, calendar day panel, share card, weekly review and Settings copy live in `src/lib/i18n/en.ts` (check-in rows, routine buttons and action toasts moved in run 11) |
 
 ## Key decisions (full log in `docs/DECISIONS.md`)
 - Pinned stable major versions (React 18, Vite 5, Tailwind 3, Zod 3) rather than the newest majors, to keep the overnight build low-risk.
@@ -65,7 +66,7 @@ All commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 > "Sprig is a local-first habit tracker I designed and built end to end. The core is a pure, heavily tested domain layer. The streak engine handles weekday schedules, N-times-per-week quotas, rest days, streak freezes and a configurable day-rollover hour for night owls. On top of that sits an offline insight engine that uses simple statistics such as phi-coefficient habit pairs and mood correlation to produce ranked, actionable insights, plus an intent-based coach you can chat with. Optionally, it can call Gemini with your own key, sending only a privacy-preserving summary. The UI is an accessible design system on Radix primitives with light/dark themes, and it scores 100 on Lighthouse accessibility with zero axe violations. It's an installable PWA with versioned storage migrations, zod-validated import/export and CI/CD to GitHub Pages."
 
 ## Stats
-- **Commits:** the history on `main` has 69 commits after the earlier runs' branches were consolidated. Run 10 added about 25 more. All are Conventional Commits authored as knshielim.
-- **Tests:** 256 unit/component tests (Vitest + Testing Library), plus 8 Playwright spec files on 2 devices: 23 runs, 1 skipped on mobile by design. They cover smoke, axe in light and dark, no horizontal overflow, welcome back, backup nudge, app badge, rest one habit and number keys.
-- **Coverage (src/lib + store):** 92.8% statements, 89.4% branches
+- **Commits:** the history on `main` has 69 commits after the earlier runs' branches were consolidated. Run 10 added about 25 more and run 11 about 20. All are Conventional Commits authored as knshielim.
+- **Tests:** 278 unit/component tests (Vitest + Testing Library), plus 8 Playwright spec files on 2 devices: 23 runs, 1 skipped on mobile by design. They cover smoke, axe in light and dark, no horizontal overflow, welcome back, backup nudge, app badge, rest one habit and number keys.
+- **Coverage (src/lib + store):** 92.9% statements, 89.6% branches
 - **Lighthouse (production build, run 10):** Performance 92 · Accessibility 100 · Best Practices 100 · SEO 100
