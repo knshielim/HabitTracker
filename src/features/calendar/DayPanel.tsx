@@ -8,6 +8,7 @@ import { ProgressRing } from '@/components/ui/progress';
 import { HabitCheckRow } from '@/features/habits/HabitCheckRow';
 import { MoodPicker } from '@/features/habits/MoodPicker';
 import { diffDays, friendlyDay } from '@/lib/date';
+import { t } from '@/lib/i18n/en';
 import { isScheduled } from '@/lib/habits/schedule';
 import { dayRatio } from '@/lib/habits/stats';
 import { toast } from '@/lib/toast';
@@ -39,6 +40,7 @@ export function DayPanel({ date, today, onOpenChange }: Props) {
 }
 
 function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
+  const c = t.dayPanel;
   const { habits, checkIns, dayLogs, profile } = useData();
   const { weekStart, backfillDays } = profile.settings;
   const log = dayLogs[date];
@@ -82,8 +84,7 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
     const trimmed = note.trim();
     if (trimmed === savedNote.trim()) return;
     useStore.getState().setDayLog(date, { note: trimmed || undefined });
-    if (announce)
-      toast({ title: trimmed ? 'Note saved' : 'Note cleared', emoji: '📝', tone: 'success' });
+    if (announce) toast({ title: trimmed ? c.saved : c.cleared, emoji: '📝', tone: 'success' });
   };
 
   const setMood = (mood: Mood | undefined) => useStore.getState().setDayLog(date, { mood });
@@ -91,15 +92,10 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
   return (
     <div className="space-y-6 px-5 py-5">
       <section
-        aria-label="Day summary"
+        aria-label={c.summary}
         className="flex items-center gap-4 rounded-lg bg-surface-2 p-4"
       >
-        <ProgressRing
-          value={future ? 0 : r.rate}
-          size={56}
-          stroke={6}
-          label={`${r.rate}% complete`}
-        >
+        <ProgressRing value={future ? 0 : r.rate} size={56} stroke={6} label={c.complete(r.rate)}>
           <span className="text-xs font-bold tabular-nums text-fg">
             {future ? '–' : `${r.rate}%`}
           </span>
@@ -107,23 +103,23 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
         <div className="min-w-0">
           <p className="font-semibold text-fg">
             {future
-              ? 'Still ahead of you'
+              ? c.headline.future
               : r.due === 0
-                ? 'A free day'
+                ? c.headline.free
                 : r.done === r.due
-                  ? 'Perfect day 🎉'
-                  : `${r.done} of ${r.due} done`}
+                  ? c.headline.perfect
+                  : c.headline.partial(r.done, r.due)}
           </p>
           <p className="text-sm text-fg-muted">
             {future
-              ? `${dayHabits.length} habit${dayHabits.length === 1 ? '' : 's'} planned`
+              ? c.planned(dayHabits.length)
               : r.due === 0
                 ? ratioText(r.done, r.due, r.rate)
                 : r.done === r.due
-                  ? 'Every habit got its water. Lovely.'
+                  ? c.perfectNote
                   : date === today
-                    ? `${r.due - r.done} to go — a tiny version counts too.`
-                    : `${r.rate}% of what was planned. Every bit counted.`}
+                    ? c.toGo(r.due - r.done)
+                    : c.pastNote(r.rate)}
           </p>
         </div>
       </section>
@@ -136,13 +132,12 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
           <Info className="mt-px size-4 shrink-0" aria-hidden />
           <span>
             {future ? (
-              "This day hasn't arrived yet — you can check in once it does."
+              c.futureNote
             ) : (
               <>
-                You can log up to {backfillDays} day{backfillDays === 1 ? '' : 's'} back, so this
-                day is view-only. You can change the limit in{' '}
+                {c.tooOld(backfillDays)}
                 <Link to="/settings" className="font-semibold underline underline-offset-2">
-                  Settings
+                  {c.settingsLink}
                 </Link>
                 .
               </>
@@ -153,11 +148,11 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
 
       <section aria-labelledby={`${noteId}-habits`}>
         <h3 id={`${noteId}-habits`} className="mb-2 text-sm font-semibold text-fg">
-          Habits
+          {c.habits}
         </h3>
         {dayHabits.length === 0 ? (
           <p className="rounded-md border border-dashed border-border px-3 py-4 text-center text-sm text-fg-muted">
-            Nothing scheduled — enjoy the breather 🌿
+            {c.nothing}
           </p>
         ) : (
           <div className="-mx-2">
@@ -178,10 +173,10 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
 
       <section aria-labelledby={`${noteId}-mood`}>
         <h3 id={`${noteId}-mood`} className="mb-2 text-sm font-semibold text-fg">
-          How did the day feel?
+          {c.moodTitle}
         </h3>
         {future ? (
-          <p className="text-sm text-fg-muted">You can add a mood once the day arrives.</p>
+          <p className="text-sm text-fg-muted">{c.moodFuture}</p>
         ) : (
           <MoodPicker value={log?.mood} onChange={setMood} />
         )}
@@ -189,17 +184,13 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
 
       <section>
         <label htmlFor={noteId} className="mb-2 block text-sm font-semibold text-fg">
-          Day note
+          {c.noteLabel}
         </label>
         <Textarea
           id={noteId}
           value={note}
           disabled={future}
-          placeholder={
-            future
-              ? 'Notes open up on the day itself.'
-              : 'A win, a lesson, anything worth remembering…'
-          }
+          placeholder={future ? c.noteFuture : c.notePlaceholder}
           onChange={(e) => setNote(e.target.value)}
           onBlur={(e) => {
             if (e.relatedTarget !== saveBtn.current) saveNote(false);
@@ -207,7 +198,7 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
           maxLength={2000}
         />
         <div className="mt-2 flex items-center justify-between gap-2">
-          <p className="text-xs text-fg-subtle">Saved automatically when you leave the box.</p>
+          <p className="text-xs text-fg-subtle">{c.autosave}</p>
           <Button
             ref={saveBtn}
             size="sm"
@@ -215,7 +206,7 @@ function DayPanelBody({ date, today }: { date: DateKey; today: DateKey }) {
             onClick={() => saveNote(true)}
             disabled={future || note.trim() === savedNote.trim()}
           >
-            <Save aria-hidden /> Save note
+            <Save aria-hidden /> {c.save}
           </Button>
         </div>
       </section>
