@@ -9,6 +9,7 @@ import { useToday } from '@/hooks/useToday';
 import { addDays, formatDate } from '@/lib/date';
 import { confetti } from '@/lib/feedback';
 import { dailySeries, globalStreak, habitRatio, rangeRatio } from '@/lib/habits/stats';
+import { t } from '@/lib/i18n/en';
 import { toast } from '@/lib/toast';
 import type { Mood } from '@/lib/types';
 import { cn, plural } from '@/lib/utils';
@@ -22,45 +23,9 @@ const STEPS: {
   title: string;
   question: string;
   placeholder: string;
-  prompts: string[];
-}[] = [
-  {
-    key: 'wins',
-    title: 'Wins',
-    question: 'What went well this week?',
-    placeholder: 'Big or tiny, it all counts…',
-    prompts: [
-      'I showed up even when I didn’t feel like it.',
-      'I’m proud that I…',
-      'A habit that felt easier this week:',
-      'A small moment I enjoyed:',
-    ],
-  },
-  {
-    key: 'obstacles',
-    title: 'Obstacles',
-    question: 'What got in the way?',
-    placeholder: 'No judgement, just noticing…',
-    prompts: [
-      'Busy days threw off my routine.',
-      'I was low on energy or sleep.',
-      'I forgot. A reminder would help.',
-      'My goal was a bit too big.',
-    ],
-  },
-  {
-    key: 'plan',
-    title: 'Plan',
-    question: 'What’s your plan for next week?',
-    placeholder: 'One or two small, specific tweaks…',
-    prompts: [
-      'Shrink one habit to a 2-minute version.',
-      'Stack a habit onto my morning coffee.',
-      'Prepare the night before.',
-      'Protect one rest day on purpose.',
-    ],
-  },
-];
+  prompts: readonly string[];
+}[] = [...t.review.steps];
+const c = t.review;
 
 export default function WeeklyReview() {
   const open = useUI((s) => s.review);
@@ -68,11 +33,7 @@ export default function WeeklyReview() {
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close()}>
       {open && (
-        <DialogContent
-          size="lg"
-          title="Weekly review"
-          description="Three short questions to celebrate, learn and steer next week."
-        >
+        <DialogContent size="lg" title={c.title} description={c.description}>
           <ReviewBody onDone={close} />
         </DialogContent>
       )}
@@ -131,7 +92,7 @@ function ReviewBody({ onDone }: { onDone: () => void }) {
     const obstacles = answers.obstacles.trim();
     const plan = answers.plan.trim();
     if (!wins && !obstacles && !plan) {
-      setError('Add at least one thought before finishing. A single line is plenty.');
+      setError(c.empty);
       return;
     }
     const st = useStore.getState();
@@ -139,8 +100,8 @@ function ReviewBody({ onDone }: { onDone: () => void }) {
     st.syncAchievements(today);
     void confetti('small');
     toast({
-      title: 'Weekly review saved',
-      description: 'Nice work reflecting. Next week is already off to a good start.',
+      title: c.saved,
+      description: c.savedHint,
       emoji: '🪞',
       tone: 'celebrate',
     });
@@ -151,32 +112,29 @@ function ReviewBody({ onDone }: { onDone: () => void }) {
   return (
     <div className="space-y-6">
       {/* Summary */}
-      <section
-        aria-label="Your last 7 days"
-        className="rounded-lg border border-border bg-surface-2/60 p-4"
-      >
+      <section aria-label={c.last7} className="rounded-lg border border-border bg-surface-2/60 p-4">
         <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
           <dl className="grid grid-cols-3 gap-3">
             <Stat
               icon={<TrendingUp aria-hidden />}
-              label="Completion"
+              label={c.completion}
               value={`${summary.overall.rate}%`}
             />
             <Stat
               icon={<Star aria-hidden />}
-              label="Best habit"
+              label={c.bestHabit}
               value={summary.best ? `${summary.best.emoji} ${summary.best.name}` : '—'}
               sub={summary.best ? `${summary.best.rate}%` : undefined}
             />
             <Stat
               icon={<Flame aria-hidden />}
-              label="Show-up streak"
+              label={c.streak}
               value={plural(summary.streak, 'day')}
             />
           </dl>
           <div
             role="img"
-            aria-label={`Daily completion: ${summary.series.map((d) => `${formatDate(d.date, { weekday: 'short' })} ${d.rate}%`).join(', ')}`}
+            aria-label={`${c.dailyCompletion}: ${summary.series.map((d) => `${formatDate(d.date, { weekday: 'short' })} ${d.rate}%`).join(', ')}`}
             className="flex h-16 items-end gap-1.5"
           >
             {summary.series.map((d) => (
@@ -197,7 +155,7 @@ function ReviewBody({ onDone }: { onDone: () => void }) {
       </section>
 
       {/* Step indicator */}
-      <ol className="flex items-center gap-2" aria-label="Review steps">
+      <ol className="flex items-center gap-2" aria-label={c.stepsLabel}>
         {STEPS.map((x, i) => (
           <li
             key={x.key}
@@ -214,7 +172,7 @@ function ReviewBody({ onDone }: { onDone: () => void }) {
                     : 'bg-surface-3 text-fg-muted',
               )}
             >
-              {i < step ? <Check className="size-3.5" aria-label="Done" /> : i + 1}
+              {i < step ? <Check className="size-3.5" aria-label={c.done} /> : i + 1}
             </span>
             <span
               className={cn(
@@ -262,7 +220,7 @@ function ReviewBody({ onDone }: { onDone: () => void }) {
             />
             <div>
               <p id={`${fieldId}-prompts`} className="mb-1.5 text-xs text-fg-muted">
-                Need a nudge? Tap a prompt to add it.
+                {c.nudge}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {s.prompts.map((p) => (
@@ -279,7 +237,7 @@ function ReviewBody({ onDone }: { onDone: () => void }) {
             </div>
             {last && (
               <div className="space-y-1.5 pt-2">
-                <p className="text-sm font-medium">How do you feel about this week?</p>
+                <p className="text-sm font-medium">{c.moodQuestion}</p>
                 <MoodPicker value={mood} onChange={setMood} />
               </div>
             )}
@@ -295,18 +253,16 @@ function ReviewBody({ onDone }: { onDone: () => void }) {
 
       <div className="flex items-center justify-between gap-2">
         <Button variant="ghost" onClick={() => go(step - 1)} disabled={step === 0}>
-          <ArrowLeft aria-hidden /> Back
+          <ArrowLeft aria-hidden /> {c.back}
         </Button>
-        <span className="tabular text-xs text-fg-muted">
-          Step {step + 1} of {STEPS.length}
-        </span>
+        <span className="tabular text-xs text-fg-muted">{c.stepOf(step + 1, STEPS.length)}</span>
         {last ? (
           <Button onClick={finish}>
-            <Check aria-hidden /> Finish review
+            <Check aria-hidden /> {c.finish}
           </Button>
         ) : (
           <Button onClick={() => go(step + 1)}>
-            Next <ArrowRight aria-hidden />
+            {c.next} <ArrowRight aria-hidden />
           </Button>
         )}
       </div>
