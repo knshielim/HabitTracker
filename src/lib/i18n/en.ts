@@ -179,7 +179,11 @@ export const en = {
     habitMissingBody: 'It may have been deleted. Your other habits are safe and sound.',
   },
   cards: {
-    numberKeys: (n: number) => (n === 1 ? 'Tip: press 1 to check it off' : `Tip: press 1–${n} to check off`),
+    numberKeys: (n: number) => (n === 1 ? 'Tip: press 1 to check it off' : `Tip: press 1–${n} to check off · hold Shift to see which`),
+    allDone: 'All done 🎉',
+    todayList: 'Habits for the selected day',
+    outsideBackfill: 'This day is outside your backfill window — adjust it in Settings if you need to.',
+    askCoach: 'Ask coach',
     today: 'Today’s Habits',
     todayOn: (day: string) => `Habits · ${day}`,
     doneOf: (done: number, total: number) => `${done} of ${total} done`,
@@ -585,6 +589,8 @@ export const en = {
   routines: {
     completeTitle: (left: number, name: string) => `Complete all ${left} remaining habit${left === 1 ? '' : 's'} in ${name}`,
     doneTitle: (name: string) => `${name} complete`,
+    complete: (name: string) => `Complete ${name}`,
+    done: (name: string) => `${name} ✓`,
   },
 } as const;
 

@@ -1,5 +1,5 @@
 import { Plus, Sparkles } from 'lucide-react';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Card, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/EmptyState';
@@ -36,6 +36,26 @@ function useNumberKeyCheckIns(habits: Habit[], date: DateKey, readOnly: boolean)
   }, [habits, date, readOnly, toggle]);
 }
 
+/** True while Shift is held (and the window has focus), to reveal the 1–9 key badges. */
+function useShiftHeld(enabled: boolean) {
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    const down = (e: KeyboardEvent) => e.key === 'Shift' && !isTyping(e) && setHeld(true);
+    const up = (e: KeyboardEvent) => e.key === 'Shift' && setHeld(false);
+    const blur = () => setHeld(false);
+    window.addEventListener('keydown', down);
+    window.addEventListener('keyup', up);
+    window.addEventListener('blur', blur);
+    return () => {
+      window.removeEventListener('keydown', down);
+      window.removeEventListener('keyup', up);
+      window.removeEventListener('blur', blur);
+    };
+  }, [enabled]);
+  return enabled && held;
+}
+
 const ORDER: Record<TimeOfDay, number> = { morning: 0, afternoon: 1, evening: 2, anytime: 3 };
 
 export function TodayCard({ data, date, today }: { data: ProfileData; date: DateKey; today: DateKey }) {
@@ -49,6 +69,7 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
   );
   const routines = data.routines.filter((r) => r.habitIds.some((id) => habits.some((h) => h.id === id)));
   useNumberKeyCheckIns(habits, date, readOnly);
+  const showKeys = useShiftHeld(!readOnly && habits.length > 0);
   const doneCount = habits.filter((h) => isSuccess(h, getCheckIn(data.checkIns, h.id, date))).length;
 
   return (
@@ -57,7 +78,7 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
         title={date === today ? t.cards.today : t.cards.todayOn(friendlyDay(date, today))}
         subtitle={habits.length ? t.cards.doneOf(doneCount, habits.length) : undefined}
         action={
-          habits.length > 0 && doneCount === habits.length ? <Badge tone="success">All done 🎉</Badge> : undefined
+          habits.length > 0 && doneCount === habits.length ? <Badge tone="success">{t.cards.allDone}</Badge> : undefined
         }
       />
       {habits.length > 0 && (
@@ -83,7 +104,7 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
             }).length;
             return (
               <button key={r.id} onClick={() => completeRoutine(r.id, date)} disabled={left === 0} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-semibold text-fg transition hover:border-primary hover:text-primary disabled:opacity-50" title={left ? t.routines.completeTitle(left, r.name) : t.routines.doneTitle(r.name)}>
-                <span aria-hidden>{r.emoji}</span> {left ? `Complete ${r.name}` : `${r.name} ✓`}
+                <span aria-hidden>{r.emoji}</span> {left ? t.routines.complete(r.name) : t.routines.done(r.name)}
               </button>
             );
           })}
@@ -93,16 +114,21 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
         {habits.length === 0 ? (
           <EmptyState compact illustration={<PlantIllustration />} title={data.habits.length ? t.empty.todayTitle : t.empty.habitsTitle} body={data.habits.length ? t.empty.todayBody : t.empty.habitsBody} action={<Button size="sm" onClick={() => openEditor()}><Plus /> {t.actions.addHabit}</Button>} />
         ) : (
-          <ul aria-label="Habits for the selected day">
-            {habits.map((h) => (
-              <li key={h.id}>
+          <ul aria-label={t.cards.todayList}>
+            {habits.map((h, i) => (
+              <li key={h.id} className="relative">
+                {showKeys && i < 9 && (
+                  <kbd aria-hidden className="pointer-events-none absolute -left-0.5 top-1 z-10 grid size-[18px] place-items-center rounded-md border border-primary/40 bg-surface font-mono text-[10px] font-bold leading-none text-primary shadow-sm motion-safe:animate-in motion-safe:fade-in">
+                    {i + 1}
+                  </kbd>
+                )}
                 <HabitCheckRow habit={h} date={date} today={today} checkIns={data.checkIns} weekStart={ws} readOnly={readOnly} />
               </li>
             ))}
           </ul>
         )}
       </div>
-      {readOnly && <p className="px-5 pb-2 text-xs text-fg-muted">This day is outside your backfill window — adjust it in Settings if you need to.</p>}
+      {readOnly && <p className="px-5 pb-2 text-xs text-fg-muted">{t.cards.outsideBackfill}</p>}
       {habits.length > 0 && (
         <div className="flex items-center justify-between border-t border-border px-5 py-3">
           <button onClick={() => openEditor()} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
@@ -115,7 +141,7 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
             </span>
           )}
           <button onClick={() => useUI.getState().set({ coach: true })} className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted hover:text-primary">
-            <Sparkles className="size-3.5" /> Ask coach
+            <Sparkles className="size-3.5" /> {t.cards.askCoach}
           </button>
         </div>
       )}
