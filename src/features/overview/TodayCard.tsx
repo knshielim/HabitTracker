@@ -25,8 +25,10 @@ function useNumberKeyCheckIns(habits: Habit[], date: DateKey, readOnly: boolean)
     if (readOnly) return;
     const onKey = (e: KeyboardEvent) => {
       if (isTyping(e) || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-      if (!/^[1-9]$/.test(e.key) || document.querySelector('[role="dialog"]')) return;
-      const h = habits[Number(e.key) - 1];
+      // With Shift held (to see the badges) the key reads "!" etc., so fall back to the physical digit.
+      const digit = /^[1-9]$/.test(e.key) ? e.key : e.shiftKey && /^Digit[1-9]$/.test(e.code) ? e.code.slice(5) : null;
+      if (!digit || document.querySelector('[role="dialog"]')) return;
+      const h = habits[Number(digit) - 1];
       if (!h) return;
       e.preventDefault();
       toggle(h, date);

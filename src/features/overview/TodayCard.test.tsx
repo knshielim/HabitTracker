@@ -73,6 +73,8 @@ describe('TodayCard number keys', () => {
     expect(container.querySelectorAll('kbd')).toHaveLength(0);
     await user.keyboard('{Shift>}');
     expect([...container.querySelectorAll('kbd')].map((k) => k.textContent)).toEqual(['1', '2']);
+    await user.keyboard('[Digit2]');
+    expect(done(data().habits[0].id, today)).toBe(true);
     await user.keyboard('{/Shift}');
     expect(container.querySelectorAll('kbd')).toHaveLength(0);
   });
