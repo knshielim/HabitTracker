@@ -9,7 +9,10 @@ import { buildContext } from '@/lib/gamification/context';
 import { computeXp, levelFromXp, levelTitle } from '@/lib/gamification/xp';
 import { dailySeries, globalStreak, rangeRatio } from '@/lib/habits/stats';
 import { computeStreak } from '@/lib/habits/streaks';
+import { t } from '@/lib/i18n/en';
 import { toast } from '@/lib/toast';
+
+const c = t.share;
 import { useToday } from '@/hooks/useToday';
 import { useData } from '@/store/store';
 import { useUI } from '@/store/ui';
@@ -114,21 +117,21 @@ function CardArt({ stats, variant }: { stats: Stats; variant: Variant }) {
           <span style={{ ...font, fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em' }}>sprig</span>
         </div>
         <span style={{ background: p.pill, color: p.pillFg, borderRadius: 9999, padding: '5px 12px', fontSize: 12, fontWeight: 700 }}>
-          Level {stats.level} · {stats.title}
+          {c.level(stats.level, stats.title)}
         </span>
       </div>
 
       <div className="relative mt-5 grid flex-1 grid-cols-[1fr_1.15fr] gap-4">
         <div className="flex flex-col justify-center">
-          <p style={{ color: p.muted, fontSize: 13, fontWeight: 600 }}>{stats.name}’s show-up streak</p>
+          <p style={{ color: p.muted, fontSize: 13, fontWeight: 600 }}>{c.streakOf(stats.name)}</p>
           <p style={{ ...font, fontSize: 56, fontWeight: 800, lineHeight: 1, marginTop: 6, letterSpacing: '-0.03em' }}>
             🔥 {stats.streak}
           </p>
-          <p style={{ color: p.muted, fontSize: 13, marginTop: 6 }}>{stats.streak === 1 ? 'day in a row' : 'days in a row'}</p>
+          <p style={{ color: p.muted, fontSize: 13, marginTop: 6 }}>{c.daysInARow(stats.streak)}</p>
         </div>
         <div style={{ background: p.panel, borderRadius: 16, padding: 14 }} className="flex flex-col">
           <div className="flex items-baseline justify-between">
-            <span style={{ fontSize: 12, fontWeight: 600, color: p.muted }}>This week</span>
+            <span style={{ fontSize: 12, fontWeight: 600, color: p.muted }}>{c.thisWeek}</span>
             <span style={{ ...font, fontSize: 26, fontWeight: 800, letterSpacing: '-0.02em' }}>{stats.weekRate}%</span>
           </div>
           <div className="mt-2 flex flex-1 items-end gap-2" style={{ minHeight: 70 }}>
@@ -157,12 +160,12 @@ function CardArt({ stats, variant }: { stats: Stats; variant: Variant }) {
           ))
         ) : (
           <div style={{ background: p.panel, borderRadius: 12, padding: '11px 12px', fontSize: 12, color: p.muted }} className="col-span-3">
-            🌱 Every streak starts with day one. Check off a habit today!
+            {c.empty}
           </div>
         )}
       </div>
       <p className="relative mt-3" style={{ fontSize: 11, color: p.muted, fontWeight: 600 }}>
-        Tiny habits. Real growth.
+        {t.app.tagline}
       </p>
     </div>
   );
@@ -214,9 +217,9 @@ export default function ShareCard() {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      toast({ title: 'Image downloaded', emoji: '🖼️', tone: 'success' });
+      toast({ title: c.downloaded, emoji: '🖼️', tone: 'success' });
     } catch {
-      toast({ title: 'Couldn’t create the image', description: 'Please try again, or take a screenshot instead.', tone: 'danger' });
+      toast({ title: c.downloadFailed, description: c.downloadFailedHint, tone: 'danger' });
     } finally {
       setBusy(null);
     }
@@ -228,9 +231,9 @@ export default function ShareCard() {
       const blob = (await render('blob')) as Blob | null;
       if (!blob) throw new Error('empty');
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      toast({ title: 'Image copied', emoji: '📋', description: 'Paste it anywhere to share your progress.', tone: 'success' });
+      toast({ title: c.copied, emoji: '📋', description: c.copiedHint, tone: 'success' });
     } catch {
-      toast({ title: 'Couldn’t copy the image', description: 'Your browser may not allow it — try Download instead.', tone: 'danger' });
+      toast({ title: c.copyFailed, description: c.copyFailedHint, tone: 'danger' });
     } finally {
       setBusy(null);
     }
@@ -238,16 +241,16 @@ export default function ShareCard() {
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent size="lg" title="Share your progress" description="A little card to celebrate how far you’ve come. Nothing is uploaded — it’s made right here on your device.">
+      <DialogContent size="lg" title={c.title} description={c.description}>
         <div className="space-y-4">
           <Segmented<Variant>
-            label="Card style"
+            label={c.style}
             value={variant}
             onChange={setVariant}
             options={[
-              { value: 'brand', label: 'Brand' },
-              { value: 'light', label: 'Light' },
-              { value: 'dark', label: 'Dark' },
+              { value: 'brand', label: c.variants.brand },
+              { value: 'light', label: c.variants.light },
+              { value: 'dark', label: c.variants.dark },
             ]}
           />
           <div ref={setFrame} className="w-full">
@@ -255,7 +258,7 @@ export default function ShareCard() {
               <div
                 ref={nodeRef}
                 role="img"
-                aria-label={`Progress card: ${stats.streak}-day show-up streak, ${stats.weekRate}% of this week's habits done, level ${stats.level} ${stats.title}.`}
+                aria-label={c.alt(stats.streak, stats.weekRate, stats.level, stats.title)}
                 style={{ width: CARD_W, height: CARD_H, transform: `scale(${scale})`, transformOrigin: 'top left' }}
               >
                 <CardArt stats={stats} variant={variant} />
@@ -265,11 +268,11 @@ export default function ShareCard() {
           <div className="flex flex-wrap justify-end gap-2">
             {canCopy() && (
               <Button variant="secondary" onClick={() => void copy()} disabled={!!busy}>
-                {busy === 'copy' ? <Loader2 className="animate-spin" aria-hidden /> : <Copy aria-hidden />} Copy image
+                {busy === 'copy' ? <Loader2 className="animate-spin" aria-hidden /> : <Copy aria-hidden />} {c.copy}
               </Button>
             )}
             <Button onClick={() => void download()} disabled={!!busy}>
-              {busy === 'png' ? <Loader2 className="animate-spin" aria-hidden /> : <Download aria-hidden />} Download PNG
+              {busy === 'png' ? <Loader2 className="animate-spin" aria-hidden /> : <Download aria-hidden />} {c.download}
             </Button>
           </div>
         </div>
