@@ -1,6 +1,6 @@
 # Progress — overnight build
 
-Branch: `claude/determined-wright-qwa7xo` (run 9), created from the newest branch `…-i12umc`; it contains all earlier run branches (see DECISIONS.md). Status legend: [x] done · [~] partial · [ ] todo
+Branch: `claude/determined-wright-60hvjo` (run 10), started from `main`'s commit (all remote branches pointed at it); `main` exists and is the default branch. Status legend: [x] done · [~] partial · [ ] todo
 
 ## Phases
 - [x] P0 Recon & setup — empty repo; Vite + React 18 + TS strict, Tailwind, ESLint/Prettier, Vitest, .gitignore
@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-qwa7xo` (run 9), created from the newest branc
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 170+ unit/component tests, 91% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 20 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 22 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,8 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 22 (run 10): new feature **number-key check-ins** (1–9 on the Overview, desktop hint, cheat-sheet line, component + E2E tests); Pip's growth path; screenshots refreshed; Lighthouse 92/100/100/100; v1.8.0. Full check (256 tests, coverage 92.8%) and E2E (23 runs) green.
+- Pass 21 (run 10): "Resting until…" on check-in rows; the slipping-habit insight offers *Rest it a while*; design review round 10 (Overview at 1024px: Today's Habits gets the full row; Calendar/Journal at 768px fine); i18n finished for DayPanel, ShareCard, WeeklyReview and Settings.
 - Pass 20 (run 9): design review round 9 at 768px (Pip in the hero from `md`, habit detail stat row, Notes & moods summary + show-more), reduced motion on the habit-page charts, habit editor copy into `en.ts`, every screenshot refreshed, v1.7.0; full check (250 tests) and E2E (22 runs) green; coverage 92.7%.
 - Pass 19 (run 9): new feature **Rest one habit** (`habitRestSlots`/`habitRestRun` in `breaks.ts`, menu item, scoped dialog, resting badge, back-early note, coach answer, unit + component + E2E/axe tests); Habits page and Insights titles into `en.ts`.
 - Pass 18 (run 8): new feature **Habits-left badge** (`src/lib/appBadge.ts`, Settings toggle, unit + E2E tests); dashboard card titles and range labels moved into `en.ts`; v1.6.0 changelog; Lighthouse 93/100/100/100; coach names the habits left today; full check (244 tests) and E2E (20 runs) green.
@@ -66,9 +68,9 @@ WILD
 - Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
 
 ## Next up (for the next run)
-1. Keisha: create `main` from `claude/determined-wright-qwa7xo` and enable Pages (see OVERNIGHT_REPORT.md)
-2. i18n: remaining inline copy in ReviewDialog, ShareDialog, DayPanel and Settings → `src/lib/i18n/en.ts`
-3. Design review round 10: Calendar and Journal at 768px, and the Overview at 1024px (between `md` and `lg` the hero is tight, check the seed-packet labels)
-4. Rest one habit: show the 🌴 state on the dashboard's Today row too (it currently says the generic rest-day label), and offer it from the "habit at risk" insight
-5. Entry bundle: demo data on demand (`loadDemo` async), low priority (~4 KB gzipped)
-6. Re-run Lighthouse (last measured run 8: 93/100/100/100)
+1. Keisha: merge `claude/determined-wright-60hvjo` into `main` and enable Pages (see OVERNIGHT_REPORT.md)
+2. Entry bundle: load demo data on demand (`loadDemo` async). Low priority, about 4 KB gzipped
+3. Design review round 11: Insights and Habit detail at 1024px; Achievements on a 360px phone
+4. i18n leftovers: one-off toasts in `useHabitActions`, routine button titles in TodayCard, HabitCheckRow menu labels
+5. Number keys: consider showing a tiny 1–9 badge on rows while Shift is held (discoverability)
+6. Journal has 70+ entries with demo data: consider "Load more" or virtualisation past ~200
