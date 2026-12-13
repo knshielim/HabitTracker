@@ -4,13 +4,17 @@ import { Card } from '@/components/ui/card';
 import { Hills, SunDoodle } from '@/components/Doodles';
 import { Companion } from '@/components/Companion';
 import { ProgressBar } from '@/components/ui/progress';
-import { STAGE_NAMES, companionMood, companionStage, companionWilt } from '@/lib/gamification/companion';
+import { STAGE_NAMES, type CompanionStage, companionMood, companionStage, companionWilt } from '@/lib/gamification/companion';
 import { buildContext } from '@/lib/gamification/context';
 import { computeXp, levelFromXp } from '@/lib/gamification/xp';
 import { dayRatio } from '@/lib/habits/stats';
 import type { DateKey, ProfileData } from '@/lib/types';
 import { useStore } from '@/store/store';
 import { toast } from '@/lib/toast';
+import { cn } from '@/lib/utils';
+
+/** The level each stage starts at (mirrors `companionStage`). */
+const STAGE_LEVELS = [1, 2, 3, 6, 10, 15] as const;
 
 export function CompanionCard({ data, today }: { data: ProfileData; today: DateKey }) {
   const [editing, setEditing] = useState(false);
@@ -24,7 +28,7 @@ export function CompanionCard({ data, today }: { data: ProfileData; today: DateK
     return { lv, stage, wilt, mood: companionMood(wilt, r.rate, tinyToday) };
   }, [data, today]);
   const name = data.profile.companionName || 'Pip';
-  const nextStageLevel = [2, 3, 6, 10, 15][stage];
+  const nextStageLevel = STAGE_LEVELS[stage + 1];
 
   return (
     <Card className="relative flex h-full flex-col items-center overflow-hidden p-5 text-center">
@@ -72,6 +76,18 @@ export function CompanionCard({ data, today }: { data: ProfileData; today: DateK
           {nextStageLevel ? ` · grows again at level ${nextStageLevel}` : ' · fully grown!'}
         </p>
       </div>
+      {/* The growth path: every stage Pip has been and will be, so the next one has a face. */}
+      <ol className="relative mt-auto flex w-full items-center justify-between pt-5" aria-label={`${name}'s growth path`}>
+        <span className="absolute inset-x-4 top-[calc(50%+10px)] border-t-2 border-dotted border-border" aria-hidden />
+        {STAGE_NAMES.map((label, i) => (
+          <li key={label} className="relative" title={`${label}${i > stage ? ` · level ${STAGE_LEVELS[i]}` : ''}`} aria-current={i === stage ? 'step' : undefined}>
+            <span aria-hidden className={cn('grid place-items-center rounded-full bg-surface-2', i === stage ? 'size-10 bg-primary-soft ring-2 ring-primary/50' : 'size-8', i > stage && 'opacity-50 grayscale')}>
+              <Companion stage={i as CompanionStage} wilt={0} size={i === stage ? 34 : 26} />
+            </span>
+            <span className="sr-only">{label}{i < stage ? ', reached' : i === stage ? ', now' : `, at level ${STAGE_LEVELS[i]}`}</span>
+          </li>
+        ))}
+      </ol>
     </Card>
   );
 }
