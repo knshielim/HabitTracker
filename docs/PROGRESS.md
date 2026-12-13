@@ -70,7 +70,7 @@ WILD
 - Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
 
 ## Next up (for the next run)
-1. Keisha: merge `claude/determined-wright-ygnzyc` into `main` and enable Pages (see OVERNIGHT_REPORT.md)
+1. Keisha: merge PR #2 (`claude/determined-wright-ygnzyc`) into `main`, close PR #1 and enable Pages (see OVERNIGHT_REPORT.md)
 2. Entry bundle: load demo data on demand (`loadDemo` async). Low priority, about 4 KB gzipped
 3. Design review round 12: Challenges and Settings at 1024px; the coach panel on a 360px phone with a long answer
 4. Right time of day: consider showing the logged-time split on the habit detail page (a small 🌅/☀️/🌙 bar)
