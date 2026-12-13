@@ -1,5 +1,5 @@
 import { Plus, Sparkles } from 'lucide-react';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Card, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/EmptyState';
@@ -9,10 +9,32 @@ import { useHabitActions } from '@/hooks/useHabitActions';
 import { addDays, friendlyDay } from '@/lib/date';
 import { isScheduled, isSuccess, getCheckIn } from '@/lib/habits/schedule';
 import { t } from '@/lib/i18n/en';
-import type { ProfileData, DateKey, TimeOfDay } from '@/lib/types';
+import { isTyping } from '@/lib/keyboard';
+import type { Habit, ProfileData, DateKey, TimeOfDay } from '@/lib/types';
 import { useUI } from '@/store/ui';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+
+/**
+ * Number keys 1–9 toggle the matching habit in today's list, so a morning check-in can be
+ * done without the mouse. Ignored while typing, with modifiers, or when a dialog is open.
+ */
+function useNumberKeyCheckIns(habits: Habit[], date: DateKey, readOnly: boolean) {
+  const { toggle } = useHabitActions();
+  useEffect(() => {
+    if (readOnly) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (isTyping(e) || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (!/^[1-9]$/.test(e.key) || document.querySelector('[role="dialog"]')) return;
+      const h = habits[Number(e.key) - 1];
+      if (!h) return;
+      e.preventDefault();
+      toggle(h, date);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [habits, date, readOnly, toggle]);
+}
 
 const ORDER: Record<TimeOfDay, number> = { morning: 0, afternoon: 1, evening: 2, anytime: 3 };
 
@@ -26,6 +48,7 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
     [data.habits, date],
   );
   const routines = data.routines.filter((r) => r.habitIds.some((id) => habits.some((h) => h.id === id)));
+  useNumberKeyCheckIns(habits, date, readOnly);
   const doneCount = habits.filter((h) => isSuccess(h, getCheckIn(data.checkIns, h.id, date))).length;
 
   return (
@@ -85,6 +108,12 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
           <button onClick={() => openEditor()} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
             <Plus className="size-4" /> {t.actions.addHabit}
           </button>
+          {!readOnly && (
+            // Keyboard users only need to discover this once; hidden where there's usually no keyboard.
+            <span className="hidden text-[11px] text-fg-subtle [@media(hover:hover)_and_(pointer:fine)]:lg:inline">
+              {t.cards.numberKeys(Math.min(habits.length, 9))}
+            </span>
+          )}
           <button onClick={() => useUI.getState().set({ coach: true })} className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted hover:text-primary">
             <Sparkles className="size-3.5" /> Ask coach
           </button>
