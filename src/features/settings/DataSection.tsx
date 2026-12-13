@@ -1,30 +1,56 @@
-import { AlertTriangle, CalendarPlus, Database, FileJson, FileSpreadsheet, Printer, RotateCcw, Trash2, Upload } from 'lucide-react';
+import {
+  AlertTriangle,
+  CalendarPlus,
+  Database,
+  FileJson,
+  FileSpreadsheet,
+  Printer,
+  RotateCcw,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm';
 import { Dialog, DialogClose, DialogContent } from '@/components/ui/dialog';
 import { Field, Input } from '@/components/ui/input';
-import { checkInsCSV, exportJSON, habitsCSV, parseImport, type ImportPreview } from '@/features/data/io';
+import {
+  checkInsCSV,
+  exportJSON,
+  habitsCSV,
+  parseImport,
+  type ImportPreview,
+} from '@/features/data/io';
 import { todayKey } from '@/lib/date';
 import { habitsToICS } from '@/lib/ics';
 import { markBackedUp, readLastBackup } from '@/lib/backup';
 import { t } from '@/lib/i18n/en';
 import { toast } from '@/lib/toast';
-import { downloadFile, plural } from '@/lib/utils';
+import { downloadFile } from '@/lib/utils';
 import { selectActive, useData, useStore } from '@/store/store';
 import { Divider, Section } from './Section';
+
+const c = t.settings.data;
 
 function readText(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onload = () => resolve(String(r.result ?? ''));
-    r.onerror = () => reject(new Error('We couldn’t read that file. Please try again.'));
+    r.onerror = () => reject(new Error(c.readError));
     r.readAsText(file);
   });
 }
 
-function ActionRow({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
+function ActionRow({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
@@ -48,7 +74,10 @@ export function DataSection() {
   const [wipeOpen, setWipeOpen] = useState(false);
   const [wipeText, setWipeText] = useState('');
   const [lastBackup, setLastBackup] = useState(readLastBackup);
-  const lastBackupLine = lastBackup === null ? t.backup.lastNever : t.backup.lastAgo(Math.max(0, Math.floor((Date.now() - lastBackup) / 86_400_000)));
+  const lastBackupLine =
+    lastBackup === null
+      ? t.backup.lastNever
+      : t.backup.lastAgo(Math.max(0, Math.floor((Date.now() - lastBackup) / 86_400_000)));
 
   const stamp = todayKey();
   const activeHabits = data.habits.filter((h) => h.status === 'active');
@@ -56,21 +85,25 @@ export function DataSection() {
   const onExportJSON = () => {
     exportJSON(useStore.getState());
     setLastBackup(readLastBackup());
-    toast({ title: 'Backup downloaded', emoji: '💾', description: 'API keys are never included in exports.', tone: 'success' });
+    toast({ title: c.exportedTitle, emoji: '💾', description: c.exportedHint, tone: 'success' });
   };
   const onExportCSV = () => {
     const d = selectActive(useStore.getState());
     downloadFile(`sprig-checkins-${stamp}.csv`, checkInsCSV(d), 'text/csv;charset=utf-8');
     downloadFile(`sprig-habits-${stamp}.csv`, habitsCSV(d), 'text/csv;charset=utf-8');
-    toast({ title: 'CSV files downloaded', emoji: '📊', description: 'Check-ins and habits, ready for any spreadsheet.' });
+    toast({ title: c.csvTitle, emoji: '📊', description: c.csvHint });
   };
   const onExportICS = () => {
     if (!activeHabits.length) {
-      toast({ title: 'No active habits to export', description: 'Add a habit first, then come back.', tone: 'danger' });
+      toast({ title: c.noHabitsTitle, description: c.noHabitsHint, tone: 'danger' });
       return;
     }
-    downloadFile(`sprig-reminders-${stamp}.ics`, habitsToICS(activeHabits), 'text/calendar;charset=utf-8');
-    toast({ title: 'Calendar file downloaded', emoji: '📅', description: 'Open it to add your habit reminders to any calendar app.' });
+    downloadFile(
+      `sprig-reminders-${stamp}.ics`,
+      habitsToICS(activeHabits),
+      'text/calendar;charset=utf-8',
+    );
+    toast({ title: c.icsTitle, emoji: '📅', description: c.icsHint });
   };
 
   const onFile = async (file: File | undefined) => {
@@ -80,7 +113,7 @@ export function DataSection() {
       const text = await readText(file);
       setPreview(parseImport(text));
     } catch (e) {
-      setImportError(e instanceof Error ? e.message : 'That file couldn’t be imported.');
+      setImportError(e instanceof Error ? e.message : c.importFailed);
     } finally {
       if (fileRef.current) fileRef.current.value = '';
     }
@@ -93,34 +126,39 @@ export function DataSection() {
     markBackedUp();
     setLastBackup(readLastBackup());
     setPreview(null);
-    toast({ title: 'Backup restored', emoji: '🌱', description: `${plural(preview.profiles.length, 'profile')} imported.`, tone: 'success' });
+    toast({
+      title: c.restoredTitle,
+      emoji: '🌱',
+      description: c.restoredHint(preview.profiles.length),
+      tone: 'success',
+    });
   };
 
   const wipe = () => {
     setWipeOpen(false);
     resetEverything();
-    toast({ title: 'All data cleared', description: 'A fresh start — let’s set things up again.' });
+    toast({ title: c.clearedTitle, description: c.clearedHint });
   };
 
   return (
-    <Section id="data" title="Your data" subtitle="It’s yours. Export it, back it up, or start over any time." icon={Database}>
-      <ActionRow title="Export a backup" description={`A full JSON backup of every profile (minus API keys), or CSV files for spreadsheets. ${lastBackupLine}`}>
+    <Section id="data" title={c.title} subtitle={c.subtitle} icon={Database}>
+      <ActionRow title={c.exportTitle} description={c.exportDescription(lastBackupLine)}>
         <Button variant="secondary" onClick={onExportJSON}>
-          <FileJson aria-hidden /> Export JSON
+          <FileJson aria-hidden /> {c.exportJSON}
         </Button>
         <Button variant="secondary" onClick={onExportCSV}>
-          <FileSpreadsheet aria-hidden /> Export CSV
+          <FileSpreadsheet aria-hidden /> {c.exportCSV}
         </Button>
       </ActionRow>
       <Divider />
       <div className="space-y-2">
-        <ActionRow title="Import a backup" description="Restore from a Sprig JSON backup. You’ll see a preview before anything changes.">
+        <ActionRow title={c.importTitle} description={c.importDescription}>
           <Button variant="secondary" onClick={() => fileRef.current?.click()}>
-            <Upload aria-hidden /> Import JSON
+            <Upload aria-hidden /> {c.importJSON}
           </Button>
         </ActionRow>
         <label className="sr-only" htmlFor="sprig-import-file">
-          Choose a Sprig backup file
+          {c.chooseFile}
         </label>
         <input
           ref={fileRef}
@@ -132,36 +170,42 @@ export function DataSection() {
           onChange={(e) => void onFile(e.target.files?.[0])}
         />
         {importError && (
-          <p role="alert" className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2 text-sm text-danger-strong">
+          <p
+            role="alert"
+            className="flex items-start gap-2 rounded-md bg-danger-soft px-3 py-2 text-sm text-danger-strong"
+          >
             <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
             {importError}
           </p>
         )}
       </div>
       <Divider />
-      <ActionRow title="Calendar & print" description="Add habit reminders to Google, Apple or Outlook calendar, or print a paper tracker.">
+      <ActionRow title={c.calendarTitle} description={c.calendarDescription}>
         <Button variant="secondary" onClick={onExportICS}>
-          <CalendarPlus aria-hidden /> Export calendar (.ics)
+          <CalendarPlus aria-hidden /> {c.exportICS}
         </Button>
         <Button variant="secondary" asChild>
           <Link to="/print">
-            <Printer aria-hidden /> Print monthly tracker
+            <Printer aria-hidden /> {c.print}
           </Link>
         </Button>
       </ActionRow>
       <Divider />
-      <ActionRow title="Reset demo data" description="Replace this profile with 90 days of realistic sample history. Great for exploring.">
+      <ActionRow title={c.demoTitle} description={c.demoDescription}>
         <Button variant="secondary" onClick={() => setDemoOpen(true)}>
-          <RotateCcw aria-hidden /> Reset demo data
+          <RotateCcw aria-hidden /> {c.demoButton}
         </Button>
       </ActionRow>
       <div className="rounded-lg border border-danger/30 bg-danger-soft/40 p-4">
-        <ActionRow title="Clear everything" description="Permanently delete all profiles, habits and history from this device.">
-          <Button variant="danger" onClick={() => {
+        <ActionRow title={c.clearTitle} description={c.clearDescription}>
+          <Button
+            variant="danger"
+            onClick={() => {
               setWipeText('');
               setWipeOpen(true);
-            }}>
-            <Trash2 aria-hidden /> Clear everything
+            }}
+          >
+            <Trash2 aria-hidden /> {c.clearButton}
           </Button>
         </ActionRow>
       </div>
@@ -169,17 +213,22 @@ export function DataSection() {
       <ConfirmDialog
         open={demoOpen}
         onOpenChange={setDemoOpen}
-        title="Reset to demo data?"
-        description={`This replaces ${data.profile.name || 'this profile'}’s habits and history with fresh demo data. Your settings are kept. Export a backup first if you want to keep your current data.`}
-        confirmLabel="Load demo data"
+        title={c.demoConfirmTitle}
+        description={c.demoConfirmDescription(data.profile.name || c.thisProfile)}
+        confirmLabel={c.demoConfirm}
         onConfirm={() => {
           loadDemo(data.profile.name || undefined);
-          toast({ title: 'Demo data loaded', emoji: '✨', description: '90 days of history — explore away!', tone: 'success' });
+          toast({
+            title: c.demoLoadedTitle,
+            emoji: '✨',
+            description: c.demoLoadedHint,
+            tone: 'success',
+          });
         }}
       />
 
       <Dialog open={wipeOpen} onOpenChange={setWipeOpen}>
-        <DialogContent title="Clear everything?" description="This permanently deletes every profile, habit, check-in and journal entry on this device. It can’t be undone." size="sm">
+        <DialogContent title={c.wipeTitle} description={c.wipeDescription} size="sm">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -187,15 +236,31 @@ export function DataSection() {
             }}
             className="space-y-4"
           >
-            <Field label={<>Type <strong className="font-mono">DELETE</strong> to confirm</>}>
-              {(p) => <Input {...p} value={wipeText} onChange={(e) => setWipeText(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />}
+            <Field
+              label={
+                <>
+                  {c.wipeTypePrefix} <strong className="font-mono">{c.wipeWord}</strong>{' '}
+                  {c.wipeTypeSuffix}
+                </>
+              }
+            >
+              {(p) => (
+                <Input
+                  {...p}
+                  value={wipeText}
+                  onChange={(e) => setWipeText(e.target.value)}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                />
+              )}
             </Field>
             <div className="flex justify-end gap-2">
               <DialogClose asChild>
-                <Button variant="secondary">Cancel</Button>
+                <Button variant="secondary">{c.cancel}</Button>
               </DialogClose>
               <Button type="submit" variant="danger" disabled={wipeText !== 'DELETE'}>
-                Delete everything
+                {c.wipeConfirm}
               </Button>
             </div>
           </form>
@@ -203,28 +268,42 @@ export function DataSection() {
       </Dialog>
 
       <Dialog open={!!preview} onOpenChange={(o) => !o && setPreview(null)}>
-        <DialogContent title="Import this backup?" description={preview?.exportedAt ? `Exported ${new Date(preview.exportedAt).toLocaleString()}` : 'Sprig backup'}>
+        <DialogContent
+          title={c.importDialogTitle}
+          description={
+            preview?.exportedAt
+              ? c.exportedAt(new Date(preview.exportedAt).toLocaleString())
+              : c.sprigBackup
+          }
+        >
           {preview && (
             <div className="space-y-4">
-              <ul className="divide-y divide-border rounded-lg border border-border" aria-label="Profiles in this backup">
+              <ul
+                className="divide-y divide-border rounded-lg border border-border"
+                aria-label={c.profilesInBackup}
+              >
                 {preview.profiles.map((p, i) => (
-                  <li key={i} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+                  <li
+                    key={i}
+                    className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm"
+                  >
                     <span className="font-semibold">{p.name}</span>
                     <span className="text-fg-muted">
-                      {plural(p.habits, 'habit')} · {plural(p.checkIns, 'check-in')} · {plural(p.journal, 'journal entry', 'journal entries')}
+                      {c.habits(p.habits)} · {c.checkIns(p.checkIns)} ·{' '}
+                      {c.journalEntries(p.journal)}
                     </span>
                   </li>
                 ))}
               </ul>
               <p className="flex items-start gap-2 rounded-md bg-warning-soft px-3 py-2 text-sm text-warning-strong">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
-                Importing replaces all of your current data on this device. Export a backup first if you want to keep it.
+                {c.importWarning}
               </p>
               <div className="flex justify-end gap-2">
                 <DialogClose asChild>
-                  <Button variant="secondary">Cancel</Button>
+                  <Button variant="secondary">{c.cancel}</Button>
                 </DialogClose>
-                <Button onClick={confirmImport}>Replace & import</Button>
+                <Button onClick={confirmImport}>{c.replaceImport}</Button>
               </div>
             </div>
           )}
