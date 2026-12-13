@@ -142,7 +142,7 @@ export default function HabitDetailPage() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="flex items-center gap-4 p-5 sm:col-span-2 xl:col-span-1">
+        <Card className="flex items-center gap-4 p-5">
           <div className="relative grid size-20 shrink-0 place-items-center rounded-full" style={{ background: `${c.fg}1f` }}>
             <Flame className="size-10" style={{ color: c.fg }} aria-hidden />
             <span className="absolute -bottom-1 rounded-full bg-surface px-2 text-sm font-bold shadow-card tabular-nums">{stats.streak.current}</span>
@@ -153,7 +153,7 @@ export default function HabitDetailPage() {
             <p className="text-xs text-fg-muted">Best: {stats.streak.best} {stats.streak.unit}s</p>
           </div>
         </Card>
-        <Card className="grid grid-cols-4 gap-2 p-5 sm:col-span-2 xl:col-span-2">
+        <Card className="grid grid-cols-4 gap-2 p-5 sm:order-last sm:col-span-2 xl:order-none">
           {stats.rates.map((r) => (
             <div key={r.n} className="text-center">
               <p className="font-display text-2xl font-bold">{r.rate}%</p>
@@ -162,7 +162,7 @@ export default function HabitDetailPage() {
             </div>
           ))}
         </Card>
-        <Card className="p-5 sm:col-span-2 xl:col-span-1">
+        <Card className="p-5">
           <p className="text-sm text-fg-muted">{measurable ? 'Average per day (30d)' : 'Best day of the week'}</p>
           <p className="mt-1 font-display text-2xl font-bold">
             {measurable ? `${stats.avg} ${habit.type === 'duration' ? 'min' : habit.unit}` : stats.best ? DAY_LONG[stats.best.day] : '—'}
@@ -176,7 +176,7 @@ export default function HabitDetailPage() {
         <div className="p-5"><YearHeatmap habits={data.habits} checkIns={data.checkIns} today={today} weekStart={ws} habit={habit} /></div>
       </Card>
 
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader title="Trend" subtitle="Weekly completion over the last 12 weeks" />
           <figure className="h-[220px] px-2 pb-3 pt-4" aria-label={`Weekly completion trend: ${stats.trend.map((t) => `${t.label} ${t.rate}%`).join(', ')}`}>
