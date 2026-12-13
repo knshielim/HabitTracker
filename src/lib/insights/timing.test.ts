@@ -2,6 +2,7 @@ import { generateDemoData } from '@/data/demo';
 import { ci, makeHabit, mapOf } from '@/test/factories';
 import { addDays, fromKey } from '../date';
 import { emptyProfileData } from '../defaults';
+import { askCoach, detectIntent } from './coach';
 import { generateInsights } from './engine';
 import { loggedSlot, slotForHour, timingSuggestion } from './timing';
 
@@ -75,5 +76,27 @@ describe('timing insight rule', () => {
     const data = generateDemoData(TODAY);
     const card = generateInsights({ data, today: TODAY }).find((i) => i.rule === 'timing');
     expect(card?.habitId).toBe('demo-spanish');
+  });
+});
+
+describe('coach timing intent', () => {
+  it('detects time-of-day questions without stealing skip questions', () => {
+    expect(detectIntent('When do I usually do exercise?')).toBe('timing');
+    expect(detectIntent('am I a morning person?')).toBe('timing');
+    expect(detectIntent('when do I usually skip exercise?')).toBe('skip-pattern');
+  });
+
+  it('answers for one habit and points out a better slot', () => {
+    const data = { ...emptyProfileData(), habits: [makeHabit({ timeOfDay: 'morning', name: 'Stretch' })], checkIns: mapOf(...days(10).map((d) => ci('h1', d, { createdAt: at(d, 21) }))) };
+    const r = askCoach('what time do I do stretch?', data, TODAY);
+    expect(r.intent).toBe('timing');
+    expect(r.habitId).toBe('h1');
+    expect(r.text).toMatch(/\*\*evening\*\* 100%/);
+    expect(r.text).toMatch(/set for the morning/);
+  });
+
+  it('is honest when there is too little same-day data', () => {
+    const data = { ...emptyProfileData(), habits: [makeHabit({ timeOfDay: 'morning' })], checkIns: {} };
+    expect(askCoach('am I a night owl?', data, TODAY).text).toMatch(/don't have enough/);
   });
 });
