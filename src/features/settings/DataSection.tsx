@@ -52,12 +52,13 @@ function ActionRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="min-w-0">
+    // Wraps instead of squeezing: once the label would drop below ~16rem, the buttons move underneath.
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      <div className="min-w-[min(100%,16rem)] flex-1">
         <p className="text-sm font-medium text-fg">{title}</p>
         <p className="mt-0.5 text-xs text-fg-muted">{description}</p>
       </div>
-      <div className="flex shrink-0 flex-wrap gap-2">{children}</div>
+      <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );
 }
