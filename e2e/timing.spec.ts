@@ -41,3 +41,11 @@ test('the coach recaps everything and its input stays clear of toasts', async ({
     expect(r.y + r.height <= box.y || r.y >= box.y + box.height || r.x + r.width <= box.x || r.x >= box.x + box.width).toBe(true);
   }
 });
+
+test('the habit page names the habit it is most often done with', async ({ page }) => {
+  await page.goto('./?e2e=1#/habits/demo-meditate');
+  await expect(page.getByText('Often done with')).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: /Journal/ }).click();
+  await expect(page).toHaveURL(/#\/habits\/demo-journal$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Journal' })).toBeVisible();
+});

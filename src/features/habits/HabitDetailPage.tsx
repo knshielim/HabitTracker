@@ -24,6 +24,7 @@ import { computeStreak } from '@/lib/habits/streaks';
 import { tuningSuggestion } from '@/lib/habits/tuning';
 import { endHabitRestSlots, habitRestRun } from '@/lib/habits/breaks';
 import { undoToast } from '@/lib/toast';
+import { bestPartner } from '@/lib/insights/pairs';
 import { MOODS } from './MoodPicker';
 import { LoggedTimeSplit, loggedTimeSummary } from './LoggedTimeSplit';
 import { HabitMenu } from './HabitMenu';
@@ -71,8 +72,8 @@ export default function HabitDetailPage() {
       return { label: formatDate(s), ...r };
     });
     const notes = Object.values(m).filter((c) => c.habitId === habit.id && (c.note || c.mood)).sort((a, b) => (a.date < b.date ? 1 : -1));
-    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, moodSummary: summariseMoods(notes.filter((x) => x.mood).map((x) => x.mood!)), tinyDays: Object.values(m).filter((x) => x.habitId === habit.id && x.tiny && x.completed).length, tuning: tuningSuggestion(habit, m, today), rest: habitRestRun(habit, m, today), logged: habit.type === 'quit' ? null : loggedTimeSummary(habit, m, today, roll) };
-  }, [habit, data.checkIns, today, ws, roll]);
+    return { streak: computeStreak(habit, m, today, ws), rates, wd, best, trend, avg: averageValue(habit, m, addDays(today, -29), today), notes, moodSummary: summariseMoods(notes.filter((x) => x.mood).map((x) => x.mood!)), tinyDays: Object.values(m).filter((x) => x.habitId === habit.id && x.tiny && x.completed).length, tuning: tuningSuggestion(habit, m, today), rest: habitRestRun(habit, m, today), logged: habit.type === 'quit' ? null : loggedTimeSummary(habit, m, today, roll), partner: habit.status === 'active' && habit.type !== 'quit' ? bestPartner(habit, data.habits, m, today) : null };
+  }, [habit, data.habits, data.checkIns, today, ws, roll]);
 
   if (!habit || !stats) {
     return <Card><EmptyState illustration={<SearchIllustration />} title={t.empty.habitMissingTitle} body={t.empty.habitMissingBody} action={<Button onClick={() => nav('/habits')}>Back to habits</Button>} /></Card>;
@@ -109,6 +110,14 @@ export default function HabitDetailPage() {
                 <span aria-hidden>🌱 </span>
                 <span className="font-medium text-fg">Tiny version:</span> {habit.tinyVersion ?? 'any small step'}
                 {stats.tinyDays > 0 && ` · saved the day ${stats.tinyDays} ${stats.tinyDays === 1 ? 'time' : 'times'}`}
+              </p>
+            )}
+            {stats.partner && (
+              <p className="mt-1 text-sm text-fg-muted">
+                <span aria-hidden>🔗 </span>
+                <span className="font-medium text-fg">{t.pairs.label}</span>{' '}
+                <Link to={`/habits/${stats.partner.b.id}`} className="font-medium text-primary-strong underline decoration-dotted underline-offset-2 hover:decoration-solid">{stats.partner.b.emoji} {stats.partner.b.name}</Link>
+                {' · '}{t.pairs.together(stats.partner.together, habit.name)}
               </p>
             )}
             {habit.why && <p className="mt-3 max-w-2xl border-l-2 pl-3 text-sm italic text-fg-muted" style={{ borderColor: c.fg }}>“{habit.why}”</p>}
