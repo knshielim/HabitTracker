@@ -8,6 +8,9 @@ import { useHabitActions } from '@/hooks/useHabitActions';
 import { habitColorVars } from '@/lib/colors';
 import { getCheckIn, isSuccess, periodCount, progressLabel, isPeriodic } from '@/lib/habits/schedule';
 import { computeStreak, missedYesterday } from '@/lib/habits/streaks';
+import { habitRestRun } from '@/lib/habits/breaks';
+import { formatDate } from '@/lib/date';
+import { t } from '@/lib/i18n/en';
 import type { CheckInMap, DateKey, Habit } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useFocus } from '@/features/focus/focusStore';
@@ -36,6 +39,9 @@ export const HabitCheckRow = memo(function HabitCheckRow({ habit, date, today, c
   const partial = measurable && ci && !done ? ci.value / (habit.target ?? 1) : 0;
   let sub = progressLabel(habit, ci);
   if (isPeriodic(habit) && !ci?.skipped) sub = `${sub} · ${periodCount(habit, checkIns, date, weekStart)}/${habit.schedule.n} this ${habit.schedule.kind === 'timesPerMonth' ? 'month' : 'week'}`;
+  // A multi-day rest for just this habit reads better as "Resting until Dec 20" than a bare "Rest day".
+  const rest = ci?.skipped ? habitRestRun(habit, checkIns, date) : null;
+  if (rest && rest.days > 1) sub = `🌴 ${t.habitsPage.restingUntil(formatDate(rest.to, { month: 'short', day: 'numeric' }))}`;
   const step = habit.step ?? (habit.type === 'duration' ? 5 : 1);
 
   return (
