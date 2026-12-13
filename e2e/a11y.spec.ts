@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/habits', '/habits/demo-read', '/calendar', '/insights', '/achievements', '/challenges', '/journal', '/settings', '/design'];
+const PAGES = ['/', '/habits', '/habits/demo-read', '/habits/demo-meditate', '/calendar', '/insights', '/achievements', '/challenges', '/journal', '/settings', '/design'];
 
 for (const scheme of ['light', 'dark'] as const) {
   test(`no serious axe violations (${scheme})`, async ({ page }) => {

@@ -593,6 +593,10 @@ export const en = {
     complete: (name: string) => `Complete ${name}`,
     done: (name: string) => `${name} ✓`,
   },
+  pairs: {
+    label: 'Often done with',
+    together: (pct: number, name: string) => `also done on ${pct}% of your ${name} days`,
+  },
   loggedTime: {
     title: 'When you check it off',
     subtitle: (n: number) => `${n} same-day check-in${n === 1 ? '' : 's'} in the last 4 weeks`,
