@@ -4,6 +4,7 @@ import { Card, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/EmptyState';
 import { PlantIllustration } from '@/components/Illustrations';
+import { Hills } from '@/components/Doodles';
 import { HabitCheckRow } from '@/features/habits/HabitCheckRow';
 import { useHabitActions } from '@/hooks/useHabitActions';
 import { addDays, friendlyDay } from '@/lib/date';
@@ -75,7 +76,7 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
   const doneCount = habits.filter((h) => isSuccess(h, getCheckIn(data.checkIns, h.id, date))).length;
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex h-full flex-col">
       <CardHeader
         title={date === today ? t.cards.today : t.cards.todayOn(friendlyDay(date, today))}
         subtitle={habits.length ? t.cards.doneOf(doneCount, habits.length) : undefined}
@@ -112,7 +113,7 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
           })}
         </div>
       )}
-      <div className="flex-1 px-3 pb-2 pt-2">
+      <div className="flex flex-1 flex-col px-3 pb-2 pt-2">
         {habits.length === 0 ? (
           <EmptyState compact illustration={<PlantIllustration />} title={data.habits.length ? t.empty.todayTitle : t.empty.habitsTitle} body={data.habits.length ? t.empty.todayBody : t.empty.habitsBody} action={<Button size="sm" onClick={() => openEditor()}><Plus /> {t.actions.addHabit}</Button>} />
         ) : (
@@ -129,20 +130,22 @@ export function TodayCard({ data, date, today }: { data: ProfileData; date: Date
             ))}
           </ul>
         )}
+        {/* When the card stretches beside Weekly + Streaks (xl), a strip of garden grounds the spare space. */}
+        {habits.length > 0 && <Hills fade className="-mx-3 -mb-2 mt-auto hidden h-14 w-[calc(100%+1.5rem)] xl:block 2xl:hidden" />}
       </div>
       {readOnly && <p className="px-5 pb-2 text-xs text-fg-muted">{t.cards.outsideBackfill}</p>}
       {habits.length > 0 && (
-        <div className="flex items-center justify-between border-t border-border px-5 py-3">
-          <button onClick={() => openEditor()} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+        <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-3">
+          <button onClick={() => openEditor()} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-primary hover:underline">
             <Plus className="size-4" /> {t.actions.addHabit}
           </button>
           {!readOnly && (
             // Keyboard users only need to discover this once; hidden where there's usually no keyboard.
-            <span className="hidden text-[11px] text-fg-subtle [@media(hover:hover)_and_(pointer:fine)]:lg:inline">
+            <span className="hidden min-w-0 text-center text-[11px] text-fg-subtle [@media(hover:hover)_and_(pointer:fine)]:lg:inline">
               {t.cards.numberKeys(Math.min(habits.length, 9))}
             </span>
           )}
-          <button onClick={() => useUI.getState().set({ coach: true })} className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted hover:text-primary">
+          <button onClick={() => useUI.getState().set({ coach: true })} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-fg-muted hover:text-primary">
             <Sparkles className="size-3.5" /> {t.cards.askCoach}
           </button>
         </div>

@@ -20,9 +20,9 @@ export function StreaksCard({ data, today }: { data: ProfileData; today: DateKey
   );
   const max = Math.max(7, ...rows.map((r) => Math.max(r.s.current, r.s.best)));
   return (
-    <Card className="flex flex-col">
+    <Card className="flex h-full flex-col">
       <CardHeader title={t.cards.streaks} action={<Link to="/habits" className="text-sm font-semibold text-primary hover:underline">{t.cards.viewAll}</Link>} />
-      <ul className="flex-1 space-y-4 p-5">
+      <ul className="flex flex-1 flex-col gap-4 p-5 2xl:justify-evenly">
         {rows.length === 0 && <li className="py-8 text-center text-sm text-fg-muted">Streaks appear after your first check-in 🔥</li>}
         {rows.map(({ h, s }) => (
           <li key={h.id}>
