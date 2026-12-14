@@ -69,6 +69,6 @@ All commits are authored as `knshielim <keishanalanishielim@gmail.com>`.
 
 ## Stats
 - **Commits:** the history on `main` has 69 commits after the earlier runs' branches were consolidated. Runs 10 and 11 added about 45 more, run 12 about 15 and run 13 about 12 (119 on this branch in total). All are Conventional Commits authored as knshielim.
-- **Tests:** 311 unit/component tests (Vitest + Testing Library), plus 9 Playwright spec files on 2 devices: 33 runs, 1 skipped on mobile by design. They cover smoke, axe in light and dark, no horizontal overflow, welcome back, backup nudge, app badge, rest one habit, number keys, and (new in run 12) the time-of-day split, "often done with", and the coach recap with toasts kept off its input; run 13 added *Make it a routine* with Undo and toasts clear of the Calendar day panel.
+- **Tests:** 311 unit/component tests (Vitest + Testing Library), plus 9 Playwright spec files on 2 devices: 37 runs, 1 skipped on mobile by design. They cover smoke, axe in light and dark, no horizontal overflow, welcome back, backup nudge, app badge, rest one habit, number keys, and (new in run 12) the time-of-day split, "often done with", and the coach recap with toasts kept off its input; run 13 added *Make it a routine* with Undo and toasts clear of the Calendar day panel.
 - **Coverage (src/lib + store):** 92.8% statements, 89.3% branches
 - **Lighthouse (production build, run 13):** Performance 91 (91–93 between runs) · Accessibility 100 · Best Practices 100 · SEO 100
