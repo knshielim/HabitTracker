@@ -2,6 +2,18 @@
 
 All notable changes to Sprig. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.11.0] — 2026-12-14
+### Added
+- **Make it a routine:** next to *Often done with* on the habit page, one tap bundles the habit and its usual partner into a routine (named after both, at the habit's time of day) with Undo. If they already share a routine, the line links to it instead.
+
+### Changed
+- Overview at 1280px and 1600px+: the cards in each row line up. Charts grow into the extra height, the streak list spreads out, and Today's Habits is grounded with a strip of garden hills when it stretches. The card footer no longer wraps "Add habit" onto two lines.
+- Toasts step aside for every side sheet (the Calendar day panel as well as the coach).
+
+### Fixed
+- Tapping *Undo* on a toast while the Calendar day panel was open closed the panel.
+- Demo data: Meditate and Journal now stay linked on every weekday. Before, *Often done with* disappeared on some days because the demo is generated relative to today.
+
 ## [1.10.0] — 2026-12-13
 ### Added
 - **When you check it off:** the habit page shows a small 🌅/☀️/🌙 bar of when the habit actually gets checked off (same-day check-ins over the last four weeks). The note under it says whether that matches the planned time of day.

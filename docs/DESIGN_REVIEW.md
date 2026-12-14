@@ -126,3 +126,11 @@ Shot at 390×844 with a tiny version logged today.
 - **Habit detail:** the By weekday chart highlighted Tuesday while the tile above said Monday. The highlight colours weren't rotated with the bars. Fixed, and the page gains two small sections: *When you check it off* and *Often done with*.
 - *Checked and left as is:* the coach's quick-reply chips wrap to two lines at 360px without crowding the input; Settings on a phone was already stacked.
 
+
+## Round 13 (run 13): Overview at 1280px and 1680px, Journal/Calendar/editor at 1024px, the day panel on a phone
+
+- **Overview at 1680px:** Today's Habits (six rows plus routine chips) ran about 200px taller than Weekly Progress and Habit Streaks beside it, leaving a blank band across two thirds of the page before Monthly Progress. Weekly and Streaks now stretch to the row: the stem chart grows into the space and the streak rows spread out evenly.
+- **Overview at 1280px:** the reverse problem. Today's Habits spans two rows beside Weekly + Streaks and was the shorter column, and Monthly Progress was shorter than Achievements next to it. Every card now fills its row. The Monthly chart grows, and Today's Habits gets a strip of the garden hills along its bottom edge, so the spare space looks like ground and not a gap.
+- **Today's Habits footer:** at 1680px "Add habit" and "Ask coach" each broke onto two lines around the number-key tip. Both are now `nowrap`, and the tip wraps between them instead.
+- **Calendar day panel on a phone:** the undo toast for a check-off sat on the mood row and note box, and tapping *Undo* counted as a click outside the dialog, which closed the panel. Toasts now step aside for any side sheet (top on phones, left of the sheet on desktop), and tapping a toast no longer dismisses the dialog under it. The E2E test checks both.
+- *Checked and left as is:* the Journal at 1024px keeps its weekly-review cards three across without crowding. The habit editor at 1024px fits the live preview beside the form. The Calendar in dark mode keeps clear rings and AA day numbers.

@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-0382ek` (run 13), fast-forwarded from run 12's
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 290+ unit/component tests, 93% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 26 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 28 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,8 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 28 (run 13): design review round 13 (Overview card rows line up at 1280px and 1680px, footer no longer wraps, Journal/editor/Calendar at 1024px fine); screenshots refreshed; v1.11.0; docs and report updated. Full check (296 tests, coverage 92.8%) and E2E (33 runs) green.
+- Pass 27 (run 13): **Make it a routine** from *Often done with* (`sharedRoutine`/`pairRoutineDraft` in `pairs.ts`, Undo, link when already bundled; unit + E2E); toasts step aside for every right-side sheet and a toast tap no longer closes the dialog under it (E2E on the Calendar day panel); demo Meditate↔Journal coupling so the pair holds on every weekday (found when the E2E failed after midnight; unit test sweeps 14 dates).
 - Pass 26 (run 12): new feature **Often done with** (`src/lib/insights/pairs.ts`, shared with the habit-pair rule; link to the partner habit; unit + E2E tests); coach **"How am I doing?"** recap; Lighthouse 92/100/100/100; screenshots refreshed; v1.10.0. Full check (293 tests, coverage 93.0%) and E2E green.
 - Pass 25 (run 12): **When you check it off** on the habit page (🌅/☀️/🌙 split from `slotCounts`, unit + E2E tests); fixed the By weekday best-day highlight landing a day late; design review round 12 (Challenges tiles and Settings data rows at 1024px; toasts no longer cover the coach input, with an E2E overlap guard); axe caught a 0% label at opacity-50, fixed.
 - Pass 24 (run 11): design review round 11 (Insights + Habit detail at 1024px, Achievements at 360px: short weekday, stacked time-of-day ticks, wide Connections, paired stat cards, two-column badges); screenshots refreshed; v1.9.0. Full check (278 tests, coverage 92.9%) and E2E (23 runs) green.
@@ -72,8 +74,8 @@ WILD
 - Pass 1: fixed demo data realism, heatmap fit/scroll, logomark gradient clash on mobile, clipped chart axes, donut legend overflow, truncated habit names, reduced-motion charts, AA tweak for success-strong.
 
 ## Next up (for the next run)
-1. Keisha: merge PR #3 (`claude/determined-wright-pat5w5`) into `main`, close PRs #1 and #2, and enable Pages (see OVERNIGHT_REPORT.md)
-2. Entry bundle: load demo data on demand (`loadDemo` async). Low priority, about 4 KB gzipped
-3. Design review round 13: Journal and Calendar at 1024px; the habit editor at 1024px; Overview at 1600px+
-4. "Often done with": offer a one-tap "Make a routine" with the partner habit (the routines tab already supports bundles)
-5. The coach toast fix only covers the coach sheet; check the Calendar day panel (also a sheet) for the same toast overlap on phones
+1. Keisha: merge PR #4 (`claude/determined-wright-0382ek`) into `main`, close PRs #1–#3, and enable Pages (see OVERNIGHT_REPORT.md)
+2. Design review round 14: Insights and Achievements at 1280px (same row-alignment check as the Overview got in round 13); Settings and Challenges on a 360px phone in dark mode
+3. Look for other date-dependent demo features (insight rules, coach answers) the way *Often done with* was: sweep `generateDemoData` over 14 dates in a unit test
+4. Routines tab: show which habits in a routine are "often done with" each other, or suggest adding the partner to an existing routine
+5. Lighthouse re-measure after the run-13 changes (last: 92/100/100/100)
