@@ -6,6 +6,7 @@ All notable changes to Sprig. Format based on [Keep a Changelog](https://keepach
 ### Added
 - **Make it a routine:** next to *Often done with* on the habit page, one tap bundles the habit and its usual partner into a routine (named after both, at the habit's time of day) with Undo. If they already share a routine, the line links to it instead.
 
+- The coach answers **"What did I do yesterday?"** (what you checked off, or a kind word if it was quiet) and **"Which day am I most productive?"** (your power day over 12 weeks, and the trickiest one).
 - The coach understands more everyday phrasings: "show my progress", "how consistent am I?", "what am I bad at?", "I need motivation", "which habit is at risk?", "how is my week going?" and "list my habits".
 
 ### Changed
