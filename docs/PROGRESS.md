@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-0382ek` (run 13), fast-forwarded from run 12's
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 290+ unit/component tests, 93% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 31 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 32 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,7 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 32 (run 13): coach answers *yesterday* and *best day* (new intents, help text, unit tests, demo-sweep questions; 311 tests).
 - Pass 31 (run 13): coach phrasing sweep: 40 natural questions, 27 fell to *unknown*; mapped the common ones onto existing answers (progress/consistency → recap, bad at/weak spots → worst habit, motivation/at risk → nudges, my week → this week), with test cases (308 tests).
 - Pass 30 (run 13): demo sweep for coach answers found the coach misreading two of its own chips (*Any suggestions?*, *Which achievements are close?*); fixed the plural patterns and added a test that feeds every offered chip back to the coach (299 tests).
 - Pass 29 (run 13): design review round 14 (Achievements timeline sticky at xl; Insights at 1280px, Settings and Challenges at 360px dark checked) and a 14-date demo sweep test for the tour's insight rules (297 tests).
@@ -79,6 +80,6 @@ WILD
 ## Next up (for the next run)
 1. Keisha: merge PR #4 (`claude/determined-wright-0382ek`) into `main`, close PRs #1–#3, and enable Pages (see OVERNIGHT_REPORT.md)
 2. Design review round 15: Habits grid view and the Journal search at 1600px+; the onboarding wizard at 1280px in dark mode
-3. Coach: questions about *yesterday* and *most productive day* still fall back to the generic answer; they need small new answers (yesterday's check-ins; best weekday overall from `weekdays`)
+3. E2E: a coach test that taps each opening chip and checks none answers "I'm not sure"
 4. Routines tab: show which habits in a routine are "often done with" each other, or suggest adding the partner to an existing routine
 5. Lighthouse: run 13 measured 91/100/100/100; re-measure after any bundle change
