@@ -81,3 +81,15 @@ test('toasts on the calendar day panel stay clear of it, and Undo keeps it open'
   await undo.click();
   await expect(panel).toBeVisible();
 });
+
+test('every opening chip in the coach gets a real answer', async ({ page }) => {
+  for (const chip of ["What's my best habit?", 'How did I do last week?', 'When do I usually skip?', 'Any suggestions?']) {
+    await page.goto('./?e2e=1#/');
+    await page.keyboard.press('c');
+    await page.getByRole('button', { name: chip, exact: true }).click();
+    await expect(page.getByText(chip, { exact: true }).last()).toBeVisible();
+    await page.waitForTimeout(600);
+    await expect(page.getByText(/I'm not sure about that one/)).toHaveCount(0);
+    await page.keyboard.press('Escape');
+  }
+});
