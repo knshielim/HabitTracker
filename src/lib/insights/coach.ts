@@ -43,9 +43,9 @@ const PATTERNS: [CoachIntent, RegExp][] = [
   ['today', /\b(today|tonight|left to do|remaining|(habits? (are )?|what'?s |what is |anything |are )left|still to do|to do now)\b/],
   ['streak', /\b(streak|in a row|chain)\b/],
   ['mood', /\b(mood|feel|feeling|happy|happier)\b/],
-  ['suggest', /\b(suggest|recommend|advice|tip|improve|should i|new habit|what next|insight)\b/],
+  ['suggest', /\b(suggest\w*|recommend\w*|advice|tips?|improve|should i|new habit|what next|insights?)\b/],
   ['level', /\b(level|xp|points|experience)\b/],
-  ['achievements', /\b(achievement|badge|unlock|trophy|trophies)\b/],
+  ['achievements', /\b(achievements?|badges?|unlock\w*|troph(y|ies))\b/],
   ['overview', /\b(summary|summari[sz]e|overview|recap|overall|big picture|how am i doing|how'?m i doing|how'?s it going|how are things|status|everything)\b/],
   ['greeting', /^(hi|hey|hello|yo|good (morning|afternoon|evening))\b/],
 ];

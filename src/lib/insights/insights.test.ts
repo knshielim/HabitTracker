@@ -151,6 +151,14 @@ describe('coach', () => {
     expect(r.text).toMatch(/This week:/);
     expect(r.text).toMatch(/in a row/);
   });
+  it('understands every follow-up chip it offers', () => {
+    const chips = new Set<string>(["What's my best habit?", 'How did I do last week?', 'When do I usually skip?', 'Any suggestions?']);
+    const seeds = ['hi', 'help', 'best habit', 'worst habit', 'last week', 'this week', 'month', 'today', 'streak', 'mood', 'suggest', 'level', 'badges', 'summary', 'skip', 'tired', 'vacation', 'fell off', 'backup', 'what time do I read', 'qwerty', 'thanks'];
+    for (const q of seeds) for (const f of askCoach(q, data, TODAY).followUps) chips.add(f);
+    for (const chip of chips) expect(detectIntent(chip), chip).not.toBe('unknown');
+    expect(detectIntent('any recommendations?')).toBe('suggest');
+    expect(detectIntent('which achievements are close?')).toBe('achievements');
+  });
   it('names the weekday for skip patterns', () => {
     expect(askCoach('when do I skip exercise', data, TODAY).text).toMatch(/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day/);
   });
