@@ -6,6 +6,8 @@ All notable changes to Sprig. Format based on [Keep a Changelog](https://keepach
 ### Added
 - **Make it a routine:** next to *Often done with* on the habit page, one tap bundles the habit and its usual partner into a routine (named after both, at the habit's time of day) with Undo. If they already share a routine, the line links to it instead.
 
+- The coach understands more everyday phrasings: "show my progress", "how consistent am I?", "what am I bad at?", "I need motivation", "which habit is at risk?", "how is my week going?" and "list my habits".
+
 ### Changed
 - Achievements at 1280px+: the *Recently unlocked* timeline stays beside the badge gallery as you scroll.
 - Overview at 1280px and 1600px+: the cards in each row line up. Charts grow into the extra height, the streak list spreads out, and Today's Habits is grounded with a strip of garden hills when it stretches. The card footer no longer wraps "Add habit" onto two lines.
