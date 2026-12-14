@@ -2,7 +2,7 @@ import { addDays, formatDate, startOfMonthKey, startOfWeekKey, weekdayNames } fr
 import { buildContext } from '../gamification/context';
 import { evaluateAchievements, nextAchievements } from '../gamification/achievements';
 import { computeXp, levelFromXp, levelTitle } from '../gamification/xp';
-import { dayRatio, habitRatio, habitWeekdayRates, rangeRatio, globalStreak, averageValue } from '../habits/stats';
+import { dayRatio, habitRatio, habitWeekdayRates, rangeRatio, globalStreak, averageValue, weekdayRates } from '../habits/stats';
 import { currentBreak, habitRestRun } from '../habits/breaks';
 import { awayStretch, restartHabit } from '../habits/comeback';
 import { getCheckIn, isDue, isSuccess } from '../habits/schedule';
@@ -15,7 +15,7 @@ import { slotCounts, timingSuggestion, TIMING_MIN_SAMPLES } from './timing';
 
 export type CoachIntent =
   | 'greeting' | 'help' | 'best-habit' | 'worst-habit' | 'last-week' | 'this-week' | 'today' | 'month'
-  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'comeback' | 'backup' | 'timing' | 'overview' | 'thanks' | 'unknown';
+  | 'streak' | 'skip-pattern' | 'mood' | 'suggest' | 'level' | 'achievements' | 'habit-summary' | 'break' | 'tiny' | 'comeback' | 'backup' | 'timing' | 'overview' | 'yesterday' | 'best-day' | 'thanks' | 'unknown';
 
 export interface CoachReply {
   intent: CoachIntent;
@@ -34,7 +34,9 @@ const PATTERNS: [CoachIntent, RegExp][] = [
   ['comeback', /\b(fell off|fallen off|been away|i'?m back|back again|restart\w*|start(ing)? (over|again)|(get|getting) back on track|lapsed|gave up|lost (my )?(streak|motivation))\b/],
   ['break', /\b(break|holiday|vacation|travel\w*|trip|going away|sick|unwell|ill|injur\w*|sore|rest (?:my|one|a|the|it|this))\b/],
   ['tiny', /\b(tiny|small(er)? version|too tired|tired|low[- ]energy|no energy|exhausted|bare minimum|minimum)\b/],
+  ['yesterday', /\byesterday\b/],
   ['skip-pattern', /\b(skip|miss|forget|fail|struggle)\w*\b/],
+  ['best-day', /\b(most productive|best (week)?day|power day|which day|what day)\b/],
   ['best-habit', /\b(best|strongest|top|most consistent|favou?rite)\b/],
   ['worst-habit', /\b(worst|weak(est| spots?)?|lowest|least|struggling|behind|bad at|neglect\w*)\b/],
   ['last-week', /\blast week\b/],
@@ -103,7 +105,7 @@ export function askCoach(
     case 'help':
       return {
         intent,
-        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “When do I usually skip exercise?”\n• “What time of day do I usually read?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m too tired today, what’s the tiny version?”\n• “I’m going on holiday — what happens to my streaks?”\n• “I fell off, how do I restart?”\n• “Is my data backed up?”',
+        text: 'I run entirely on your device and can answer things like:\n• “What’s my best habit?”\n• “How did I do last week?”\n• “What did I do yesterday?”\n• “Which day am I most productive?”\n• “When do I usually skip exercise?”\n• “What time of day do I usually read?”\n• “What’s my longest streak?”\n• “Does my mood relate to my habits?”\n• “What should I work on?”\n• “I’m too tired today, what’s the tiny version?”\n• “I’m going on holiday — what happens to my streaks?”\n• “I fell off, how do I restart?”\n• “Is my data backed up?”',
         followUps: follow,
       };
     case 'break': {
@@ -171,6 +173,23 @@ export function askCoach(
       const g = globalStreak(data.checkIns, today);
       const top = active.map((h) => ({ h, s: computeStreak(h, data.checkIns, today, ws) })).sort((a, b) => b.s.current - a.s.current)[0];
       return { intent, text: `You've shown up ${g.current} days in a row (best: ${g.best}). Your longest running habit streak is ${top.h.emoji} ${top.h.name} at ${top.s.current} ${top.s.unit}s.`, followUps: follow };
+    }
+    case 'yesterday': {
+      const y = addDays(today, -1);
+      const r = dayRatio(active, data.checkIns, y, ws);
+      if (r.due === 0) return { intent, text: 'Nothing was due yesterday, so it was a free day. 🌿', followUps: follow };
+      const done = active.filter((h) => isSuccess(h, getCheckIn(data.checkIns, h.id, y)));
+      const names = done.slice(0, 4).map((h) => `${h.emoji} ${h.name}`);
+      const more = done.length > 4 ? ` and ${done.length - 4} more` : '';
+      const lead = done.length === 0 ? 'Yesterday was a quiet one, and that’s okay. Today is a fresh start.' : `Yesterday you did ${r.done} of ${r.due} (${pctText(r.rate)}): ${names.join(', ')}${more}.`;
+      return { intent, text: r.done >= r.due ? `${lead} A perfect day! 🎉` : lead, followUps: ['What’s left today?', 'How did I do last week?'] };
+    }
+    case 'best-day': {
+      const rates = weekdayRates(active, data.checkIns, addDays(today, -84), addDays(today, -1), ws).filter((r) => r.due >= 3);
+      if (rates.length < 2) return { intent, text: 'I need a few more weeks of check-ins to spot your best day.', followUps: follow };
+      const best = rates.reduce((a, b) => (b.rate > a.rate ? b : a));
+      const worst = rates.reduce((a, b) => (b.rate < a.rate ? b : a));
+      return { intent, text: `**${DAYS[best.day]}** is your power day: ${pctText(best.rate)} of habits done over the last 12 weeks. ${DAYS[worst.day]}s are the trickiest at ${pctText(worst.rate)}, so that’s a good day for tiny versions.`, followUps: ['When do I usually skip?', 'Any suggestions?'] };
     }
     case 'skip-pattern': {
       const target = habit ?? active.map((h) => ({ h, r: last30(h) })).sort((a, b) => a.r.rate - b.r.rate)[0]?.h;

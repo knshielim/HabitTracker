@@ -28,7 +28,7 @@ describe('demo data', () => {
   });
 
   it('gives the coach something real to say about the demo, whatever the date', () => {
-    const questions = ['how am I doing?', "what's my best habit?", 'how did I do last week?', 'when do I usually skip exercise?', 'what time of day do I usually read?', 'any suggestions?', 'how is my mood?', "what's left today?"];
+    const questions = ['how am I doing?', "what's my best habit?", 'how did I do last week?', 'when do I usually skip exercise?', 'what time of day do I usually read?', 'any suggestions?', 'how is my mood?', "what's left today?", 'what did I do yesterday?', 'which day am I most productive?'];
     for (let i = 0; i < 14; i++) {
       const today = addDays('2026-12-01', i);
       const data = generateDemoData(today);

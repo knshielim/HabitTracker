@@ -160,6 +160,8 @@ describe('coach', () => {
     ['I need motivation', 'suggest'],
     ['which habit is at risk?', 'suggest'],
     ['how is my week going?', 'this-week'],
+    ['what was my completion rate yesterday?', 'yesterday'],
+    ['what are my most productive days?', 'best-day'],
     ['what is my most consistent habit?', 'best-habit'],
   ])('reads “%s” as %s', (q, intent) => {
     expect(detectIntent(q)).toBe(intent);
@@ -171,6 +173,14 @@ describe('coach', () => {
     for (const chip of chips) expect(detectIntent(chip), chip).not.toBe('unknown');
     expect(detectIntent('any recommendations?')).toBe('suggest');
     expect(detectIntent('which achievements are close?')).toBe('achievements');
+  });
+  it('answers about yesterday and the best weekday', () => {
+    expect(detectIntent('what did I do yesterday?')).toBe('yesterday');
+    expect(detectIntent('which day am I most productive?')).toBe('best-day');
+    expect(detectIntent('which day do I skip most?')).toBe('skip-pattern');
+    expect(askCoach('what did I do yesterday?', data, TODAY).text).toMatch(/Yesterday/);
+    expect(askCoach('what is my best day?', data, TODAY).text).toMatch(/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day\*\* is your power day/);
+    expect(askCoach('what is my best day?', emptyProfileData(), TODAY).text).toMatch(/don't have any/);
   });
   it('names the weekday for skip patterns', () => {
     expect(askCoach('when do I skip exercise', data, TODAY).text).toMatch(/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day/);
