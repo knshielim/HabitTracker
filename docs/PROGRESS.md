@@ -14,7 +14,7 @@ Branch: `claude/determined-wright-0382ek` (run 13), fast-forwarded from run 12's
 - [x] P8 PWA, import/export, a11y, performance — PWA via vite-plugin-pwa, zod-validated import with preview, lazy routes
 - [x] P9 Tests & visual QA — 290+ unit/component tests, 93% coverage on lib+store, Playwright smoke (desktop+mobile), screenshots reviewed
 - [x] P10 Docs & deploy — README, ARCHITECTURE, BRAND, CI + Pages workflows
-- [x] P11 Polish loop — 29 passes done (see log); continue with 'Next up'
+- [x] P11 Polish loop — 30 passes done (see log); continue with 'Next up'
 - [x] §2b Restyle: Sunrise Garden direction (DESIGN_DIRECTION.md), tokens, Fraunces, leaf cards, vine signature, seed packets, garden hero, logo, OG image, design review rounds 1–2 (DESIGN_REVIEW.md)
 
 ## §8 features
@@ -44,6 +44,7 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
+- Pass 30 (run 13): demo sweep for coach answers found the coach misreading two of its own chips (*Any suggestions?*, *Which achievements are close?*); fixed the plural patterns and added a test that feeds every offered chip back to the coach (299 tests).
 - Pass 29 (run 13): design review round 14 (Achievements timeline sticky at xl; Insights at 1280px, Settings and Challenges at 360px dark checked) and a 14-date demo sweep test for the tour's insight rules (297 tests).
 - Pass 28 (run 13): design review round 13 (Overview card rows line up at 1280px and 1680px, footer no longer wraps, Journal/editor/Calendar at 1024px fine); screenshots refreshed; v1.11.0; docs and report updated. Full check (296 tests, coverage 92.8%) and E2E (33 runs) green.
 - Pass 27 (run 13): **Make it a routine** from *Often done with* (`sharedRoutine`/`pairRoutineDraft` in `pairs.ts`, Undo, link when already bundled; unit + E2E); toasts step aside for every right-side sheet and a toast tap no longer closes the dialog under it (E2E on the Calendar day panel); demo Meditate↔Journal coupling so the pair holds on every weekday (found when the E2E failed after midnight; unit test sweeps 14 dates).
@@ -77,6 +78,6 @@ WILD
 ## Next up (for the next run)
 1. Keisha: merge PR #4 (`claude/determined-wright-0382ek`) into `main`, close PRs #1–#3, and enable Pages (see OVERNIGHT_REPORT.md)
 2. Design review round 15: Habits grid view and the Journal search at 1600px+; the onboarding wizard at 1280px in dark mode
-3. Coach answers over 14 demo dates (like the insight-rule sweep in `src/data/demo.test.ts`)
+3. Coach: broaden phrasing coverage ("give me some tips" now works; try a list of 50 natural questions and log any that fall to *unknown*)
 4. Routines tab: show which habits in a routine are "often done with" each other, or suggest adding the partner to an existing routine
-5. Lighthouse re-measure after the run-13 changes (last: 92/100/100/100)
+5. Lighthouse: run 13 measured 91/100/100/100; re-measure after any bundle change

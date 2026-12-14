@@ -7,11 +7,13 @@ All notable changes to Sprig. Format based on [Keep a Changelog](https://keepach
 - **Make it a routine:** next to *Often done with* on the habit page, one tap bundles the habit and its usual partner into a routine (named after both, at the habit's time of day) with Undo. If they already share a routine, the line links to it instead.
 
 ### Changed
+- Achievements at 1280px+: the *Recently unlocked* timeline stays beside the badge gallery as you scroll.
 - Overview at 1280px and 1600px+: the cards in each row line up. Charts grow into the extra height, the streak list spreads out, and Today's Habits is grounded with a strip of garden hills when it stretches. The card footer no longer wraps "Add habit" onto two lines.
 - Toasts step aside for every side sheet (the Calendar day panel as well as the coach).
 
 ### Fixed
 - Tapping *Undo* on a toast while the Calendar day panel was open closed the panel.
+- The coach didn't understand two of its own suggestion chips, **Any suggestions?** (one of the four opening chips) and **Which achievements are close?**, because it only matched the singular words. Every chip it offers is now tested.
 - Demo data: Meditate and Journal now stay linked on every weekday. Before, *Often done with* disappeared on some days because the demo is generated relative to today.
 
 ## [1.10.0] — 2026-12-13
