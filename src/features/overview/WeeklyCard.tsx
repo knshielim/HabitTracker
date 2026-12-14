@@ -35,7 +35,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
   const summary = series.map((d) => `${d.label} ${d.future ? 'upcoming' : `${d.rate}%`}`).join(', ');
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex h-full flex-col">
       <CardHeader
         title={t.cards.weekly}
         action={
@@ -45,7 +45,7 @@ export function WeeklyCard({ data, today, date, onSelectDay }: { data: ProfileDa
           </Select>
         }
       />
-      <figure className="h-[220px] px-2 pt-4" aria-label={`Weekly completion: ${summary}`}>
+      <figure className="h-[220px] px-2 pt-4 2xl:h-auto 2xl:min-h-[220px] 2xl:flex-1" aria-label={`Weekly completion: ${summary}`}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={series} margin={{ top: 30, right: 12, left: 0, bottom: 0 }}>
             <defs>

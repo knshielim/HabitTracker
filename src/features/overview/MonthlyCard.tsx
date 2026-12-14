@@ -41,7 +41,7 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
   const ticks = series.length > 1 ? [series[0].label, series[Math.floor(series.length / 3)].label, series[Math.floor((2 * series.length) / 3)].label, last.label] : undefined;
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex h-full flex-col">
       <CardHeader
         title={t.cards.monthly}
         subtitle={t.cards.monthlySub(avg, range === '90')}
@@ -53,7 +53,7 @@ export function MonthlyCard({ data, today, onSelectDay }: { data: ProfileData; t
           </Select>
         }
       />
-      <figure className="relative h-[240px] px-2 pb-3 pt-4" aria-label={`Daily completion from ${formatDate(from)} to ${formatDate(to)}, averaging ${avg}%. Latest ${last?.rate ?? 0}%.`}>
+      <figure className="relative h-[240px] px-2 pb-3 pt-4 xl:h-auto xl:min-h-[240px] xl:flex-1" aria-label={`Daily completion from ${formatDate(from)} to ${formatDate(to)}, averaging ${avg}%. Latest ${last?.rate ?? 0}%.`}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={series}

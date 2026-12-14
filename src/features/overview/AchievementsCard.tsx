@@ -18,7 +18,7 @@ export function AchievementsCard({ data, today }: { data: ProfileData; today: Da
     return [...unlocked, ...next].slice(0, 4);
   }, [data, today]);
   return (
-    <Card className="flex flex-col">
+    <Card className="flex h-full flex-col">
       <CardHeader title={t.cards.achievements} subtitle={t.cards.unlocked(Object.keys(data.achievements).length)} action={<Link to="/achievements" className="text-sm font-semibold text-primary hover:underline">{t.cards.viewAll}</Link>} />
       <ul className="grid flex-1 grid-cols-2 gap-3 p-5 sm:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4">
         {items.length === 0 && <li className="col-span-full py-6 text-center text-sm text-fg-muted">Complete your first habit to earn a badge 🌱</li>}
