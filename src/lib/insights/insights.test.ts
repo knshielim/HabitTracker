@@ -151,6 +151,19 @@ describe('coach', () => {
     expect(r.text).toMatch(/This week:/);
     expect(r.text).toMatch(/in a row/);
   });
+  it.each([
+    ['how consistent am I?', 'overview'],
+    ['show my progress', 'overview'],
+    ['list my habits', 'overview'],
+    ['what habits am I bad at?', 'worst-habit'],
+    ['what are my weak spots?', 'worst-habit'],
+    ['I need motivation', 'suggest'],
+    ['which habit is at risk?', 'suggest'],
+    ['how is my week going?', 'this-week'],
+    ['what is my most consistent habit?', 'best-habit'],
+  ])('reads “%s” as %s', (q, intent) => {
+    expect(detectIntent(q)).toBe(intent);
+  });
   it('understands every follow-up chip it offers', () => {
     const chips = new Set<string>(["What's my best habit?", 'How did I do last week?', 'When do I usually skip?', 'Any suggestions?']);
     const seeds = ['hi', 'help', 'best habit', 'worst habit', 'last week', 'this week', 'month', 'today', 'streak', 'mood', 'suggest', 'level', 'badges', 'summary', 'skip', 'tired', 'vacation', 'fell off', 'backup', 'what time do I read', 'qwerty', 'thanks'];
