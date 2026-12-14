@@ -134,3 +134,9 @@ Shot at 390×844 with a tiny version logged today.
 - **Today's Habits footer:** at 1680px "Add habit" and "Ask coach" each broke onto two lines around the number-key tip. Both are now `nowrap`, and the tip wraps between them instead.
 - **Calendar day panel on a phone:** the undo toast for a check-off sat on the mood row and note box, and tapping *Undo* counted as a click outside the dialog, which closed the panel. Toasts now step aside for any side sheet (top on phones, left of the sheet on desktop), and tapping a toast no longer dismisses the dialog under it. The E2E test checks both.
 - *Checked and left as is:* the Journal at 1024px keeps its weekly-review cards three across without crowding. The habit editor at 1024px fits the live preview beside the form. The Calendar in dark mode keeps clear rings and AA day numbers.
+
+## Round 14 (run 13): Insights and Achievements at 1280px, Settings and Challenges on a 360px phone in dark mode
+
+- **Achievements at 1280px:** the badge gallery runs about 2,000px, but the *Recently unlocked* timeline beside it ends after 400px, leaving an empty column for most of the scroll. The timeline is now sticky from `xl`, so it stays beside the badges as you scroll.
+- *Checked and left as is:* Insights at 1280px keeps its KPI packets, charts and the three insight columns aligned, and the leaderboard's "at risk" chips read clearly. Settings at 360px dark wraps every data row and keeps the AI key warning legible. On a 360px phone the Challenges trail and its legend fit without overflow, and the two-by-two length tiles read well in dark mode.
+- Separately, a sweep of the demo over 14 dates showed that the insight rules the tour relies on fire every day, and a unit test now guards that.
