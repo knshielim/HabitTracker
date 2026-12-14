@@ -299,7 +299,7 @@ export default function AchievementsPage() {
           )}
         </section>
 
-        <section aria-labelledby="recent-h">
+        <section aria-labelledby="recent-h" className="xl:sticky xl:top-6 xl:self-start">
           <h2 id="recent-h" className="mb-3 font-display text-lg font-semibold">
             Recently unlocked
           </h2>
