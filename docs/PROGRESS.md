@@ -80,6 +80,5 @@ WILD
 ## Next up (for the next run)
 1. Keisha: merge PR #4 (`claude/determined-wright-0382ek`) into `main`, close PRs #1–#3, and enable Pages (see OVERNIGHT_REPORT.md)
 2. Design review round 15: Habits grid view and the Journal search at 1600px+; the onboarding wizard at 1280px in dark mode
-3. Routines tab: if two habits are *often done with* each other but sit in different routines, suggest moving one
-4. Routines tab: show which habits in a routine are "often done with" each other, or suggest adding the partner to an existing routine
-5. Lighthouse: run 13 measured 91/100/100/100; re-measure after any bundle change
+3. Routines tab: when two habits are *often done with* each other but sit in different routines (or one in none), suggest adding the partner to the existing routine
+4. Lighthouse: run 13 measured 91/100/100/100; re-measure after any bundle change
