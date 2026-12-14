@@ -44,7 +44,7 @@ WILD
 - [x] Calendar export (.ics)
 
 ## Polish loop log
-- Pass 32 (run 13): coach answers *yesterday* and *best day* (new intents, help text, unit tests, demo-sweep questions; 311 tests).
+- Pass 32 (run 13): coach answers *yesterday* and *best day* (new intents, help text, unit tests, demo-sweep questions; 311 tests); E2E taps each opening coach chip (verified it fails with the old pattern).
 - Pass 31 (run 13): coach phrasing sweep: 40 natural questions, 27 fell to *unknown*; mapped the common ones onto existing answers (progress/consistency → recap, bad at/weak spots → worst habit, motivation/at risk → nudges, my week → this week), with test cases (308 tests).
 - Pass 30 (run 13): demo sweep for coach answers found the coach misreading two of its own chips (*Any suggestions?*, *Which achievements are close?*); fixed the plural patterns and added a test that feeds every offered chip back to the coach (299 tests).
 - Pass 29 (run 13): design review round 14 (Achievements timeline sticky at xl; Insights at 1280px, Settings and Challenges at 360px dark checked) and a 14-date demo sweep test for the tour's insight rules (297 tests).
@@ -80,6 +80,6 @@ WILD
 ## Next up (for the next run)
 1. Keisha: merge PR #4 (`claude/determined-wright-0382ek`) into `main`, close PRs #1–#3, and enable Pages (see OVERNIGHT_REPORT.md)
 2. Design review round 15: Habits grid view and the Journal search at 1600px+; the onboarding wizard at 1280px in dark mode
-3. E2E: a coach test that taps each opening chip and checks none answers "I'm not sure"
+3. Routines tab: if two habits are *often done with* each other but sit in different routines, suggest moving one
 4. Routines tab: show which habits in a routine are "often done with" each other, or suggest adding the partner to an existing routine
 5. Lighthouse: run 13 measured 91/100/100/100; re-measure after any bundle change
