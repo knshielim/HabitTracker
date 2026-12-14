@@ -59,7 +59,10 @@ export function generateDemoData(today: string, name = 'Keisha', seed = 42): Pro
       if (!isScheduled(h, date)) continue;
       const ago = diffDays(date, today); // days ago
       const trend = 0.12 * (1 - ago / 92); // improving over time
-      const p = Math.min(0.97, d.p * (d.wd?.[weekday(date)] ?? 1) + trend);
+      // Journal leans on Meditate (a mindful evening tends to follow a mindful morning), so the
+      // "Often done with" link and the habit-pair insight show up whatever weekday it is.
+      const pair = h.id === 'demo-journal' ? (checkIns[ciKey('demo-meditate', date)]?.completed ? 1.6 : 0.3) : 1;
+      const p = Math.min(0.97, d.p * (d.wd?.[weekday(date)] ?? 1) * pair + trend);
       const hot = !!d.hotStreak && ago <= d.hotStreak;
       const roll = rnd();
       const ts = fromKey(date).getTime() - 12 * 3600_000 + (d.hour + rnd() * 1.5) * 3600_000;
